@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터 시각화 실습 · 북구청 직무교육 (2026.12.16)</title>
+<style>
+/* ============ 기본 ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0A1521; --ink2:#1F2F42; --muted:#586A80; --faint:#8A97A8;
+  --line:#DCE4EE; --line2:#ECF0F5;
+  --acc:#123E6B; --acc2:#256E9E; --acc-tint:#E7F0F7; --acc-soft:#F3F8FC;
+  --warm:#A9762A; --warm-tint:#FAF2E3;
+  --green:#2C6B5E; --green-tint:#E7F1EE;
+  --bad:#B4433C; --bad-tint:#FBECEA;
+  --paper:#F5F8FB;
+}
+html,body{height:100%}
+body{background:#0A1220;color:var(--ink);overflow:hidden;
+  font-family:Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg text{font-family:inherit}
+.num{font-variant-numeric:tabular-nums}
+
+/* ============ 크롬 ============ */
+.topbar{position:fixed;top:0;left:0;right:0;height:48px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;font-size:11.5px;color:#8EA1BA;letter-spacing:.02em;z-index:30;background:#0A1220}
+.brand{display:flex;align-items:center;gap:9px;color:#C2D1E5;font-weight:600}
+.brand i{width:7px;height:7px;border-radius:50%;background:#4E8FC0;display:block}
+.hint{display:flex;gap:14px;align-items:center}
+.hint b{font-weight:600;color:#9DB2CC;background:#141E30;border:1px solid #223049;border-radius:5px;padding:1px 5px;font-size:10.5px}
+.pbar{position:fixed;left:0;height:2px;background:linear-gradient(90deg,#3F7FB0,#8FBBD8);transition:width .35s ease;z-index:31;bottom:57px}
+.navbar{position:fixed;bottom:0;left:0;right:0;height:58px;display:flex;align-items:center;gap:10px;
+  padding:0 16px;background:#0A1220;border-top:1px solid #1A2640;z-index:30}
+.navbtn{width:34px;height:32px;border-radius:8px;background:#141E30;border:1px solid #223049;color:#B7C7DC;
+  font-size:15px;line-height:1;cursor:pointer;transition:.15s;font-family:inherit}
+.navbtn:hover{background:#1C2A40;color:#fff}
+.tabs{display:flex;gap:6px;flex:1;overflow:hidden}
+.tab{height:30px;padding:0 11px;border-radius:15px;background:#121C2D;border:1px solid #21304A;color:#91A3BB;
+  font-size:11.5px;cursor:pointer;white-space:nowrap;transition:.15s;font-family:inherit}
+.tab:hover{color:#D5E1F0;border-color:#384C6B}
+.tab.on{background:#2A5C86;border-color:#3B77A8;color:#fff;font-weight:600}
+.count{color:#8EA1BA;font-size:12px;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.count b{color:#E5EEF8;font-size:13px}
+.allbtn{height:30px;padding:0 12px;border-radius:8px;background:#141E30;border:1px solid #223049;color:#9DB2CC;
+  font-size:11.5px;cursor:pointer;font-family:inherit;transition:.15s}
+.allbtn:hover{color:#fff;border-color:#384C6B}
+.allbtn.on{background:#2A5C86;border-color:#3B77A8;color:#fff}
+
+/* ============ 무대 ============ */
+.stage{position:fixed;top:48px;bottom:59px;left:0;right:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.frame{position:relative;width:1280px;height:720px;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;
+  padding:34px 54px 20px;opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity .32s ease,transform .32s ease}
+.slide.active{opacity:1;visibility:visible;transform:translateY(0)}
+
+/* ============ 머리·발 ============ */
+.kicker{display:flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.09em;color:var(--acc2);font-weight:700}
+.kicker s{width:22px;height:2px;background:var(--acc2);display:block;text-decoration:none}
+.kicker em{font-style:normal;color:var(--faint);letter-spacing:.02em;font-weight:500}
+h1.title{font-size:31px;line-height:1.32;font-weight:800;letter-spacing:-.022em;margin-top:11px;color:var(--ink)}
+.title .hl{color:var(--acc);box-shadow:inset 0 -10px 0 var(--acc-tint)}
+.sub{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.55}
+.body{flex:1;min-height:0;margin-top:18px;display:flex;flex-direction:column;gap:14px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;padding-top:9px;
+  border-top:1px solid var(--line2);font-size:10.5px;color:var(--faint)}
+.foot .src{flex:1;line-height:1.5}
+.foot .right{display:flex;align-items:center;gap:12px}
+.pg{font-variant-numeric:tabular-nums;color:#A7B4C6;letter-spacing:.04em}
+.pbtn{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:13px;
+  border:1px solid #C3D6E6;background:var(--acc-soft);color:var(--acc);font-size:11px;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:.15s}
+.pbtn:hover{background:var(--acc-tint);border-color:#A4C2D8}
+.pbtn svg{width:12px;height:12px}
+
+/* ============ 표지 ============ */
+.cover .top{display:flex;justify-content:space-between;align-items:flex-start;padding-top:6px}
+.cover .badge{font-size:11.5px;color:var(--acc);font-weight:700;letter-spacing:.1em}
+.cover .date{font-size:11.5px;color:var(--faint);letter-spacing:.02em;text-align:right;line-height:1.7}
+.cover .mid{flex:1;display:flex;align-items:center;gap:44px;justify-content:space-between}
+.cover .mid > div:first-child{flex:1;min-width:0}
+.cover h1{font-size:50px;line-height:1.28;font-weight:800;letter-spacing:-.032em;color:var(--ink)}
+.cover h1 .hl{color:var(--acc);box-shadow:inset 0 -14px 0 var(--acc-tint)}
+.cover .lead{margin-top:20px;font-size:14px;line-height:1.85;color:var(--muted);max-width:600px}
+.cover .lead b{color:var(--ink2);font-weight:700}
+.cover .fig{width:388px;flex:none}
+.cover .bottom{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);
+  padding-top:14px;font-size:12px;color:var(--muted)}
+.cover .bottom b{color:var(--ink2);font-weight:700}
+.specimen{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:linear-gradient(180deg,#FBFCFE,#F4F8FC)}
+.specimen .st{font-size:10.5px;letter-spacing:.09em;font-weight:800;color:var(--faint);margin-bottom:14px}
+.srow{display:flex;align-items:center;gap:13px;padding:9px 0;border-bottom:1px dashed #E2EAF2}
+.srow:last-child{border-bottom:none}
+.srow .gl{width:64px;height:36px;flex:none;display:flex;align-items:center;justify-content:center}
+.srow .tx strong{display:block;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:-.01em}
+.srow .tx span{font-size:10.5px;color:var(--muted)}
+.srow .ar{color:#C1CBD8;font-size:12px;margin-left:auto}
+
+/* ============ 지도 ============ */
+.mapgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;flex:1;min-height:0}
+.mcard{border:1px solid var(--line);border-radius:12px;padding:15px 15px 14px;display:flex;flex-direction:column;gap:7px;background:#fff;justify-content:space-between}
+.mcard .no{font-size:11px;font-weight:800;color:var(--acc2);letter-spacing:.08em}
+.mcard .glyph{flex:none;height:118px;display:flex;align-items:center;justify-content:center;margin-bottom:0}
+.mcard .glyph svg{width:100%;height:auto;max-height:84px}
+.mcard h3{font-size:15px;line-height:1.38;font-weight:700;letter-spacing:-.012em;color:var(--ink)}
+.mcard p{font-size:11px;color:var(--faint);line-height:1.5}
+.mcard ul{margin-top:2px;display:flex;flex-direction:column;gap:5px}
+.mcard li{list-style:none;font-size:10.5px;color:var(--muted);line-height:1.45;padding-left:9px;position:relative}
+.mcard li::before{content:'';position:absolute;left:0;top:6px;width:4px;height:4px;border-radius:50%;background:#BCC9D8}
+.mcard .tag{margin-top:0;font-size:10.5px;color:var(--acc);background:var(--acc-soft);border-radius:6px;padding:5px 8px;line-height:1.4}
+.band{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid #CBDEEA;background:var(--acc-soft);border-radius:11px;overflow:hidden;margin-top:2px}
+.band > div{display:flex;gap:11px;align-items:flex-start;padding:14px 18px;border-right:1px solid #D6E4EF}
+.band > div:last-child{border-right:none}
+.band i{width:20px;height:20px;border-radius:5px;background:var(--acc2);color:#fff;font-style:normal;font-size:11px;
+  font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.band b{display:block;font-size:12px;font-weight:700;color:#173F5F;margin-bottom:3px}
+.band span{font-size:10.5px;color:#4A6982;line-height:1.5}
+
+/* ============ 패널 ============ */
+.panel{border:1px solid var(--line);border-radius:12px;background:#fff}
+.ptitle{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.ptitle h4{font-size:12px;font-weight:700;color:var(--ink2)}
+.ptitle span{font-size:10px;color:var(--faint)}
+.note{display:flex;flex-direction:column;gap:12px}
+.note .item{display:flex;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--line2)}
+.note .item:last-of-type{border-bottom:none}
+.note .item i{width:18px;height:18px;border-radius:50%;background:var(--acc-tint);color:var(--acc);font-size:10px;
+  font-weight:800;font-style:normal;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.note .item p{font-size:11.5px;line-height:1.6;color:var(--muted)}
+.note .item p b{color:var(--ink2);font-weight:700}
+.callout{border-left:2px solid var(--warm);background:var(--warm-tint);border-radius:0 8px 8px 0;padding:11px 13px}
+.callout h5{font-size:10.5px;font-weight:800;color:var(--warm);letter-spacing:.06em;margin-bottom:5px}
+.callout p{font-size:11.5px;line-height:1.6;color:#6A4D22}
+
+/* ============ 대시보드 ============ */
+.kpiband{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.kcell{padding:11px 14px 12px;border-right:1px solid var(--line2);display:flex;flex-direction:column;gap:3px}
+.kcell:last-child{border-right:none}
+.kcell .k{font-size:10px;color:var(--faint);font-weight:700;letter-spacing:.02em}
+.kcell .v{font-size:23px;font-weight:800;letter-spacing:-.028em;color:var(--ink);line-height:1.15}
+.kcell .v small{font-size:11px;font-weight:600;color:var(--muted);margin-left:2px;letter-spacing:0}
+.kcell .d{font-size:10px;color:var(--muted)}
+.kcell.bad .v{color:var(--bad)}
+.kcell.bad .d{color:var(--bad)}
+.dash{display:grid;grid-template-columns:760px 1fr;gap:16px;flex:1;min-height:0}
+.hero{display:flex;flex-direction:column;min-height:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px 6px;background:#fff}
+.side{display:grid;grid-template-rows:1fr 1fr;gap:14px;min-height:0}
+.side .panel{padding:12px 14px;display:flex;flex-direction:column;justify-content:center}
+
+/* 구성 비율 */
+.segbar{display:flex;height:26px;border-radius:5px;overflow:hidden;margin:2px 0 8px}
+.segbar div{display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:10px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:8px;height:8px;border-radius:2px;display:block}
+
+/* 가로 막대 목록 */
+.hlist{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.hrow{display:grid;grid-template-columns:74px 1fr 34px;align-items:center;gap:8px;font-size:10.5px;color:var(--ink2)}
+.hrow .track{height:14px;background:#EDF1F6;border-radius:3px;overflow:hidden}
+.hrow .track i{display:block;height:100%;background:#9BBBd4;border-radius:3px}
+.hrow.key .track i{background:var(--acc2)}
+.hrow .val{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:10px}
+.hrow .pct{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:10px}
+.hrow.key .pct{color:var(--acc)}
+.tickline{position:relative}
+.target{position:absolute;top:0;bottom:0;width:1px;background:var(--warm);opacity:.9}
+
+/* 히트맵 */
+.hm{display:grid;gap:3px;font-size:10px}
+.hm .hcell{height:44px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:700;font-variant-numeric:tabular-nums}
+.hm .hhead{height:22px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--faint);font-weight:700}
+.hm .hrow{display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:10.5px;color:var(--ink2);font-weight:600}
+.hm .focus{outline:2px solid var(--acc);outline-offset:-2px}
+
+/* ============ 단계 흐름 ============ */
+.flow{display:flex;align-items:stretch;gap:0}
+.step{flex:1;border:1px solid var(--line);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;justify-content:center;gap:5px;background:#fff;min-width:0}
+.step .n{font-size:10px;font-weight:800;color:var(--acc2);letter-spacing:.06em}
+.step h3{font-size:12.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
+.step p{font-size:10px;color:var(--muted);line-height:1.45}
+.step .who{margin-top:9px;font-size:9.5px;color:var(--faint)}
+.step.key{background:var(--warm-tint);border-color:#E3C894}
+.step.key .n{color:var(--warm)}
+.step.key h3{color:#7A5518}
+.arrow{width:20px;display:flex;align-items:center;justify-content:center;color:#B5C2D2;flex:none}
+.durbars{display:flex;gap:0;align-items:flex-end}
+.durbars .dcol{flex:1;padding:0 4px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.durbars .dbar{width:100%;background:#DDE6EF;border-radius:4px 4px 0 0}
+.durbars .dbar.key{background:var(--warm)}
+.durbars .dv{font-size:10.5px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.durbars .dbar.key + .dv{color:var(--warm)}
+
+/* ============ 전/후 ============ */
+.ba{display:grid;grid-template-columns:1fr 28px 1.1fr;gap:0;flex:1;min-height:0}
+.bacol{display:flex;flex-direction:column;gap:9px;min-height:0}
+.balabel{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.balabel .pill{font-size:10px;padding:2px 8px;border-radius:10px;background:#EDF0F4;color:#6A7889;font-weight:700;letter-spacing:.02em}
+.balabel.after .pill{background:var(--acc-tint);color:var(--acc)}
+.doc{flex:1;border:1px solid var(--line);border-radius:11px;padding:16px 17px;background:#FAFBFD;overflow:hidden;display:flex;flex-direction:column}
+.doc .dt{font-size:11px;color:#8E9BAC;margin-bottom:9px;letter-spacing:.02em}
+.doc p{font-size:11.5px;line-height:1.95;color:#788696}
+.doc p b{color:#5A6677;font-weight:600;box-shadow:inset 0 -6px 0 #EDE4D2}
+.bamid{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#BFC9D7}
+/* 새 장표 목업 */
+.mock{flex:1;border:1px solid var(--line);border-radius:11px;background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:9px;min-height:0}
+.mock .mk{font-size:9.5px;color:var(--faint);letter-spacing:.06em;font-weight:700}
+.mock h3{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--ink)}
+.mock h3 em{font-style:normal;color:var(--acc);box-shadow:inset 0 -7px 0 var(--acc-tint)}
+.mock .mrow{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;flex:1;margin-top:2px}
+.mock .bign{font-size:52px;font-weight:800;letter-spacing:-.04em;color:var(--acc);line-height:1}
+.mock .bign small{font-size:16px;font-weight:700;margin-left:2px}
+.mock .proofs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mock .proofs div{border:1px solid var(--line2);border-radius:6px;padding:5px 8px;font-size:10px;color:var(--muted)}
+.mock .proofs b{display:block;font-size:12.5px;color:var(--ink2);font-weight:800;letter-spacing:-.01em}
+.mock .cmp{margin-top:auto;border-top:1px solid var(--line2);padding-top:9px}
+.mock .cmp .ct{font-size:10px;color:var(--faint);margin-bottom:6px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.duo .d{display:flex;flex-direction:column;gap:4px}
+.duo .bar{height:16px;border-radius:3px;background:#C6D8E6}
+.duo .bar.b2{background:var(--acc2)}
+.duo .lab{font-size:9.5px;color:var(--muted);display:flex;justify-content:space-between}
+.barules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rule{display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.55;
+  border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff}
+.rule b{color:var(--ink2);display:block;font-size:11.5px;margin-bottom:2px;font-weight:700}
+.rule i{width:16px;height:16px;border-radius:4px;background:var(--acc);color:#fff;font-style:normal;font-size:9.5px;
+  font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+
+/* ============ 치트시트 ============ */
+.sheet{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:12px;flex:1;min-height:0}
+.scard{border:1px solid var(--line);border-radius:11px;padding:12px 13px;display:flex;flex-direction:column;gap:6px;background:#fff;min-height:0}
+.scard .q{font-size:10.5px;color:var(--acc2);font-weight:800;letter-spacing:.03em}
+.scard h3{font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.scard .g{flex:1;min-height:56px;display:flex;align-items:center}
+.scard .g svg{width:100%;height:auto}
+.scard p{font-size:10px;color:var(--muted);line-height:1.5;margin-top:0}
+.scard p b{color:var(--ink2)}
+
+/* ============ 정리 ============ */
+.closing{display:grid;grid-template-columns:1.12fr 1fr;gap:28px;flex:1;min-height:0}
+.formula{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.fstep{border:1px solid var(--line);border-radius:11px;padding:14px 16px;display:flex;gap:13px;align-items:center;flex:1}
+.fstep .fn{font-size:11px;font-weight:800;color:#fff;background:var(--acc);border-radius:6px;width:22px;height:22px;
+  display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.fstep h4{font-size:13px;font-weight:700;margin-bottom:4px;letter-spacing:-.01em}
+.fstep p{font-size:11px;color:var(--muted);line-height:1.6}
+.fstep .ex{margin-top:5px;font-size:10.5px;color:#7E8FA3;line-height:1.5}
+.fstep .ex b{color:var(--acc2);font-weight:700;margin-right:4px}
+.fstep code{font-family:"Noto Sans Mono CJK KR",ui-monospace,monospace;font-size:10.5px;background:var(--paper);
+  padding:1px 5px;border-radius:4px;color:var(--ink2)}
+.checklist{display:flex;flex-direction:column;gap:0}
+.checklist h4{font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:8px}
+.checklist .ck{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2);font-size:11.5px;color:var(--muted);line-height:1.55}
+.checklist .ck:last-child{border-bottom:none}
+.checklist .ck b{color:var(--ink2);font-weight:700}
+.checklist .ck svg{flex:none;margin-top:1px}
+.idx{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.idx h5{font-size:10.5px;font-weight:800;color:var(--acc2);letter-spacing:.05em;margin-bottom:8px}
+.idx .ixrow{display:flex;flex-wrap:wrap;gap:6px}
+.idx .ixrow span{font-size:10.5px;color:var(--ink2);background:var(--paper);border:1px solid var(--line2);border-radius:6px;padding:4px 8px}
+.idx .ixrow span b{color:var(--acc);font-weight:700;margin-right:3px}
+.homework{margin-top:10px;background:var(--acc-soft);border:1px solid #CCDFEC;border-radius:10px;padding:12px 14px}
+.homework h5{font-size:10.5px;font-weight:800;color:var(--acc);letter-spacing:.06em;margin-bottom:5px}
+.homework p{font-size:11px;line-height:1.65;color:#2C485F}
+
+/* ============ 서랍 ============ */
+.scrim{position:fixed;inset:0;background:rgba(5,11,20,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:44}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;left:0;right:0;bottom:58px;height:min(56vh,420px);background:#0D1929;border-top:1px solid #26374E;
+  transform:translateY(calc(100% + 64px));transition:transform .34s cubic-bezier(.2,.85,.2,1);z-index:50;display:flex;flex-direction:column;
+  box-shadow:0 -18px 44px rgba(0,0,0,.4)}
+.drawer.open{transform:translateY(0)}
+.dhead{display:flex;align-items:center;gap:12px;padding:14px 26px;border-bottom:1px solid #1E2D44;flex:none}
+.dhead h3{font-size:13px;color:#E6EEF9;font-weight:700;letter-spacing:-.005em;flex:1}
+.dhead h3 small{display:block;font-size:10.5px;color:#7D92AD;font-weight:500;margin-top:3px;letter-spacing:0}
+.dbtn{height:29px;padding:0 13px;border-radius:8px;background:#1A293F;border:1px solid #32455E;color:#C4D5E7;
+  font-size:11.5px;cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap}
+.dbtn:hover{background:#22344D;color:#fff}
+.dbtn.primary{background:#2D6288;border-color:#3C7BAC;color:#fff}
+.dbody{padding:20px 26px 26px;overflow:auto;flex:1;min-height:0}
+.dbody pre{font-family:"Noto Sans Mono CJK KR",ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12.5px;line-height:1.85;color:#CEE0F0;white-space:pre-wrap;word-break:keep-all;max-width:1080px}
+.dfoot{display:flex;gap:8px;align-items:center;font-size:10.5px;color:#6E829C;padding:0 26px 16px}
+
+/* ============ 툴팁 ============ */
+.tip{position:absolute;z-index:60;pointer-events:none;background:#0A1521;color:#EDF5FD;font-size:11px;
+  padding:6px 10px;border-radius:7px;opacity:0;transform:translate(-50%,-115%);transition:opacity .12s;
+  box-shadow:0 10px 24px rgba(0,0,0,.28);white-space:nowrap;border:1px solid #233650}
+
+/* ============ 전체 보기·인쇄 ============ */
+body.allview{overflow:auto}
+body.allview .stage{position:static;bottom:auto;display:block;overflow:visible;padding:26px 0 40px}
+body.allview .frame{transform:none!important;margin:0 auto}
+body.allview .slide{position:relative;opacity:1;visibility:visible;transform:none;margin:0 auto 20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);border-radius:2px}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  body{background:#fff;overflow:visible!important}
+  .topbar,.navbar,.drawer,.scrim,.tip,.pbar,.hint{display:none!important}
+  .stage{position:static!important;display:block!important;overflow:visible!important;padding:0!important}
+  .frame{transform:none!important;margin:0!important}
+  .slide{position:relative!important;display:block!important;opacity:1!important;visibility:visible!important;
+    transform:none!important;page-break-after:always;box-shadow:none!important;margin:0!important}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><i></i>데이터 시각화 실습 · 북구청 직무교육</div>
+  <div class="hint">
+    <span><b>←</b><b>→</b> 이동</span><span><b>P</b> 프롬프트</span><span><b>F</b> 전체화면</span><span><b>Esc</b> 닫기</span>
+  </div>
+</div>
+
+<div class="stage">
+<div class="frame" id="frame">
+
+<!-- ================= 표지 ================= -->
+<section class="slide cover" data-tab="표지">
+  <div class="top">
+    <div class="badge">공무원 직무교육 · 데이터 시각화 (3시간)</div>
+    <div class="date">2026. 12. 16.(수) 14:30–17:30<br>북구청</div>
+  </div>
+  <div class="mid">
+    <div>
+      <h1>보고는 숫자로 시작해<br><span class="hl">한 줄 결론</span>으로 끝납니다</h1>
+      <p class="lead">오늘 만드는 <b>5개 장표</b> — 운영 대시보드 · 민원 유형 분석 · 승인 흐름 ·
+        숫자 나열에서 큰 숫자로 · 차트 선택 치트시트.<br>각 장표를 만든 <b>AI 지시문(프롬프트)</b>을 그대로 열어 드립니다.</p>
+    </div>
+    <div class="fig">
+      <div class="specimen">
+        <div class="st">오늘 바꾸는 것 · 보고의 사다리</div>
+        <div class="srow">
+          <div class="gl"><svg width="60" height="34" viewBox="0 0 60 34"><rect x="1" y="1" width="58" height="32" rx="3" fill="#fff" stroke="#DCE4EE"/><line x1="7" y1="9" x2="53" y2="9" stroke="#C6D0DD" stroke-width="2"/><line x1="7" y1="16" x2="53" y2="16" stroke="#C6D0DD" stroke-width="2"/><line x1="7" y1="23" x2="38" y2="23" stroke="#C6D0DD" stroke-width="2"/></svg></div>
+          <div class="tx"><strong>숫자 나열</strong><span>읽는 사람이 결론을 찾아야</span></div><div class="ar">→</div>
+        </div>
+        <div class="srow">
+          <div class="gl"><svg width="60" height="34" viewBox="0 0 60 34"><rect x="1" y="6" width="28" height="24" rx="2" fill="#fff" stroke="#DCE4EE"/><text x="4" y="22" font-size="11" font-weight="800" fill="#123E6B">96%</text><rect x="32" y="8" width="26" height="6" rx="2" fill="#E7F0F7"/><rect x="32" y="18" width="26" height="6" rx="2" fill="#E7F0F7"/></svg></div>
+          <div class="tx"><strong>큰 숫자 + 근거</strong><span>결론이 숫자 하나일 때</span></div><div class="ar">→</div>
+        </div>
+        <div class="srow">
+          <div class="gl"><svg width="60" height="34" viewBox="0 0 60 34"><line x1="1" y1="32" x2="58" y2="32" stroke="#DCE4EE"/><rect x="6" y="20" width="8" height="12" fill="#B9CEDA"/><rect x="18" y="14" width="8" height="18" fill="#B9CEDA"/><rect x="30" y="17" width="8" height="15" fill="#B9CEDA"/><rect x="42" y="6" width="8" height="26" fill="#256E9E"/></svg></div>
+          <div class="tx"><strong>추이·비교</strong><span>언제, 어디서 달라졌나</span></div><div class="ar">→</div>
+        </div>
+        <div class="srow">
+          <div class="gl"><svg width="60" height="34" viewBox="0 0 60 34"><rect x="1" y="4" width="56" height="8" rx="2" fill="#E7F0F7"/><rect x="1" y="13" width="34" height="8" rx="2" fill="#C6DAE6"/><rect x="1" y="22" width="46" height="8" rx="2" fill="#9CBFD4"/></svg></div>
+          <div class="tx"><strong>대시보드</strong><span>매일 보는 화면으로</span></div><div class="ar">✓</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div><b>준비물</b> · 노트북(있으면) · 내 업무에서 자주 쓰는 표나 통계 1개</div>
+    <div>다섯 장표 · 여덟 장</div>
+  </div>
+</section>
+
+<!-- ================= 오늘의 지도 ================= -->
+<section class="slide" data-tab="오늘의 지도">
+  <div class="kicker"><s></s>오늘의 지도 <em>다섯 장표가 답하는 다섯 질문</em></div>
+  <h1 class="title">보고 장표는 <span class="hl">다섯 개의 질문</span>으로 정리됩니다</h1>
+  <p class="sub">질문이 정해지면 그림의 형태가 정해지고, 형태가 정해지면 AI에게 시키는 말이 짧아집니다.</p>
+
+  <div class="body">
+    <div class="mapgrid">
+      <div class="mcard">
+        <div class="no">장표 01 · 지표·추이</div>
+        <div class="glyph">
+          <svg width="170" height="80" viewBox="0 0 170 80">
+            <rect x="4" y="6" width="50" height="20" rx="3" fill="#E7F0F7"/>
+            <rect x="58" y="6" width="50" height="20" rx="3" fill="#E7F0F7"/>
+            <rect x="112" y="6" width="50" height="20" rx="3" fill="#E7F0F7"/>
+            <text x="9" y="20" font-size="9" font-weight="700" fill="#123E6B">78.4%</text>
+            <text x="63" y="20" font-size="9" font-weight="700" fill="#123E6B">1,248억</text>
+            <text x="117" y="20" font-size="9" font-weight="700" fill="#123E6B">71%</text>
+            <polyline points="6,66 30,60 54,62 78,50 102,46 126,40 150,34 164,30" fill="none" stroke="#256E9E" stroke-width="2"/>
+            <polyline points="6,70 164,22" fill="none" stroke="#C0CBD8" stroke-width="1.5" stroke-dasharray="3 3"/>
+          </svg>
+        </div>
+        <h3>“지금<br>어디쯤인가?”</h3>
+        <p>지표와 추이를 한 화면에</p>
+        <ul><li>지표 띠 + 추이 선</li><li>목표 대비 격차 표시</li><li>강조는 한 곳</li></ul>
+        <div class="tag">→ 운영 대시보드</div>
+      </div>
+      <div class="mcard">
+        <div class="no">장표 02 · 분포·비교</div>
+        <div class="glyph">
+          <svg width="170" height="80" viewBox="0 0 170 80">
+            <rect x="4" y="10" width="56" height="10" rx="2" fill="#256E9E"/>
+            <rect x="4" y="26" width="44" height="10" rx="2" fill="#B9CEDA"/>
+            <rect x="4" y="42" width="36" height="10" rx="2" fill="#B9CEDA"/>
+            <rect x="4" y="58" width="28" height="10" rx="2" fill="#B9CEDA"/>
+            <rect x="78" y="8" width="22" height="16" rx="2" fill="#DCE9F2"/><rect x="102" y="8" width="22" height="16" rx="2" fill="#DCE9F2"/><rect x="126" y="8" width="22" height="16" rx="2" fill="#8FB6D0"/><rect x="150" y="8" width="16" height="16" rx="2" fill="#256E9E"/>
+            <rect x="78" y="26" width="22" height="16" rx="2" fill="#DCE9F2"/><rect x="102" y="26" width="22" height="16" rx="2" fill="#DCE9F2"/><rect x="126" y="26" width="22" height="16" rx="2" fill="#DCE9F2"/><rect x="150" y="26" width="16" height="16" rx="2" fill="#8FB6D0"/>
+            <rect x="78" y="44" width="22" height="16" rx="2" fill="#DCE9F2"/><rect x="102" y="44" width="22" height="16" rx="2" fill="#8FB6D0"/><rect x="126" y="44" width="22" height="16" rx="2" fill="#DCE9F2"/><rect x="150" y="44" width="16" height="16" rx="2" fill="#DCE9F2"/>
+            <rect x="78" y="62" width="22" height="12" rx="2" fill="#DCE9F2"/><rect x="102" y="62" width="22" height="12" rx="2" fill="#DCE9F2"/><rect x="126" y="62" width="22" height="12" rx="2" fill="#DCE9F2"/><rect x="150" y="62" width="16" height="12" rx="2" fill="#DCE9F2"/>
+          </svg>
+        </div>
+        <h3>“어디에<br>몰려 있나?”</h3>
+        <p>유형과 시점을 함께 볼 때</p>
+        <ul><li>막대 + 히트맵</li><li>가장 큰 칸 하나 표시</li><li>합계를 맞춰 두기</li></ul>
+        <div class="tag">→ 민원 유형 분석</div>
+      </div>
+      <div class="mcard">
+        <div class="no">장표 03 · 절차·담당</div>
+        <div class="glyph">
+          <svg width="170" height="80" viewBox="0 0 170 80">
+            <rect x="4" y="30" width="24" height="20" rx="3" fill="#fff" stroke="#C6D5E2"/>
+            <rect x="36" y="30" width="24" height="20" rx="3" fill="#fff" stroke="#C6D5E2"/>
+            <rect x="68" y="30" width="24" height="20" rx="3" fill="#FAE9CE" stroke="#D9B073"/>
+            <rect x="100" y="30" width="24" height="20" rx="3" fill="#fff" stroke="#C6D5E2"/>
+            <rect x="132" y="30" width="24" height="20" rx="3" fill="#fff" stroke="#C6D5E2"/>
+            <polyline points="28,40 34,40 34,40" stroke="#B9C6D6" stroke-width="1.5"/>
+            <line x1="28" y1="40" x2="36" y2="40" stroke="#B9C6D6" stroke-width="1.5"/>
+            <line x1="60" y1="40" x2="68" y2="40" stroke="#B9C6D6" stroke-width="1.5"/>
+            <line x1="92" y1="40" x2="100" y2="40" stroke="#B9C6D6" stroke-width="1.5"/>
+            <line x1="124" y1="40" x2="132" y2="40" stroke="#B9C6D6" stroke-width="1.5"/>
+            <rect x="68" y="56" width="24" height="14" fill="#D9B073" rx="2"/>
+            <text x="94" y="66" font-size="8" fill="#A9762A" font-weight="700">5.2일</text>
+          </svg>
+        </div>
+        <h3>“어디서<br>멈추나?”</h3>
+        <p>단계와 담당이 있을 때</p>
+        <ul><li>단계 흐름도</li><li>가장 긴 단계 표시</li><li>담당을 함께</li></ul>
+        <div class="tag">→ 승인 흐름</div>
+      </div>
+      <div class="mcard">
+        <div class="no">장표 04 · 전후</div>
+        <div class="glyph">
+          <svg width="170" height="80" viewBox="0 0 170 80">
+            <rect x="4" y="10" width="66" height="60" rx="3" fill="#F7F9FB" stroke="#DCE4EE"/>
+            <line x1="10" y1="20" x2="64" y2="20" stroke="#C6D0DD" stroke-width="2"/>
+            <line x1="10" y1="28" x2="64" y2="28" stroke="#C6D0DD" stroke-width="2"/>
+            <line x1="10" y1="36" x2="50" y2="36" stroke="#C6D0DD" stroke-width="2"/>
+            <line x1="10" y1="44" x2="60" y2="44" stroke="#C6D0DD" stroke-width="2"/>
+            <path d="M76 40 h14" stroke="#A9762A" stroke-width="2"/><path d="M86 35 l5 5 -5 5" fill="none" stroke="#A9762A" stroke-width="2"/>
+            <rect x="98" y="10" width="68" height="60" rx="3" fill="#F2F8FC" stroke="#CBDEEA"/>
+            <text x="103" y="34" font-size="17" font-weight="800" fill="#123E6B" letter-spacing="-.5">96.2%</text>
+            <rect x="103" y="42" width="58" height="5" rx="2" fill="#C6DAE6"/>
+            <rect x="103" y="52" width="34" height="5" rx="2" fill="#8FB6D0"/>
+          </svg>
+        </div>
+        <h3>“무엇이<br>달라졌나?”</h3>
+        <p>같은 내용, 다른 형식</p>
+        <ul><li>결론을 제목으로</li><li>숫자 하나를 크게</li><li>강조는 한 곳만</li></ul>
+        <div class="tag">→ 숫자 나열에서 장표로</div>
+      </div>
+      <div class="mcard">
+        <div class="no">장표 05 · 도구</div>
+        <div class="glyph">
+          <svg width="170" height="80" viewBox="0 0 170 80">
+            <rect x="4" y="6" width="38" height="30" rx="3" fill="#fff" stroke="#DCE4EE"/><polyline points="9,30 18,20 27,24 37,12" fill="none" stroke="#256E9E" stroke-width="2"/>
+            <rect x="46" y="6" width="38" height="30" rx="3" fill="#fff" stroke="#DCE4EE"/><rect x="51" y="22" width="5" height="9" fill="#8FB6D0"/><rect x="59" y="17" width="5" height="14" fill="#8FB6D0"/><rect x="67" y="24" width="5" height="7" fill="#8FB6D0"/>
+            <rect x="88" y="6" width="38" height="30" rx="3" fill="#fff" stroke="#DCE4EE"/><circle cx="107" cy="21" r="9" fill="none" stroke="#8FB6D0" stroke-width="5" stroke-dasharray="20 100"/>
+            <rect x="130" y="6" width="36" height="30" rx="3" fill="#fff" stroke="#DCE4EE"/><rect x="135" y="20" width="7" height="11" fill="#B8CBD8"/><rect x="144" y="13" width="7" height="18" fill="#B8CBD8"/><rect x="153" y="24" width="7" height="7" fill="#B8CBD8"/>
+            <rect x="4" y="44" width="38" height="30" rx="3" fill="#fff" stroke="#DCE4EE"/><path d="M10 68 l6-6 6 6 6-6 6 6" fill="none" stroke="#A9762A" stroke-width="1.6"/>
+            <rect x="46" y="44" width="38" height="30" rx="3" fill="#fff" stroke="#DCE4EE"/><circle cx="58" cy="56" r="2" fill="#8FB6D0"/><circle cx="70" cy="62" r="2" fill="#8FB6D0"/><circle cx="76" cy="52" r="2" fill="#256E9E"/>
+            <rect x="88" y="44" width="38" height="30" rx="3" fill="#fff" stroke="#DCE4EE"/><rect x="93" y="58" width="26" height="5" rx="2" fill="#B8CBD8"/><rect x="93" y="52" width="16" height="4" rx="2" fill="#8FB6D0"/>
+            <rect x="130" y="44" width="36" height="30" rx="3" fill="#fff" stroke="#DCE4EE"/><path d="M136 64 l6-8 6 5 6-10 6 6" fill="none" stroke="#8FB6D0" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3>“무슨 그림<br>으로?”</h3>
+        <p>형태를 고르는 기준</p>
+        <ul><li>질문 → 형태 표</li><li>여덟 가지면 충분</li><li>고른 뒤에 색</li></ul>
+        <div class="tag">→ 차트 선택 치트시트</div>
+      </div>
+    </div>
+    <div class="band">
+      <div><i>1</i><div><b>장표부터 보여 준다</b><span>“이 장면을 15분에 만든다고 하면?” 질문을 던집니다.</span></div></div>
+      <div><i>2</i><div><b>프롬프트를 연다</b><span>각 장표 오른쪽 아래 버튼(또는 <b style="display:inline;color:#173F5F">P</b> 키)으로 지시문을 엽니다.</span></div></div>
+      <div><i>3</i><div><b>숫자만 바꾼다</b><span>형식은 그대로 두고 우리 부서 숫자로 다시 시킵니다.</span></div></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="src">데이터 시각화 실습 · 북구청 직무교육</div>
+    <div class="right"><span class="pg">02 / 08</span></div>
+  </div>
+</section>
+
+<!-- ================= 장표 1: 대시보드 ================= -->
+<section class="slide" data-tab="① 운영 대시보드">
+  <div class="kicker"><s></s>장표 01 <em>운영 대시보드 · 지표 띠 + 추이 + 구성</em></div>
+  <h1 class="title">연말 집행이 계획보다 <span class="hl">344억 늦고</span>, 사업 진척은 목표에 4%p 못 미칩니다</h1>
+  <p class="sub">질문 — “지금 어디쯤인가?” · 2026년 12월 15일 기준 · 예산 1,592억 / 집행 1,248억 · 단위: 억 원, %</p>
+
+  <div class="body">
+    <div class="kpiband">
+      <div class="kcell"><div class="k">예산 집행률</div><div class="v num">78.4<small>%</small></div><div class="d">연간 예산 1,592억</div></div>
+      <div class="kcell"><div class="k">누계 집행액</div><div class="v num">1,248<small>억</small></div><div class="d">계획 1,592억</div></div>
+      <div class="kcell bad"><div class="k">사업 진척률</div><div class="v num">71<small>%</small></div><div class="d">목표 75% · 4%p 미달</div></div>
+      <div class="kcell"><div class="k">민원 처리율</div><div class="v num">96.2<small>%</small></div><div class="d">17,720 / 18,420건</div></div>
+      <div class="kcell"><div class="k">민원 평균 처리일</div><div class="v num">3.4<small>일</small></div><div class="d">전분기 4.0일</div></div>
+      <div class="kcell bad"><div class="k">집행률 75% 미만</div><div class="v num">2<small>곳</small></div><div class="d">도시건설 · 문화관광</div></div>
+    </div>
+
+    <div class="dash">
+      <div class="hero">
+        <div class="ptitle">
+          <h4>누적 집행액과 계획 — 12월 15일까지 1,248억 / 계획 1,592억</h4>
+          <span>단위: 억 원</span>
+        </div>
+        <div id="budgetChart" style="flex:1;min-height:0;display:flex;align-items:center"></div>
+      </div>
+      <div class="side">
+        <div class="panel">
+          <div class="ptitle"><h4>세출 구성</h4><span>1,592억 기준</span></div>
+          <div class="segbar" id="segBar"></div>
+          <div class="legend" id="segLegend"></div>
+        </div>
+        <div class="panel">
+          <div class="ptitle"><h4>부서별 집행률</h4><span>목표 75%</span></div>
+          <div class="hlist" id="deptBars"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="src">자료: 재정·사업 관리 시스템 추출(수업 시연용 예시 수치) · 기준일 2026. 12. 15. · 막대와 칸에 마우스를 올리면 값이 보입니다.</div>
+    <div class="right"><button class="pbtn" data-prompt><svg viewBox="0 0 16 16"><path d="M5 4l-3 4 3 4M11 4l3 4-3 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>이 차트를 만든 AI 프롬프트 보기</button><span class="pg">03 / 08</span></div>
+  </div>
+
+  <div class="prompt-src" hidden>너는 지방자치단체 보고용 대시보드를 만드는 디자이너다.
+아래 자료를 '운영 대시보드' 한 화면(1280×720)으로 만들어 줘.
+
+[자료 · 2026년, 단위 억 원]
+- 연간 예산 1,592억, 12월 15일까지 누계 집행 1,248억(78.4%)
+- 월별 누계 실적: 62, 118, 196, 281, 372, 455, 536, 624, 719, 838, 985, 1248
+- 월별 누계 계획: 133, 265, 398, 531, 664, 796, 929, 1062, 1195, 1327, 1460, 1592
+- 사업 진척률 71%(목표 75%), 민원 처리율 96.2%(17,720/18,420건), 민원 평균 처리일 3.4일
+- 세출 구성: 인건비 28%, 사업비 46%, 시설·용역 18%, 예비·기타 8%
+- 부서별 집행률: 보건소 88, 기획감사 84, 행정지원 81, 사회복지 79, 도시건설 74, 문화관광 72
+
+[형식]
+- 맨 위 지표 띠 6칸: 예산 집행률 / 누계 집행액 / 사업 진척률 / 민원 처리율 / 민원 평균 처리일 / 75% 미만 부서
+- 지표 칸마다 라벨(10px) + 값(23px 굵게) + 한 줄 설명. 미달인 두 칸만 붉은 글씨.
+- 가운데 큰 차트: 누계 실적(굵은 선 + 옅은 면)과 계획(회색 점선)을 한 축에. 12월 격차를 화살표와 "344억 부족" 라벨로 표시
+- 오른쪽 위: 세출 구성 100% 가로 막대 + 범례, 오른쪽 아래: 부서별 집행률 막대 6줄(75% 목표선을 세로 점선으로)
+- 제목은 결론 두 문장: "연말 집행이 계획보다 344억 늦고, 사업 진척은 목표에 4%p 못 미칩니다"
+- 부제에 기준일과 단위를 반드시. 각주에 "자료: 재정·사업 관리 시스템" 표기
+- 색은 남색 계열 한 가지 + 경고 한 가지. 강조는 미달 지표와 12월 격차 두 곳까지만.
+
+[주의]
+- 두 선은 같은 단위(억 원)이므로 축은 하나만 쓸 것
+- 누계 그래프이므로 0에서 시작하고, 중간을 자르지 말 것
+- 지표 띠의 값과 차트 값이 서로 맞는지 마지막에 검산해서 알려 줄 것</div>
+</section>
+
+<!-- ================= 장표 2: 민원 분석 ================= -->
+<section class="slide" data-tab="② 민원 분석">
+  <div class="kicker"><s></s>장표 02 <em>분포·비교 · 막대 + 히트맵</em></div>
+  <h1 class="title">민원은 주차·교통에 <span class="hl">4분의 1이 몰려 있고</span>, 3분기부터 더 늘었습니다</h1>
+  <p class="sub">질문 — “어디에 몰려 있나?” · 2026년 1~4분기 접수 18,420건 · 단위: 건 · 가장 진한 칸이 주차·교통 4분기입니다.</p>
+
+  <div class="body">
+    <div style="display:grid;grid-template-columns:566px 1fr;gap:24px;flex:1;min-height:0">
+      <div style="display:flex;flex-direction:column;min-height:0">
+        <div class="ptitle"><h4 style="font-size:12px;font-weight:700;color:var(--ink2)">유형별 접수 건수 — 연간</h4><span>18,420건</span></div>
+        <div id="typeBars" style="flex:1"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;min-height:0;gap:12px">
+        <div class="ptitle"><h4 style="font-size:12px;font-weight:700;color:var(--ink2)">유형 × 분기 — 접수 건수</h4><span>진할수록 많음</span></div>
+        <div class="hm" id="heatmap"></div>
+        <div class="note" style="margin-top:auto">
+          <div class="item"><i>1</i><p><b>주차·교통이 4,860건(26%)</b>으로 가장 많고, 3분기 1,290건 → 4분기 1,380건으로 두 분기 연속 늘었습니다.</p></div>
+          <div class="item"><i>2</i><p><b>도로·시설과 건축·주택은 분기별로 거의 같습니다.</b> 계절 요인이 없다는 뜻이므로 인력은 고르게 두면 됩니다.</p></div>
+          <div class="item"><i>3</i><p><b>막대와 히트맵의 합이 같아야 합니다.</b> 유형별 합계 = 18,420건, 분기별 합계 = 4,010 + 4,140 + 4,400 + 4,410.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="src">자료: 민원 처리 시스템 유형·분기 집계(수업 시연용 예시 수치) · 기준일 2026. 12. 15. · 칸에 마우스를 올리면 값이 보입니다.</div>
+    <div class="right"><button class="pbtn" data-prompt><svg viewBox="0 0 16 16"><path d="M5 4l-3 4 3 4M11 4l3 4-3 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>이 차트를 만든 AI 프롬프트 보기</button><span class="pg">04 / 08</span></div>
+  </div>
+
+  <div class="prompt-src" hidden>아래 민원 집계를 '막대 + 히트맵' 한 장으로 만들어 줘. 결론은 "주차·교통이 4분의 1, 3분기부터 증가".
+
+[자료 · 2026년, 단위 건]
+주차·교통: 1050, 1140, 1290, 1380 (합 4,860)
+도로·시설: 980, 920, 940, 900 (합 3,740)
+환경·소음: 720, 760, 840, 800 (합 3,120)
+복지·보건: 700, 740, 770, 770 (합 2,980)
+건축·주택: 560, 580, 560, 560 (합 2,260)
+기타: 1,460 (분기 배분 없음)
+합계: 18,420건
+
+[형식]
+- 왼쪽 45%: 유형별 연간 건수 가로 막대 6줄. 주차·교통만 진한 남색, 나머지는 옅은 회청색. 값과 비율을 막대 오른쪽에.
+- 오른쪽 55%: 유형(5) × 분기(4) 히트맵. 칸 값에 따라 옅은 회색 → 진한 남색 5단계. 가장 진한 칸(주차·교통 4분기)에만 테두리.
+- 히트맵 오른쪽 아래에 읽는 법 3줄: ① 주차·교통 26% ② 분기별로 고른 유형 ③ 합계 검산
+- 제목은 결론: "민원은 주차·교통에 4분의 1이 몰려 있고, 3분기부터 더 늘었습니다"
+- 부제에 기간·단위. 각주에 출처와 기준일.
+
+[주의]
+- 히트맵 색은 값의 크기를 속이지 않도록 같은 눈금(최소~최대)으로 칠할 것. 값이 0인 칸은 빈 칸으로.
+- 막대·히트맵·합계가 서로 맞는지 마지막에 검산해 표로 보여 줄 것
+- 색을 6단계 이상 쓰지 말 것(프로젝터에서 구분 안 됨)</div>
+</section>
+
+<!-- ================= 장표 3: 승인 흐름 ================= -->
+<section class="slide" data-tab="③ 승인 흐름">
+  <div class="kicker"><s></s>장표 03 <em>절차·담당 · 단계 흐름도</em></div>
+  <h1 class="title">사업 승인은 6단계 10.1일, <span class="hl">그 절반이 관련부서 협의</span>입니다</h1>
+  <p class="sub">질문 — “어디서 멈추나?” · 2026년 처리한 사업 승인 312건의 평균 · 단위: 일.</p>
+
+  <div class="body">
+    <div class="flow" style="height:158px">
+      <div class="step"><div class="n">STEP 1</div><h3>접수</h3><p>사업 부서에서<br>요청서 제출</p><div class="who">민원실</div></div>
+      <div class="arrow"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="step"><div class="n">STEP 2</div><h3>분류·배분</h3><p>예산·사업 구분<br>담당자 지정</p><div class="who">민원실</div></div>
+      <div class="arrow"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="step"><div class="n">STEP 3</div><h3>부서 검토</h3><p>요건·예산 확인<br>보완 요구</p><div class="who">사업부서</div></div>
+      <div class="arrow"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="step key"><div class="n">STEP 4 · 여기서 멈춥니다</div><h3>관련부서 협의</h3><p>순차 협의<br>회신 대기</p><div class="who">협의부서 3~5곳</div></div>
+      <div class="arrow"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="step"><div class="n">STEP 5</div><h3>결재</h3><p>부서장 · 국장<br>전자결재</p><div class="who">부서장·국장</div></div>
+      <div class="arrow"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="step"><div class="n">STEP 6</div><h3>회신·종결</h3><p>결과 통보<br>기록 보관</p><div class="who">민원실</div></div>
+    </div>
+
+    <div>
+      <div class="ptitle"><h4 style="font-size:12px;font-weight:700;color:var(--ink2)">단계별 평균 소요일</h4><span>합계 10.1일</span></div>
+      <div class="durbars" id="durBars" style="height:150px"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;height:148px">
+      <div class="panel" style="padding:12px 15px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:10.5px;color:var(--faint);font-weight:700">협의 1건 평균</div>
+        <div style="font-size:26px;font-weight:800;color:var(--warm);letter-spacing:-.02em" class="num">5.2일 <span style="font-size:11px;color:var(--muted);font-weight:600">전체의 51%</span></div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:2px">협의부서 3~5곳을 순서대로 도는 구조</div>
+      </div>
+      <div class="panel" style="padding:12px 15px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:10.5px;color:var(--faint);font-weight:700">동시 협의로 바꾸면</div>
+        <div style="font-size:26px;font-weight:800;color:var(--acc);letter-spacing:-.02em" class="num">6.4일 <span style="font-size:11px;color:var(--muted);font-weight:600">-3.7일</span></div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:2px">협의 5.2일 → 1.5일 (3곳 동시 발송)</div>
+      </div>
+      <div class="callout" style="display:flex;flex-direction:column;justify-content:center">
+        <h5>보고에 쓸 한 문장</h5>
+        <p>“협의를 순차에서 동시로 바꾸면 건당 3.7일이 줄어, 312건 기준 연 1,154일을 당깁니다.”</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="src">자료: 사업 승인 처리 기록(312건, 수업 시연용 예시 수치) · 기준일 2026. 12. 15. · 막대에 마우스를 올리면 값이 보입니다.</div>
+    <div class="right"><button class="pbtn" data-prompt><svg viewBox="0 0 16 16"><path d="M5 4l-3 4 3 4M11 4l3 4-3 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>이 차트를 만든 AI 프롬프트 보기</button><span class="pg">05 / 08</span></div>
+  </div>
+
+  <div class="prompt-src" hidden>아래 처리 절차를 '단계 흐름도 + 단계별 소요일' 한 장으로 만들어 줘.
+결론은 "6단계 10.1일, 절반이 관련부서 협의".
+
+[자료]
+- ① 접수 0.3일(민원실) ② 분류·배분 0.5일(민원실) ③ 부서 검토 2.1일(사업부서)
+  ④ 관련부서 협의 5.2일(협의부서 3~5곳) ⑤ 결재 1.4일(부서장·국장) ⑥ 회신·종결 0.6일(민원실)
+- 합계 10.1일, 대상 312건
+- 개선안: 협의를 순차 → 동시로 바꾸면 1.5일 (총 6.4일, -3.7일)
+
+[형식]
+- 위: 단계 카드 6개를 왼쪽에서 오른쪽으로, 카드마다 STEP 번호·단계명·한 줄 설명·담당
+- ④번 카드만 옅은 주황 배경 + 테두리 진하게, 카드 위에 "여기서 멈춥니다" 표시
+- 아래: 같은 6칸 위치에 단계별 소요일 막대(높이 = 일수), ④번만 주황. 값은 막대 위에 숫자로
+- 맨 아래 3칸: 협의 5.2일(51%) / 동시 협의로 바꾸면 6.4일(-3.7일) / 보고에 쓸 한 문장
+- 제목은 결론: "사업 승인은 6단계 10.1일, 그 절반이 관련부서 협의입니다"
+- 부제에 대상 건수와 기준일. 단계는 6개를 넘기지 말 것.
+
+[주의]
+- 화살표는 단계 사이에 하나씩만, 되돌아가는 화살표는 넣지 말 것(보완·재검토가 있으면 각주로)
+- 막대 높이의 합이 10.1일과 맞는지 검산해서 알려 줄 것
+- 개선안 숫자는 '가정'임을 각주에 명시</div>
+</section>
+
+<!-- ================= 장표 4: 전/후 ================= -->
+<section class="slide" data-tab="④ 전·후 장표">
+  <div class="kicker"><s></s>장표 04 <em>전후 비교 · 숫자 나열에서 장표로</em></div>
+  <h1 class="title">같은 숫자도 <span class="hl">큰 숫자 하나와 둘의 비교</span>로 바꾸면 결론이 보입니다</h1>
+  <p class="sub">질문 — “무엇이 달라졌나?” · 왼쪽은 지금 보고서 문단, 오른쪽은 같은 내용을 장표 한 장으로 바꾼 것.</p>
+
+  <div class="body">
+    <div class="ba">
+      <div class="bacol">
+        <div class="balabel">지금 · 보고서 문단 <span class="pill">숫자 9개 · 640자</span></div>
+        <div class="doc">
+          <div class="dt">2026년 민원 처리 현황 보고</div>
+          <p>1. 2026년 1월부터 12월 15일까지 접수된 민원은 총 <b>18,420건</b>이며, 이 중 <b>17,720건</b>을 처리하여
+            처리율은 <b>96.2%</b>입니다. 미처리 700건은 처리 중에 있습니다.</p>
+          <p style="margin-top:10px">2. 유형별로는 <b>주차·교통 4,860건</b>, 도로·시설 3,740건, 환경·소음 3,120건,
+            복지·보건 2,980건, 건축·주택 2,260건, 기타 1,460건 순입니다.</p>
+          <p style="margin-top:10px">3. 평균 처리일은 <b>3.4일</b>이며, 전분기 4.0일 대비 0.6일 단축되었습니다.
+            주차·교통 민원은 3분기 1,290건에서 4분기 <b>1,380건</b>으로 증가하였습니다.</p>
+          <p style="margin-top:10px;font-size:10.5px;color:#9AA7B6">4. 기타 세부 사항은 붙임 자료와 같습니다.</p>
+          <div style="margin-top:auto;text-align:right;font-size:11px;color:#7C8A9A;line-height:1.7;padding-top:18px">
+            2026. 12. 15.<br><b style="color:#5A6677">북구청 민원봉사과장</b>
+          </div>
+        </div>
+      </div>
+      <div class="bamid">
+        <svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#A9762A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="bacol">
+        <div class="balabel after">바꾼 뒤 · 장표 한 장 <span class="pill">결론 1 · 근거 3 · 비교 2</span></div>
+        <div class="mock">
+          <div class="mk">민원 처리 현황 · 2026. 1. 1. ~ 12. 15.</div>
+          <h3>민원 10건 중 9.6건은 기한 안에 끝났고, <em>늘어난 것은 주차 하나</em>입니다</h3>
+          <div class="mrow">
+            <div><div class="bign num">96.2<small>%</small></div>
+              <div style="font-size:9.5px;color:var(--faint);margin-top:2px">처리 17,720 / 접수 18,420</div></div>
+            <div class="proofs">
+              <div>미처리<b>700건</b></div>
+              <div>평균 처리일<b>3.4일</b></div>
+              <div>전분기 대비<b>-0.6일</b></div>
+              <div>주차·교통 비중<b>26%</b></div>
+            </div>
+          </div>
+          <div class="cmp">
+            <div class="ct">주차·교통 민원 — 3분기와 4분기</div>
+            <div class="duo">
+              <div class="d"><div class="lab"><span>3분기</span><b class="num">1,290건</b></div><div class="bar" style="width:93%"></div></div>
+              <div class="d"><div class="lab"><span>4분기</span><b class="num">1,380건</b></div><div class="bar b2" style="width:100%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="barules">
+      <div class="rule"><i>1</i><div><b>결론을 제목으로</b>“현황 보고”가 아니라 “9.6건은 기한 안에 끝났다”</div></div>
+      <div class="rule"><i>2</i><div><b>숫자 하나를 크게</b>가장 중요한 한 값만 52px, 나머지는 근거 칸으로</div></div>
+      <div class="rule"><i>3</i><div><b>둘은 나란히</b>비교할 값 2개는 같은 자리에 같은 길이로</div></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="src">원문: 민원 처리 현황 보고(수업용으로 각색한 예시) · 수치는 앞 장표와 같습니다.</div>
+    <div class="right"><button class="pbtn" data-prompt><svg viewBox="0 0 16 16"><path d="M5 4l-3 4 3 4M11 4l3 4-3 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>이 차트를 만든 AI 프롬프트 보기</button><span class="pg">06 / 08</span></div>
+  </div>
+
+  <div class="prompt-src" hidden>아래 보고서 문단을 '장표 한 장'으로 바꿔 줘. 형식은 임원 보고용.
+
+[원문]
+1. 2026년 1월부터 12월 15일까지 접수된 민원은 총 18,420건이며, 이 중 17,720건을 처리하여 처리율은 96.2%입니다. 미처리 700건은 처리 중에 있습니다.
+2. 유형별로는 주차·교통 4,860건, 도로·시설 3,740건, 환경·소음 3,120건, 복지·보건 2,980건, 건축·주택 2,260건, 기타 1,460건 순입니다.
+3. 평균 처리일은 3.4일이며, 전분기 4.0일 대비 0.6일 단축되었습니다. 주차·교통 민원은 3분기 1,290건에서 4분기 1,380건으로 증가하였습니다.
+
+[시킬 일]
+1) 결론 한 문장을 먼저 써 줘. 숫자를 나열하지 말고 의미로: "민원 10건 중 9.6건은 기한 안에 끝났고, 늘어난 것은 주차 하나입니다"
+2) 결론이 걸린 숫자 1개(96.2%)만 52px로 크게. 나머지는 2×2 근거 칸에 12~13px로.
+3) 비교할 값 2개(3분기 1,290 / 4분기 1,380)는 '둘 나란히' 배치로 같은 기준선에서 길이 비교. 두 막대의 최댓값을 같게 맞출 것.
+4) 자료에 없는 값은 만들지 말고, 계산한 값(예: 미처리 700건)은 계산식과 함께 각주에.
+5) 오른쪽에 이 장표, 왼쪽에 원문 문단을 나란히 두고 가운데 화살표 하나. 아래에 바꾼 규칙 3개.
+6) 1280×720, 흰 배경, 본문 11px 이상.
+
+[주의]
+- 96.2%가 '처리율'임을 장표 안에서 바로 알 수 있게(분모 18,420건) 표기
+- 강조색은 한 곳에만. 두 막대 중 한쪽만 진하게.</div>
+</section>
+
+<!-- ================= 장표 5: 치트시트 ================= -->
+<section class="slide" data-tab="⑤ 차트 선택표">
+  <div class="kicker"><s></s>장표 05 <em>도구 · 차트 선택 치트시트</em></div>
+  <h1 class="title">질문이 형태를 정합니다 — <span class="hl">이 여덟 개면 실무 보고의 90%</span>입니다</h1>
+  <p class="sub">질문 — “무슨 그림으로?” · 왼쪽 위 네 개(추이·비교·비율·절차)가 가장 자주 쓰입니다.</p>
+
+  <div class="body">
+    <div class="sheet">
+      <div class="scard">
+        <div class="q">추이</div>
+        <h3>언제 늘고 줄었나</h3>
+        <div class="g"><svg viewBox="0 0 220 52"><line x1="4" y1="46" x2="216" y2="46" stroke="#DCE4EE"/><polyline points="10,36 40,30 70,33 100,20 130,24 160,14 200,8" fill="none" stroke="#256E9E" stroke-width="2.4"/><circle cx="200" cy="8" r="3.4" fill="#fff" stroke="#256E9E" stroke-width="2"/></svg></div>
+        <p><b>선 차트</b> · 시간은 가로축, 값은 세로축. 0에서 시작 · 예: 월별 민원 접수</p>
+      </div>
+      <div class="scard">
+        <div class="q">비교</div>
+        <h3>어느 쪽이 큰가</h3>
+        <div class="g"><svg viewBox="0 0 220 52"><line x1="4" y1="46" x2="216" y2="46" stroke="#DCE4EE"/><rect x="18" y="18" width="26" height="28" fill="#B9CEDA"/><rect x="56" y="10" width="26" height="36" fill="#256E9E"/><rect x="94" y="26" width="26" height="20" fill="#B9CEDA"/><rect x="132" y="30" width="26" height="16" fill="#B9CEDA"/><rect x="170" y="22" width="26" height="24" fill="#B9CEDA"/></svg></div>
+        <p><b>막대 차트</b> · 항목끼리 길이 비교 · 예: 부서별 건수</p>
+      </div>
+      <div class="scard">
+        <div class="q">비율</div>
+        <h3>전체에서 몇 %인가</h3>
+        <div class="g"><svg viewBox="0 0 220 52"><rect x="4" y="20" width="212" height="16" rx="3" fill="#E7F0F7"/><rect x="4" y="20" width="76" height="16" fill="#256E9E"/><rect x="80" y="20" width="56" height="16" fill="#7FA9C6"/><rect x="136" y="20" width="52" height="16" fill="#B9CEDA"/><rect x="188" y="20" width="28" height="16" fill="#D8E4EE"/></svg></div>
+        <p><b>구성 막대</b> · 합은 100%, 조각은 5개 이하 · 예: 세출 구성</p>
+      </div>
+      <div class="scard">
+        <div class="q">절차</div>
+        <h3>어디서 멈추나</h3>
+        <div class="g"><svg viewBox="0 0 220 52"><rect x="4" y="16" width="40" height="20" rx="3" fill="#fff" stroke="#C6D5E2"/><rect x="52" y="16" width="40" height="20" rx="3" fill="#fff" stroke="#C6D5E2"/><rect x="100" y="16" width="40" height="20" rx="3" fill="#FAE9CE" stroke="#D9B073"/><rect x="148" y="16" width="40" height="20" rx="3" fill="#fff" stroke="#C6D5E2"/><path d="M186 26h12M192 21l6 5-6 5" fill="none" stroke="#B9C6D6" stroke-width="1.6"/></svg></div>
+        <p><b>단계 흐름도</b> · 담당과 소요 시간을 함께 · 예: 승인 단계</p>
+      </div>
+      <div class="scard">
+        <div class="q">분포</div>
+        <h3>값이 어디 몰리나</h3>
+        <div class="g"><svg viewBox="0 0 220 52"><line x1="4" y1="46" x2="216" y2="46" stroke="#DCE4EE"/><rect x="20" y="34" width="16" height="12" fill="#B9CEDA"/><rect x="40" y="22" width="16" height="24" fill="#B9CEDA"/><rect x="60" y="12" width="16" height="34" fill="#256E9E"/><rect x="80" y="20" width="16" height="26" fill="#B9CEDA"/><rect x="100" y="30" width="16" height="16" fill="#B9CEDA"/><rect x="120" y="38" width="16" height="8" fill="#B9CEDA"/><rect x="140" y="42" width="16" height="4" fill="#B9CEDA"/></svg></div>
+        <p><b>히스토그램</b> · 구간을 나눠 세기 · 예: 처리 기간 분포</p>
+      </div>
+      <div class="scard">
+        <div class="q">관계</div>
+        <h3>둘이 같이 움직이나</h3>
+        <div class="g"><svg viewBox="0 0 220 52"><line x1="4" y1="46" x2="216" y2="46" stroke="#DCE4EE"/><line x1="4" y1="46" x2="4" y2="6" stroke="#DCE4EE"/><circle cx="26" cy="38" r="3" fill="#9CBFD4"/><circle cx="48" cy="34" r="3" fill="#9CBFD4"/><circle cx="70" cy="30" r="3" fill="#9CBFD4"/><circle cx="96" cy="24" r="3" fill="#9CBFD4"/><circle cx="120" cy="26" r="3" fill="#9CBFD4"/><circle cx="150" cy="14" r="4" fill="#256E9E"/><circle cx="176" cy="18" r="3" fill="#9CBFD4"/><line x1="14" y1="44" x2="200" y2="10" stroke="#C0CBD8" stroke-dasharray="3 3"/></svg></div>
+        <p><b>산점도</b> · 점 하나가 한 건, 벗어난 점만 강조 · 예: 인구와 민원</p>
+      </div>
+      <div class="scard">
+        <div class="q">순위</div>
+        <h3>누가 첫째인가</h3>
+        <div class="g"><svg viewBox="0 0 220 52"><line x1="4" y1="10" x2="4" y2="46" stroke="#DCE4EE"/><rect x="4" y="10" width="120" height="9" fill="#256E9E"/><rect x="4" y="23" width="86" height="9" fill="#9CBFD4"/><rect x="4" y="36" width="54" height="9" fill="#B9CEDA"/></svg></div>
+        <p><b>가로 막대</b> · 이름이 길 때, 큰 순서로 정렬 · 예: 상위 5개 동</p>
+      </div>
+      <div class="scard">
+        <div class="q">위치</div>
+        <h3>어디에 많나</h3>
+        <div class="g"><svg viewBox="0 0 220 52"><rect x="10" y="14" width="30" height="24" rx="2" fill="#D8E4EE"/><rect x="44" y="14" width="30" height="24" rx="2" fill="#8FB6D0"/><rect x="78" y="14" width="30" height="24" rx="2" fill="#256E9E"/><rect x="112" y="14" width="30" height="24" rx="2" fill="#B9CEDA"/><rect x="146" y="14" width="30" height="24" rx="2" fill="#D8E4EE"/><rect x="180" y="14" width="26" height="24" rx="2" fill="#B9CEDA"/></svg></div>
+        <p><b>단계 색 지도</b> · 지역은 20곳 안쪽일 때 · 예: 동별 건수</p>
+      </div>
+    </div>
+    <div class="rule" style="background:var(--acc-soft);border-color:#CBDEEA">
+      <i style="background:var(--acc2)">!</i>
+      <div><b>형태를 먼저, 색은 나중에</b> — 질문에 맞는 형태를 고르고 나서 강조색을 한 곳에만. 색을 먼저 고르면 결론이 사라집니다.</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="src">참고: Awesome AI Infographics의 형태 분류(막대·선·구성·분포·관계·행렬·과정·지도)를 실무 보고용으로 줄인 것.</div>
+    <div class="right"><button class="pbtn" data-prompt><svg viewBox="0 0 16 16"><path d="M5 4l-3 4 3 4M11 4l3 4-3 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>이 표를 만든 AI 프롬프트 보기</button><span class="pg">07 / 08</span></div>
+  </div>
+
+  <div class="prompt-src" hidden>아래 업무 목록을 보고, '어떤 질문에는 어떤 차트'인지 8칸 치트시트로 만들어 줘.
+대상은 지자체 실무자이고, 프로젝터로 보여 줄 자료야.
+
+[업무 예시]
+- 월별 민원 접수·처리 추이, 전년 동월 비교
+- 부서별·유형별 건수 비교, 상위 5개 순위
+- 예산 구성 비율, 세출 비중, 달성률
+- 사업 승인 절차, 담당 인계, 처리 단계별 소요일
+- 처리 기간 분포, 기한 넘긴 건
+- 인구·면적과 민원 건수의 관계
+- 동별·권역별 건수
+
+[형식]
+- 4열 × 2행 카드 8개. 카드마다: 질문 한 단어(추이/비교/비율/절차/분포/관계/순위/위치) → 제목 → 작은 그림 → 한 줄 설명
+- 각 그림은 실제 그 차트의 축소판처럼(축, 막대, 선을 넣어 알아보게)
+- 아래에 한 줄: "형태를 먼저, 색은 나중에 — 강조는 한 곳"
+- 제목: "질문이 형태를 정합니다 — 이 여덟 개면 실무 보고의 90%입니다"
+
+[주의]
+- 그림은 장식이 아니라 '그 차트가 무엇인지' 알아볼 수 있어야 함
+- 파이 차트는 넣지 말 것(조각 5개 넘으면 못 읽음)
+- 8칸을 넘기지 말 것. 더 넣고 싶으면 두 장으로 나눠 줘.</div>
+</section>
+
+<!-- ================= 정리 ================= -->
+<section class="slide" data-tab="정리">
+  <div class="kicker"><s></s>정리 <em>내일 바로 쓰는 세 문장</em></div>
+  <h1 class="title">AI에게는 “차트 그려 줘”가 아니라 <span class="hl">“무엇이 결론인지”</span>를 말합니다</h1>
+  <p class="sub">오늘 다섯 장표에 똑같이 쓴 틀입니다. 내 자료에 그대로 대입해 보세요.</p>
+
+  <div class="body">
+    <div class="closing">
+      <div class="formula">
+        <div class="fstep">
+          <div class="fn">1</div>
+          <div><h4>결론 한 문장 — 숫자가 아니라 의미</h4>
+            <p>“집행률 78.4%”가 아니라 “연말 집행이 344억 늦습니다”. 이 문장이 제목이 됩니다.</p>
+            <div class="ex"><b>오늘 장표에서</b>“민원 10건 중 9.6건은 기한 안에 끝났다” (6쪽)</div></div>
+        </div>
+        <div class="fstep">
+          <div class="fn">2</div>
+          <div><h4>형태 — 질문이 정합니다</h4>
+            <p>추이면 <code>선</code>, 비교면 <code>막대</code>, 비율이면 <code>구성</code>, 절차면 <code>흐름</code>. 색은 그다음.</p>
+            <div class="ex"><b>오늘 장표에서</b>대시보드=지표+추이 · 민원=막대+히트맵 · 승인=흐름+소요일</div></div>
+        </div>
+        <div class="fstep">
+          <div class="fn">3</div>
+          <div><h4>근거 — 단위·기준일·출처</h4>
+            <p>“자료에 있는 값만 쓰고, 단위와 기준일을 각주에. 계산한 값은 계산식을 밝혀 줘.”</p>
+            <div class="ex"><b>오늘 장표에서</b>각주 “자료: 재정·사업 관리 시스템 · 기준일 2026. 12. 15.”</div></div>
+        </div>
+        <div class="homework">
+          <h5>가져갈 숙제</h5>
+          <p>다음 주 회의에 올릴 보고 1건을 골라, <b>장표 04(전·후)</b> 형식으로 다시 써 오기. 문단은 그대로 두고 장표만 새로.</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+        <div class="checklist">
+          <h4>결재 전 5초 점검</h4>
+          <div class="ck"><svg width="13" height="13" viewBox="0 0 13 13"><path d="M2 7l3 3 6-7" fill="none" stroke="#2C6B5E" stroke-width="1.8" stroke-linecap="round"/></svg><div><b>제목이 결론인가</b> — “현황”이 아니라 “늘었습니다”</div></div>
+          <div class="ck"><svg width="13" height="13" viewBox="0 0 13 13"><path d="M2 7l3 3 6-7" fill="none" stroke="#2C6B5E" stroke-width="1.8" stroke-linecap="round"/></svg><div><b>단위·기준일이 있는가</b> — 억 원, 건, %, 2026.12.15.</div></div>
+          <div class="ck"><svg width="13" height="13" viewBox="0 0 13 13"><path d="M2 7l3 3 6-7" fill="none" stroke="#2C6B5E" stroke-width="1.8" stroke-linecap="round"/></svg><div><b>축이 하나인가</b> — 같은 단위면 축 둘로 나누지 않았는지</div></div>
+          <div class="ck"><svg width="13" height="13" viewBox="0 0 13 13"><path d="M2 7l3 3 6-7" fill="none" stroke="#2C6B5E" stroke-width="1.8" stroke-linecap="round"/></svg><div><b>강조가 한 곳인가</b> — 색 두 곳이면 결론이 사라집니다</div></div>
+          <div class="ck"><svg width="13" height="13" viewBox="0 0 13 13"><path d="M2 7l3 3 6-7" fill="none" stroke="#2C6B5E" stroke-width="1.8" stroke-linecap="round"/></svg><div><b>장표끼리 숫자가 맞는가</b> — 96.2%가 두 장에 나오면 같아야</div></div>
+        </div>
+        <div class="idx">
+          <h5>오늘 쓴 프롬프트 다섯 개 · 다시 열어 보세요</h5>
+          <div class="ixrow">
+            <span><b>①</b>대시보드 3쪽</span><span><b>②</b>민원 4쪽</span><span><b>③</b>승인 흐름 5쪽</span><span><b>④</b>전·후 6쪽</span><span><b>⑤</b>치트시트 7쪽</span>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:auto">
+          <h5>기억할 한 문장</h5>
+          <p>AI는 그림을 그려 주지만, <b>무엇을 결론으로 세울지는 말해 주지 않습니다.</b> 결론은 담당자가, 그림은 AI가 맡습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="src">데이터 시각화 실습 · 북구청 직무교육 · 2026. 12. 16. — 모든 수치는 수업 시연용 예시입니다.</div>
+    <div class="right"><span class="pg">08 / 08</span></div>
+  </div>
+</section>
+
+<div class="tip" id="tip"></div>
+</div>
+</div>
+
+<div class="pbar" id="pbar" style="width:12.5%"></div>
+
+<div class="navbar">
+  <button class="navbtn" id="prev" title="이전 (←)">‹</button>
+  <button class="navbtn" id="next" title="다음 (→)">›</button>
+  <div class="tabs" id="tabs"></div>
+  <div class="count"><b id="cur">1</b> / <span id="tot">8</span></div>
+  <button class="allbtn" id="allbtn" title="전체 슬라이드 보기">전체 보기</button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer">
+  <div class="dhead">
+    <h3>이 차트를 만든 AI 프롬프트<small id="dsub">그대로 복사해 다른 도구에 붙여 넣어도 됩니다</small></h3>
+    <button class="dbtn primary" id="copy">복사</button>
+    <button class="dbtn" id="close">닫기 (Esc)</button>
+  </div>
+  <div class="dbody"><pre id="dpre"></pre></div>
+  <div class="dfoot">팁 — 숫자와 기간만 바꿔 다시 실행하면 같은 형식의 새 장표가 나옵니다.</div>
+</div>
+
+<script>
+/* ================== 기본 ================== */
+const frame = document.getElementById('frame');
+const slides = [...document.querySelectorAll('.slide')];
+const tabsEl = document.getElementById('tabs');
+const curEl = document.getElementById('cur');
+const pbar = document.getElementById('pbar');
+const tip = document.getElementById('tip');
+const drawer = document.getElementById('drawer');
+const scrim = document.getElementById('scrim');
+const dpre = document.getElementById('dpre');
+let idx = 0;
+
+document.getElementById('tot').textContent = slides.length;
+slides.forEach((s, k) => {
+  const b = document.createElement('button');
+  b.className = 'tab';
+  b.textContent = (k + 1) + '. ' + (s.dataset.tab || '');
+  b.onclick = () => show(k);
+  tabsEl.appendChild(b);
+});
+const tabEls = [...tabsEl.children];
+
+function show(n) {
+  idx = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, k) => s.classList.toggle('active', k === idx));
+  tabEls.forEach((t, k) => t.classList.toggle('on', k === idx));
+  curEl.textContent = idx + 1;
+  pbar.style.width = ((idx + 1) / slides.length * 100).toFixed(2) + '%';
+  closePrompt();
+}
+document.getElementById('prev').onclick = () => show(idx - 1);
+document.getElementById('next').onclick = () => show(idx + 1);
+
+function fit() {
+  const stage = document.querySelector('.stage');
+  const s = Math.min((stage.clientWidth - 24) / 1280, (stage.clientHeight - 24) / 720);
+  frame.style.transform = 'scale(' + s.toFixed(4) + ')';
+}
+window.addEventListener('resize', fit);
+
+/* ================== 프롬프트 ================== */
+function openPrompt() {
+  const src = slides[idx].querySelector('.prompt-src');
+  if (!src) return;
+  dpre.textContent = src.textContent.trim();
+  dpre.scrollTop = 0;
+  drawer.classList.add('open');
+  scrim.classList.add('on');
+  document.getElementById('dsub').textContent = (idx + 1) + '번째 장표 · ' + (slides[idx].dataset.tab || '');
+}
+function closePrompt() { drawer.classList.remove('open'); scrim.classList.remove('on'); }
+document.querySelectorAll('[data-prompt]').forEach(b => b.addEventListener('click', openPrompt));
+document.getElementById('close').onclick = closePrompt;
+scrim.onclick = closePrompt;
+document.getElementById('copy').onclick = async function () {
+  const t = dpre.textContent;
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e2) {}
+    document.body.removeChild(ta);
+  }
+  this.textContent = '복사됨 ✓';
+  setTimeout(() => { this.textContent = '복사'; }, 1600);
+};
+
+/* ================== 전체 보기 ================== */
+const allbtn = document.getElementById('allbtn');
+allbtn.onclick = () => {
+  document.body.classList.toggle('allview');
+  const on = document.body.classList.contains('allview');
+  allbtn.classList.toggle('on', on);
+  allbtn.textContent = on ? '한 장씩 보기' : '전체 보기';
+  if (on) window.scrollTo(0, 0); else fit();
+};
+
+/* ================== 키보드 ================== */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closePrompt(); return; }
+  if (e.key === 'p' || e.key === 'P') { e.preventDefault(); drawer.classList.contains('open') ? closePrompt() : openPrompt(); return; }
+  if (document.body.classList.contains('allview')) return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(idx + 1); }
+  if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); show(idx - 1); }
+  if (e.key === 'Home') { e.preventDefault(); show(0); }
+  if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+  if (e.key === 'f' || e.key === 'F') {
+    if (!document.fullscreenElement) { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+    else { document.exitFullscreen && document.exitFullscreen(); }
+  }
+});
+
+/* ================== 툴팁 ================== */
+document.addEventListener('mouseover', e => {
+  const t = e.target.closest ? e.target.closest('[data-tip]') : null;
+  if (!t) { tip.style.opacity = 0; return; }
+  const r = slides[idx].getBoundingClientRect();
+  const k = r.width / 1280;
+  let x = (e.clientX - r.left) / k;
+  let y = (e.clientY - r.top) / k;
+  tip.textContent = t.getAttribute('data-tip');
+  x = Math.max(120, Math.min(1160, x));
+  tip.style.transform = (y > 60) ? 'translate(-50%,-115%)' : 'translate(-50%,18px)';
+  tip.style.left = x + 'px';
+  tip.style.top = y + 'px';
+  tip.style.opacity = 1;
+});
+document.addEventListener('mouseout', e => {
+  if (e.target.closest && e.target.closest('[data-tip]')) tip.style.opacity = 0;
+});
+
+/* ================== 예산 차트 ================== */
+(function () {
+  const host = document.getElementById('budgetChart');
+  if (!host) return;
+  const W = 724, H = 372, L = 48, R = 18, T = 26, B = 34;
+  const pw = W - L - R, ph = H - T - B;
+  const act = [62,118,196,281,372,455,536,624,719,838,985,1248];
+  const plan = [133,265,398,531,664,796,929,1062,1195,1327,1460,1592];
+  const yMax = 1700;
+  const X = k => L + pw * k / 11;
+  const Y = v => T + ph * (1 - v / yMax);
+  const K = n => n.toLocaleString('ko-KR');
+  let g = '';
+  [0, 500, 1000, 1500].forEach(v => {
+    const y = Y(v);
+    g += '<line x1="' + L + '" y1="' + y + '" x2="' + (L + pw) + '" y2="' + y + '" stroke="' + (v === 0 ? '#C7D2DE' : '#E9EFF6') + '" stroke-width="1"/>';
+    g += '<text x="' + (L - 10) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10.5" fill="#8A97A8">' + K(v) + '</text>';
+  });
+  // 계획 (점선)
+  g += '<polyline points="' + plan.map((v, k) => X(k) + ',' + Y(v)).join(' ') + '" fill="none" stroke="#AEBBCC" stroke-width="1.8" stroke-dasharray="5 4"/>';
+  // 실적 면
+  const area = 'M' + L + ',' + Y(0) + ' ' + act.map((v, k) => 'L' + X(k) + ',' + Y(v)).join(' ') + ' L' + (L + pw) + ',' + Y(0) + ' Z';
+  g += '<path d="' + area + '" fill="#E8F1F8"/>';
+  g += '<polyline points="' + act.map((v, k) => X(k) + ',' + Y(v)).join(' ') + '" fill="none" stroke="#256E9E" stroke-width="2.6" stroke-linejoin="round"/>';
+  act.forEach((v, k) => { g += '<circle cx="' + X(k) + '" cy="' + Y(v) + '" r="' + (k === 11 ? 4.4 : 2.6) + '" fill="#fff" stroke="#256E9E" stroke-width="' + (k === 11 ? 2.4 : 1.6) + '"/>'; });
+  plan.forEach((v, k) => { if (k % 2 === 1) g += '<circle cx="' + X(k) + '" cy="' + Y(v) + '" r="2.2" fill="#AEBBCC"/>'; });
+  // 12월 격차
+  const gx = X(11);
+  g += '<line x1="' + gx + '" y1="' + Y(1248) + '" x2="' + gx + '" y2="' + Y(1592) + '" stroke="#B4433C" stroke-width="1.4" stroke-dasharray="3 3"/>';
+  g += '<circle cx="' + gx + '" cy="' + Y(1592) + '" r="3.4" fill="#B4433C"/>';
+  g += '<rect x="' + (gx - 116) + '" y="' + (Y(1592) - 26) + '" width="104" height="19" rx="9" fill="#FBECEA" stroke="#E8C4C0"/>';
+  g += '<text x="' + (gx - 64) + '" y="' + (Y(1592) - 13) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#B4433C">344억 부족</text>';
+  // x축
+  for (let k = 0; k < 12; k++) {
+    g += '<text x="' + X(k) + '" y="' + (T + ph + 17) + '" text-anchor="middle" font-size="10" fill="#7C8B9E">' + (k + 1) + '월</text>';
+    g += '<rect x="' + (X(k) - 14) + '" y="' + T + '" width="28" height="' + ph + '" fill="transparent" data-tip="' + (k + 1) + '월 · 집행 ' + K(act[k]) + '억 / 계획 ' + K(plan[k]) + '억 · 차이 ' + (plan[k] - act[k]) + '억"/>';
+  }
+  // 범례
+  g += '<line x1="' + (L + 6) + '" y1="' + (T - 10) + '" x2="' + (L + 28) + '" y2="' + (T - 10) + '" stroke="#256E9E" stroke-width="2.6"/>';
+  g += '<text x="' + (L + 34) + '" y="' + (T - 6) + '" font-size="10" fill="#586A80">누계 집행</text>';
+  g += '<line x1="' + (L + 96) + '" y1="' + (T - 10) + '" x2="' + (L + 118) + '" y2="' + (T - 10) + '" stroke="#AEBBCC" stroke-width="1.8" stroke-dasharray="5 4"/>';
+  g += '<text x="' + (L + 124) + '" y="' + (T - 6) + '" font-size="10" fill="#586A80">누계 계획</text>';
+  host.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">' + g + '</svg>';
+})();
+
+/* ================== 세출 구성 ================== */
+(function () {
+  const bar = document.getElementById('segBar'), leg = document.getElementById('segLegend');
+  if (!bar) return;
+  const rows = [
+    { n: '인건비', v: 28, c: '#123E6B' },
+    { n: '사업비', v: 46, c: '#2E6C93' },
+    { n: '시설·용역', v: 18, c: '#7FA9C6' },
+    { n: '예비·기타', v: 8, c: '#C0D3E1' }
+  ];
+  rows.forEach(r => {
+    const d = document.createElement('div');
+    d.style.width = r.v + '%';
+    d.style.background = r.c;
+    if (r.v >= 12) d.textContent = r.v + '%';
+    bar.appendChild(d);
+    const s = document.createElement('span');
+    s.innerHTML = '<i style="background:' + r.c + '"></i>' + r.n + ' ' + r.v + '%';
+    leg.appendChild(s);
+  });
+})();
+
+/* ================== 부서별 집행률 ================== */
+(function () {
+  const host = document.getElementById('deptBars');
+  if (!host) return;
+  const rows = [
+    { n: '보건소', v: 88 }, { n: '기획감사', v: 84 }, { n: '행정지원', v: 81 },
+    { n: '사회복지', v: 79 }, { n: '도시건설', v: 74 }, { n: '문화관광', v: 72 }
+  ];
+  rows.forEach(r => {
+    const bad = r.v < 75;
+    const d = document.createElement('div');
+    d.className = 'hrow' + (bad ? ' key' : '');
+    d.innerHTML = '<span>' + r.n + '</span>' +
+      '<span class="track tickline"><i style="width:' + (r.v / 100 * 100) + '%;background:' + (bad ? '#B4433C' : '#8FB3CC') + '"></i>' +
+      '<b class="target" style="left:75%"></b></span>' +
+      '<span class="pct" style="' + (bad ? 'color:#B4433C' : '') + '">' + r.v + '%</span>';
+    host.appendChild(d);
+  });
+})();
+
+/* ================== 유형별 막대 ================== */
+(function () {
+  const host = document.getElementById('typeBars');
+  if (!host) return;
+  const rows = [
+    { n: '주차·교통', v: 4860, key: true },
+    { n: '도로·시설', v: 3740 },
+    { n: '환경·소음', v: 3120 },
+    { n: '복지·보건', v: 2980 },
+    { n: '건축·주택', v: 2260 },
+    { n: '기타', v: 1460 }
+  ];
+  const max = 4860, total = 18420;
+  let html = '<div style="display:flex;flex-direction:column;justify-content:center;gap:30px;height:100%">';
+  rows.forEach(r => {
+    const w = r.v / max * 100;
+    html += '<div style="display:grid;grid-template-columns:86px 1fr 66px 44px;align-items:center;gap:10px">' +
+      '<div style="font-size:12px;font-weight:600;color:' + (r.key ? '#123E6B' : '#1F2F42') + '">' + r.n + '</div>' +
+      '<div style="height:38px;background:#EFF3F8;border-radius:4px;position:relative">' +
+        '<div data-tip="' + r.n + ' ' + r.v.toLocaleString('ko-KR') + '건 · 전체의 ' + (r.v / total * 100).toFixed(1) + '%" ' +
+        'style="position:absolute;left:0;top:0;bottom:0;width:' + w + '%;background:' + (r.key ? '#256E9E' : '#A9C4D8') + ';border-radius:4px"></div>' +
+      '</div>' +
+      '<div style="font-size:11px;color:#586A80;text-align:right;font-variant-numeric:tabular-nums">' + r.v.toLocaleString('ko-KR') + '</div>' +
+      '<div style="font-size:11px;font-weight:700;color:' + (r.key ? '#123E6B' : '#8A97A8') + ';text-align:right;font-variant-numeric:tabular-nums">' + (r.v / total * 100).toFixed(0) + '%</div>' +
+    '</div>';
+  });
+  html += '</div>';
+  host.innerHTML = html;
+})();
+
+/* ================== 히트맵 ================== */
+(function () {
+  const host = document.getElementById('heatmap');
+  if (!host) return;
+  const types = ['주차·교통', '도로·시설', '환경·소음', '복지·보건', '건축·주택'];
+  const data = [
+    [1050, 1140, 1290, 1380],
+    [980, 920, 940, 900],
+    [720, 760, 840, 800],
+    [700, 740, 770, 770],
+    [560, 580, 560, 560]
+  ];
+  const qs = ['1분기', '2분기', '3분기', '4분기'];
+  const flat = data.flat();
+  const min = Math.min(...flat), max = Math.max(...flat);
+  const lerp = (a, b, t) => Math.round(a + (b - a) * t);
+  const color = v => {
+    const t = (v - min) / (max - min);
+    const from = [238, 244, 250], to = [18, 62, 107];
+    return 'rgb(' + lerp(from[0], to[0], t) + ',' + lerp(from[1], to[1], t) + ',' + lerp(from[2], to[2], t) + ')';
+  };
+  host.style.gridTemplateColumns = '78px repeat(4,1fr)';
+  let html = '<div></div>';
+  qs.forEach(q => { html += '<div class="hhead">' + q + '</div>'; });
+  data.forEach((row, i) => {
+    html += '<div class="hrow">' + types[i] + '</div>';
+    row.forEach((v, j) => {
+      const t = (v - min) / (max - min);
+      const focus = (i === 0 && j === 3);
+      html += '<div class="hcell' + (focus ? ' focus' : '') + '" data-tip="' + types[i] + ' ' + qs[j] + ' ' + v.toLocaleString('ko-KR') + '건" ' +
+        'style="background:' + color(v) + ';color:' + (t > 0.5 ? '#fff' : '#22324A') + '">' + v.toLocaleString('ko-KR') + '</div>';
+    });
+  });
+  host.innerHTML = html;
+})();
+
+/* ================== 단계별 소요일 ================== */
+(function () {
+  const host = document.getElementById('durBars');
+  if (!host) return;
+  const rows = [
+    { n: '접수', v: 0.3 }, { n: '분류·배분', v: 0.5 }, { n: '부서 검토', v: 2.1 },
+    { n: '관련부서 협의', v: 5.2, key: true }, { n: '결재', v: 1.4 }, { n: '회신·종결', v: 0.6 }
+  ];
+  const max = 5.2;
+  let html = '';
+  rows.forEach(r => {
+    const h = Math.max(6, Math.round(r.v / max * 102));
+    html += '<div class="dcol" style="justify-content:flex-end">' +
+      '<div class="dv" style="' + (r.key ? 'color:#A9762A' : '') + '">' + r.v + '</div>' +
+      '<div class="dbar' + (r.key ? ' key' : '') + '" style="height:' + h + 'px" data-tip="' + r.n + ' 평균 ' + r.v + '일"></div>' +
+      '<div style="font-size:9.5px;color:#8A97A8;text-align:center;line-height:1.3">' + r.n + '</div>' +
+    '</div>';
+  });
+  host.innerHTML = html;
+})();
+
+fit();
+show(0);
+</script>
+</body>
+</html>
