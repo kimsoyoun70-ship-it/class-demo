@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Google 2026 가장 유용한 팁과 프롬프트 70선을 한국 이용 조건·5회차 교안·대상별로 정리한 오프라인 단독 HTML 자료">
+<title>구글 2026 AI 70선 · 강사반 한눈에 보기</title>
+<style>:root{
+  --navy:#0B1B33;
+  --navy-2:#0F213E;
+  --navy-3:#16375C;
+  --green:#34D399;
+  --green-2:#10B981;
+  --green-d:#047857;
+  --bg:#F8F7F3;
+  --card:#FFFFFF;
+  --ink:#12233D;
+  --ink-2:#3C4C63;
+  --muted:#64748B;
+  --line:#E5E1D6;
+  --amber:#8A5A12;
+  --amber-bg:#FDF3E1;
+  --amber-line:#F0D6A8;
+  --radius:16px;
+  --shadow:0 4px 18px rgba(11,27,51,.07);
+  --shadow-lg:0 18px 50px rgba(11,27,51,.28);
+  --font:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:inherit}
+h1,h2,h3,h4{margin:0}
+.kbd{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:700;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:1px 6px;background:rgba(255,255,255,.08)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;background:
+  radial-gradient(900px 400px at 90% -20%, rgba(52,211,153,.24), transparent 62%),
+  linear-gradient(135deg,#0B1B33 0%,#0F213E 55%,#12365B 100%);
+  color:#F3F8F5;padding:24px clamp(16px,4vw,56px) 22px;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#34D399,#10B981 45%,#0B1B33)}
+.hero-inner{max-width:1400px;margin:0 auto}
+.hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.1em;color:#34D399;font-weight:800;text-transform:uppercase}
+.eyebrow::before{content:"";width:26px;height:2px;background:#34D399;display:inline-block;border-radius:2px}
+.hero h1{font-size:clamp(26px,3.3vw,42px);line-height:1.14;margin:8px 0 8px;font-weight:800;letter-spacing:-.02em}
+.hero h1 .accent{color:#34D399}
+.lead{max-width:860px;color:#C8D6E6;font-size:14.5px;margin:0}
+.hero-meta{margin-top:8px;font-size:12px;color:#93A8BF}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:11px;padding:9px 13px;font-weight:700;font-size:13px;text-decoration:none;transition:background .15s,border-color .15s}
+.btn:hover{background:rgba(52,211,153,.22);border-color:#34D399}
+.btn .kbd{margin-left:2px}
+
+.dash{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.stat{appearance:none;text-align:left;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;border-radius:14px;padding:11px 14px 10px;display:flex;flex-direction:column;gap:2px;transition:background .15s,border-color .15s,transform .15s;min-width:0}
+.stat:hover{background:rgba(255,255,255,.12);border-color:rgba(52,211,153,.55);transform:translateY(-1px)}
+.stat .k{font-size:12px;color:#B7C6D8;font-weight:700}
+.stat .v{font-size:28px;font-weight:800;line-height:1.12;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat .v em{font-style:normal;font-size:13px;font-weight:700;color:#9FDCC6;margin-left:3px}
+.stat .s{font-size:11.5px;color:#93A8BF;line-height:1.35}
+.stat.deadline{background:linear-gradient(135deg,rgba(52,211,153,.26),rgba(16,185,129,.08));border-color:rgba(52,211,153,.6)}
+.stat.deadline .k{color:#9FE8CF}
+.stat.deadline .v{font-size:20px;line-height:1.25}
+.stat.deadline .v small{display:block;font-size:12px;font-weight:700;color:#C9EEDF;margin-top:1px}
+
+/* ---------- TABS ---------- */
+.tabbar{position:sticky;top:0;z-index:50;background:rgba(248,247,243,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs{max-width:1400px;margin:0 auto;display:flex;gap:6px;padding:10px clamp(12px,4vw,56px);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;border:1px solid transparent;background:transparent;padding:9px 15px;border-radius:999px;font-weight:800;color:var(--ink-2);font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.tab:hover{background:#ECF1F6}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff}
+.tab[aria-selected="true"] .cnt{background:rgba(52,211,153,.25);color:#8CF0CC}
+.tab .cnt{font-size:11.5px;font-weight:800;background:#E5E0D4;color:var(--ink-2);border-radius:999px;padding:1px 7px}
+
+/* ---------- MAIN / VIEWS ---------- */
+main{max-width:1400px;margin:0 auto;padding:18px clamp(12px,4vw,56px) 72px}
+.view{display:none}
+.view.active{display:block}
+.section-lead{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+
+/* ---------- FILTERS ---------- */
+.filters{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.search-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search-box{flex:1 1 300px;position:relative;min-width:0}
+.search-box .icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.55}
+.search-box input{width:100%;padding:11px 14px 11px 38px;border-radius:12px;border:1.5px solid var(--line);font-size:15px;background:#FCFCFA;font-family:inherit;color:var(--ink)}
+.search-box input:focus{outline:none;border-color:var(--green-2);background:#fff;box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+.reset{border:1px dashed #C9C4B5;background:#fff;border-radius:11px;padding:10px 13px;font-size:13px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.reset:hover{border-color:var(--navy);color:var(--navy)}
+.filter-row{display:flex;flex-direction:column;gap:7px}
+.filter-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fgroup-label{font-size:11.5px;font-weight:800;color:var(--muted);flex:0 0 62px;letter-spacing:.01em}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.chip:hover{border-color:#9BD9C4}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip.on[data-kr="free"]{background:#047857;border-color:#047857}
+.chip.on[data-kr="paid"]{background:#9A5B0B;border-color:#9A5B0B}
+.chip.on[data-kr="na"]{background:#4B5A72;border-color:#4B5A72}
+
+.result-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 2px 10px;font-size:13px;color:var(--muted)}
+.result-meta b{color:var(--ink);font-size:14px}
+
+/* ---------- CARD GRID ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:13px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px 12px;display:flex;flex-direction:column;gap:7px;cursor:pointer;text-align:left;box-shadow:0 1px 0 rgba(11,27,51,.03);transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease;min-width:0}
+.card:hover,.card:focus-visible{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#8FDCC1;outline:none}
+.card.is-hidden{display:none}
+.card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.num{font-variant-numeric:tabular-nums;font-weight:800;color:var(--green-d);font-size:13px;letter-spacing:.02em}
+.tag{font-size:11.5px;font-weight:700;padding:2.5px 8px;border-radius:999px;border:1px solid var(--line);background:#F3F5F7;color:var(--ink-2);white-space:nowrap;line-height:1.45}
+.badge-free{background:#E4F8EF;color:#047857;border-color:#B5E9D4}
+.badge-paid{background:#FEF3E2;color:#96580B;border-color:#F0D5A8}
+.badge-na{background:#EDF0F5;color:#50607A;border-color:#D5DBE6}
+.card h3{font-size:16.5px;line-height:1.36;font-weight:800;letter-spacing:-.01em}
+.card .tool{font-size:12px;color:var(--muted);font-weight:700}
+.card .sum{font-size:13.5px;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-foot{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:5px}
+.sess-pill{background:#E9F1FD;color:#1D4F91;border-color:#C6D9F4}
+.ev-pill{background:#F1F5F2;color:#3D5A50;border-color:#D3E3D9}
+.ev-th{background:#FFF7E8;color:#8A5A12;border-color:#F0D6A8}
+.ev-unk{background:#EEF1F6;color:#50607A;border-color:#D5DBE6}
+.ev-ok{background:#E4F8EF;color:#047857;border-color:#B5E9D4}
+
+.empty{background:#fff;border:1px dashed #C9C4B5;border-radius:var(--radius);padding:34px 18px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+
+/* ---------- SESSION TAB ---------- */
+.sess-block,.aud-block,.table-block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px;margin-bottom:14px;box-shadow:var(--shadow)}
+.sess-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+.sess-no{background:var(--navy);color:#34D399;font-weight:800;border-radius:11px;padding:5px 11px;font-size:14px;white-space:nowrap}
+.sess-date{font-size:12.5px;color:var(--muted);font-weight:800}
+.sess-title{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.sess-goal{color:var(--ink-2);font-size:14px;margin:4px 0 9px}
+.sess-note{font-size:12.5px;color:var(--muted);margin:-4px 0 9px}
+.sess-show{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:11px}
+.sess-show .lbl{font-size:11.5px;font-weight:800;color:var(--green-d);margin-right:2px}
+.sess-show .chip{white-space:normal;text-align:left;line-height:1.4;max-width:100%}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:7px}
+.mini{border:1px solid var(--line);background:#FCFCFA;border-radius:12px;padding:8px 11px;display:flex;gap:8px;align-items:flex-start;text-align:left;cursor:pointer;min-width:0}
+.mini:hover{border-color:#8FDCC1;background:#fff}
+.mini .mnum{font-weight:800;color:var(--green-d);font-size:12.5px;font-variant-numeric:tabular-nums;flex:0 0 auto;padding-top:1px}
+.mini .mt{font-weight:700;font-size:13px;line-height:1.38;display:block}
+.mini .mmeta{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+
+/* ---------- AUDIENCE TAB ---------- */
+.aud-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:3px}
+.aud-title{font-size:19px;font-weight:800}
+.aud-sub{font-size:12.5px;color:var(--muted);margin-bottom:9px}
+.aud-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+.aud-item{border:1px solid var(--line);background:#FCFCFA;border-radius:12px;padding:9px 11px;display:flex;gap:9px;align-items:flex-start;text-align:left;cursor:pointer;min-width:0}
+.aud-item:hover{border-color:#8FDCC1;background:#fff}
+.aud-item .mnum{font-weight:800;color:var(--green-d);font-size:12.5px;font-variant-numeric:tabular-nums;flex:0 0 auto;padding-top:1px}
+.aud-item .at{font-weight:700;font-size:13.5px;line-height:1.4;display:block}
+.aud-item .aud-why{font-size:12px;color:var(--muted);display:block;margin-top:1px}
+.aud-cta{margin-top:10px}
+.aud-cta button{border:1.5px solid var(--navy);background:#fff;border-radius:10px;padding:8px 12px;font-weight:800;font-size:12.5px}
+.aud-cta button:hover{background:var(--navy);color:#fff}
+
+/* ---------- TABLE TAB ---------- */
+.table-block h3{font-size:18px;font-weight:800;margin-bottom:3px}
+.table-block .tnote{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+th{text-align:left;font-size:11.5px;color:var(--muted);border-bottom:2px solid var(--line);padding:7px 9px;white-space:nowrap;letter-spacing:.02em}
+td{padding:8px 9px;border-bottom:1px solid #EFEDE5;vertical-align:top}
+tbody tr:hover td{background:#F5FBF8}
+.tnum{font-weight:800;color:var(--green-d);font-variant-numeric:tabular-nums;white-space:nowrap}
+.linkish{border:none;background:none;padding:0;text-align:left;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:#9BD9C4;text-underline-offset:3px}
+.linkish:hover{color:var(--green-d)}
+.tool-cell{color:var(--muted);font-size:12.5px}
+
+/* ---------- MODAL (RIGHT PANEL) ---------- */
+.overlay{position:fixed;inset:0;background:rgba(7,17,33,.55);z-index:80;display:flex;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .18s ease}
+.overlay.open{opacity:1;pointer-events:auto}
+.panel{width:min(640px,100%);height:100%;background:#fff;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;transform:translateX(28px);transition:transform .2s ease;min-width:0}
+.overlay.open .panel{transform:none}
+.panel-head{padding:18px 20px 13px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#EFFAF5,#fff 90%);position:relative}
+.panel-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:17px;font-weight:800;line-height:1}
+.panel-close:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel-badges{display:flex;flex-wrap:wrap;gap:5px;padding-right:44px}
+.panel h2{font-size:22px;line-height:1.3;font-weight:800;margin:9px 0 5px;letter-spacing:-.01em}
+.panel .m-tool{font-size:12.5px;color:var(--muted);font-weight:700}
+.panel-body{padding:15px 20px 30px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.m-sec-title{font-size:12px;font-weight:800;color:var(--green-d);letter-spacing:.03em;margin:0 0 5px;display:flex;align-items:center;gap:6px}
+.m-sec-title::before{content:"";width:4px;height:13px;background:var(--green-2);border-radius:2px;display:inline-block}
+.m-text{margin:0;font-size:14px;color:var(--ink);line-height:1.62}
+.note-box{background:#F3F7FA;border:1px solid #D9E4EE;border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--ink-2);line-height:1.58}
+.note-box.warn{background:#FFF7E8;border-color:var(--amber-line);color:#6C4508}
+.note-box.ok{background:#EEFAF4;border-color:#B5E9D4;color:#075C44}
+.prompt-box{background:var(--navy);color:#EAF6F0;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.62;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;border:1px solid #1D3B5E}
+.prompt-actions{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.copy-btn{background:var(--green-2);border:none;color:#04241A;font-weight:800;padding:9px 15px;border-radius:10px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.copy-btn:hover{background:var(--green)}
+.copy-btn.copied{background:var(--navy);color:#34D399}
+.copy-hint{font-size:11.5px;color:var(--muted)}
+.idea-list{display:flex;flex-direction:column;gap:6px}
+.idea{display:flex;gap:8px;font-size:13.5px;line-height:1.5;align-items:flex-start}
+.idea .who{flex:0 0 auto;font-weight:800;font-size:11.5px;background:#EAF2FE;color:#1D4F91;border:1px solid #C6D9F4;border-radius:999px;padding:2px 8px;white-space:nowrap;margin-top:1px}
+.caution-box{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;padding:10px 12px;font-size:13.5px;color:#6B3F06;line-height:1.58}
+.sess-links{display:flex;flex-direction:column;gap:5px}
+.sess-link{display:flex;gap:8px;font-size:13px;align-items:center}
+.sess-link .sn{background:var(--navy);color:#34D399;font-weight:800;border-radius:8px;padding:2px 8px;font-size:12px;white-space:nowrap}
+.ext-link{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1.5px solid var(--navy);border-radius:10px;font-weight:800;font-size:13px;text-decoration:none;color:var(--navy);background:#fff}
+.ext-link:hover{background:var(--navy);color:#fff}
+.m-foot{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px}
+
+/* ---------- P DRAWER ---------- */
+.side-wrap{position:fixed;inset:0;z-index:90;display:flex;justify-content:flex-end}
+.side-wrap[hidden]{display:none}
+.side-scrim{position:absolute;inset:0;background:rgba(7,17,33,.55)}
+.side-panel{position:relative;width:min(620px,100%);height:100%;background:#fff;display:flex;flex-direction:column;box-shadow:var(--shadow-lg);min-width:0}
+.side-head{padding:16px 20px 12px;background:linear-gradient(135deg,#0B1B33,#0F213E);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.side-head h2{font-size:18px;font-weight:800}
+.side-head .x{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:16px;font-weight:800}
+.side-body{padding:15px 20px 30px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.p-open{background:linear-gradient(135deg,#0B1B33,#12365B);color:#fff;border-radius:14px;padding:14px 16px}
+.p-open .t{font-size:17px;font-weight:800;color:#34D399;margin-bottom:6px}
+.p-open p{margin:0 0 4px;font-size:13.5px;color:#D5E3F1}
+.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.chk li{display:flex;gap:8px;font-size:13.5px;align-items:flex-start;line-height:1.5}
+.chk li::before{content:"✓";flex:0 0 auto;width:19px;height:19px;border-radius:6px;background:#E4F8EF;color:#047857;font-weight:800;font-size:12px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.p-prompt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#FCFCFA}
+.p-prompt .pt{font-size:12.5px;font-weight:800;color:var(--green-d);margin-bottom:5px}
+.p-prompt .pp{font-size:13.5px;white-space:pre-wrap;line-height:1.55;color:var(--ink);word-break:break-word;overflow-wrap:anywhere}
+.p-prompt .pa{margin-top:6px}
+.sc-grid{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:13px;align-items:center}
+.sc-grid .key{justify-self:start;background:var(--navy);color:#34D399;border-radius:7px;padding:2px 9px;font-weight:800;font-size:12px;font-family:var(--mono)}
+
+/* ---------- FAB / TOAST ---------- */
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--navy);color:#fff;border:1.5px solid rgba(52,211,153,.65);border-radius:999px;padding:11px 15px;font-weight:800;font-size:13px;box-shadow:var(--shadow-lg);display:flex;gap:8px;align-items:center;max-width:calc(100vw - 32px)}
+.fab:hover{background:#12365B}
+.fab .key{font-family:var(--mono);font-size:11px;border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:1px 6px;background:rgba(255,255,255,.08)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:#0B1B33;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:130;box-shadow:var(--shadow-lg);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- FOOTER ---------- */
+.site-foot{border-top:1px solid var(--line);background:#F3F1EA;padding:18px clamp(16px,4vw,56px) 26px;font-size:12.5px;color:var(--muted)}
+.site-foot .in{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:7px}
+.site-foot a{color:var(--navy);font-weight:700}
+.foot-links{display:flex;flex-direction:column;gap:3px}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1020px){
+  .dash{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat.deadline{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  .hero{padding:16px 14px 14px}
+  .hero h1{font-size:24px;margin:6px 0 6px}
+  .lead{font-size:12.5px;line-height:1.55}
+  .hero-meta{display:none}
+  .hero-actions{width:100%}
+  .btn{padding:8px 11px;font-size:12.5px}
+  .dash{gap:7px;margin-top:12px}
+  .stat{padding:8px 11px}
+  .stat .v{font-size:22px}
+  .stat .s{display:none}
+  .stat.deadline .v{font-size:16px}
+  .stat.deadline .v small{font-size:11px}
+  main{padding:14px 12px 80px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .tabs{padding:8px 12px}
+  .tab{padding:8px 12px;font-size:13px}
+  .fgroup-label{flex:0 0 100%}
+  .overlay{align-items:flex-end}
+  .panel{width:100%;height:92vh;border-radius:18px 18px 0 0;transform:translateY(24px)}
+  .overlay.open .panel{transform:none}
+  .panel h2{font-size:19px}
+  .mini-grid{grid-template-columns:1fr}
+  .aud-list{grid-template-columns:1fr}
+  .fab{right:10px;bottom:10px;padding:10px 12px;font-size:12.5px}
+  .sess-title{font-size:18px}
+  .table-block,.sess-block,.aud-block{padding:13px 12px}
+}
+
+/* ---------- PRINT ---------- */
+.print-only{display:none}
+@media print{
+  @page{margin:10mm}
+  body{background:#fff}
+  .hero{padding:14px 0 12px;background:#0B1B33 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hero-actions,.tabbar,.filters,.fab,.overlay,.side-wrap,.toast,.no-print,#emptyState{display:none !important}
+  .view{display:none !important}
+  #view-cards{display:block !important}
+  .card.is-hidden{display:flex !important}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .card{break-inside:avoid;page-break-inside:avoid;box-shadow:none;border:1px solid #B9B4A6;transform:none}
+  .card .sum{-webkit-line-clamp:unset;display:block}
+  .dash{grid-template-columns:repeat(5,minmax(0,1fr))}
+  main{padding:8px 0}
+  .print-only{display:block !important;margin:8px 0 4px;font-size:11px;color:#333}
+  .site-foot{background:#fff;padding:8px 0 0}
+  a{text-decoration:none}
+  .result-meta{display:none !important}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">GOOGLE 2026 AI TIPS &amp; PROMPTS · 70선</div>
+        <h1>구글 2026 AI 70선 <span class="accent">강사반 한눈에 보기</span></h1>
+        <p class="lead">Google이 2026-12-21 공개한 「70 of our most helpful tips and prompts of 2026」 원문 70개 전부를 한국어로 다시 묶고, Threads @choi.openai 타래의 한국 이용 조건(무료·유료·미지원)을 카드마다 붙였습니다. 카드를 누르면 대상별 수업 활용 아이디어·복붙 프롬프트·강사 주의사항이 열립니다.</p>
+        <div class="hero-meta">원문 대조 2026-12-26 · 오프라인 단독 HTML(인터넷 없이 열림) · 외부 링크는 클릭할 때만 새 창으로 열림</div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn" id="btnPrint" type="button">🖨️ 인쇄/PDF 저장</button>
+        <button class="btn" id="btnFull" type="button">⛶ 전체화면 <span class="kbd">F</span></button>
+      </div>
+    </div>
+    <div class="dash" id="dash" aria-label="요약 대시보드"></div>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="보기 전환">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" type="button" data-tab="cards" aria-selected="true">전체 카드 보기 <span class="cnt" id="cntCards">70</span></button>
+    <button class="tab" role="tab" type="button" data-tab="sessions" aria-selected="false">5회차 교안 매핑 <span class="cnt">5</span></button>
+    <button class="tab" role="tab" type="button" data-tab="audience" aria-selected="false">수업 대상별 추천 <span class="cnt" id="cntAud">5</span></button>
+    <button class="tab" role="tab" type="button" data-tab="table" aria-selected="false">한국 이용 현황 표 <span class="cnt">70</span></button>
+  </div>
+</nav>
+
+<main>
+  <section class="view active" id="view-cards" role="tabpanel" aria-label="전체 카드 보기">
+    <div class="filters" id="filters">
+      <div class="search-row">
+        <div class="search-box"><span class="icon" aria-hidden="true">🔎</span><input id="searchInput" type="search" placeholder="제목·설명·도구명·프롬프트 검색 (예: 시트, 사기, 영상, 여행)" autocomplete="off" aria-label="팁 검색"></div>
+        <button class="reset" id="btnReset" type="button">↺ 필터 초기화</button>
+      </div>
+      <div class="filter-row">
+        <div class="filter-group" id="krChips"><span class="fgroup-label">이용 조건</span></div>
+        <div class="filter-group" id="audChips"><span class="fgroup-label">대상별</span></div>
+        <div class="filter-group" id="catChips"><span class="fgroup-label">카테고리</span></div>
+      </div>
+    </div>
+    <div class="result-meta"><span id="resultMeta"></span><span class="no-print">카드를 클릭하면 상세가 열립니다 · <b>P</b>키: 강사 진행 팁 · <b>F</b>키: 전체화면</span></div>
+    <div class="grid" id="cardGrid"></div>
+    <div class="empty" id="emptyState" hidden><b>조건에 맞는 팁이 없습니다</b>검색어를 줄이거나 '필터 초기화'를 눌러 주세요.</div>
+  </section>
+
+  <section class="view" id="view-sessions" role="tabpanel" aria-label="5회차 교안 매핑"></section>
+  <section class="view" id="view-audience" role="tabpanel" aria-label="수업 대상별 추천"></section>
+  <section class="view" id="view-table" role="tabpanel" aria-label="한국 이용 현황 표"></section>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <div class="foot-links" id="footSources"></div>
+    <div>수업용 단독 HTML · 외부 리소스 요청 0건 · 2026-12-26 기준 원문 대조 · 한국 이용 조건은 Threads @choi.openai 타래 기준이며 공식 원문에는 국가별 출시 정보가 없습니다.</div>
+  </div>
+</footer>
+
+<button class="fab" id="fab" type="button" aria-label="강사 진행 팁과 프롬프트 모음 열기">🧑‍🏫 강사 진행 팁 &amp; 프롬프트 모음 <span class="key">P</span></button>
+
+<div class="overlay" id="overlay" aria-hidden="true" inert>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="panel"></aside>
+</div>
+
+<div class="side-wrap" id="pWrap" hidden>
+  <div class="side-scrim" id="pScrim"></div>
+  <aside class="side-panel" role="dialog" aria-modal="true" aria-labelledby="pTitle" id="pPanel"></aside>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="app-data" type="application/json">{"items":[{"n":1,"title":"메모만으로 이력서·자기소개서 다듬기","tool":"Gemini 앱","cat":"gemini","kr":"free","basis":"thread","krNote":"타래 21번에서 한국 무료로 소개 · Gemini 앱 기본 기능 (타래 기준)","summary":"두서없이 적은 경력 메모와 지원 회사 채용 공고를 함께 넣으면 성과 숫자를 앞세운 네 줄 불릿으로 정리해 줍니다. 공식 원문 추천 프롬프트는 '전문 이력서 작성자처럼, 강한 행동동사로 시작하고 ATS 친화적으로'.","extra":"타래 21번: 지원할 회사 채용 공고를 함께 붙이면 그 자리에 맞는 경험을 앞에 놓아 줍니다.","prompt":"생각나는 대로 적은 경력 메모야. 마케팅 팀장 지원용으로 성과 숫자가 먼저 나오게 네 줄로 고쳐 줘. 각 줄은 강한 행동동사로 시작하고, 아래 채용 공고에 맞는 경험을 앞에 놓아 줘.\n\n[채용 공고 붙여넣기]\n[경력 메모 붙여넣기]","uses":[{"who":"강사반","idea":"수강생 경력·강의 이력을 채용 공고에 맞춰 재구성하는 실습 예시"},{"who":"일반·직장인","idea":"경력 메모 → 이력서·자기소개서 섹션 초안"},{"who":"시니어·중장년","idea":"재취업·강사 활동 경력 정리와 문장 다듬기"},{"who":"소상공인","idea":"대표 이력·사업 소개문을 채용·제안 공고에 맞춰 정리"}],"caution":"이력서·채용 공고에는 이름·연락처 등 개인정보가 들어갑니다. 실습은 가상의 예시 메모로 하고, 실제 자료는 본인 책임으로만. 최종 문장은 반드시 본인이 확인하세요.","sess":[1,2],"link":"https://blog.google/innovation-and-ai/products/gemini-app/update-resume-with-gemini/"},{"n":2,"title":"말로 쓰는 Gmail·Docs·Keep (음성 받아쓰기·검색)","tool":"Gmail · Google Docs · Google Keep","cat":"work","kr":"paid","basis":"thread","krNote":"타래 6번: '지메일과 문서, Keep 앱 안에서 바로 말로 쓰고 찾는 기능은 유료 구독자용' (타래 기준)","summary":"핸즈프리로 Gmail·Docs·Keep에 말해 초안을 받아쓰고, 받은편지함에서 핵심만 뽑고, 움직이면서 떠오른 아이디어를 메모합니다.","extra":"타래 6번은 유료 구독자용으로 안내. 공식 원문은 '업무와 생활 행정을 손 안 쓰고'로 소개합니다.","prompt":"지금 이동 중이야. 방금 말한 내용을 회의 메모로 정리해서 Google Docs 문서로 만들어 줘. 제목은 '주간 강의 준비 회의'로 해 줘.","uses":[{"who":"일반·직장인","idea":"이동 중 음성으로 메일 초안·회의 메모 작성"},{"who":"시니어·중장년","idea":"타자 대신 말로 메모·메일 초안 (단, 유료)"},{"who":"강사반","idea":"Docs Live 시연 후 유료 조건 함께 안내"}],"caution":"유료 구독(Google AI Pro 등) 조건 여부를 수업 전 확인하세요. 음성 입력은 주변 소음·마이크 권한 안내가 필요합니다.","sess":[1,3],"link":"https://blog.google/products-and-platforms/products/workspace/voice-features-gmail-docs-keep/"},{"n":3,"title":"Google Meet — 63개 언어 실시간 음성 번역","tool":"Google Meet (Gemini 4 Live Translate)","cat":"work","kr":"paid","basis":"thread","krNote":"타래 8번: 번역·회의록 모두 유료 요금제, 회의를 연 사람이 AI Pro면 90분까지 (타래 기준)","summary":"Gemini 4 Live Translate 기반으로 1:1·팀 회의에서 63개 언어 조합을 실시간 음성·자막으로 번역합니다. 원하는 참석자만 자기 언어로 번역 음성을 켤 수 있습니다.","extra":"타래 8번: 한국어로 말하면 상대는 자기 언어로 듣고, 상대의 말은 한국어로 들리며 번역된 음성도 말한 사람 목소리와 비슷하게 나옵니다.","prompt":"회의 시작 전 참석자에게 보낼 안내문을 써 줘: '오늘 회의는 실시간 번역 자막이 켜져 있습니다. 원하시는 언어로 들으실 수 있어요.'","uses":[{"who":"강사반","idea":"해외 강사·교육생과 화상회의 시연"},{"who":"일반·직장인","idea":"해외 거래처·지사 화상회의"},{"who":"소상공인","idea":"해외 구매처·수입처 미팅"}],"caution":"번역 기능은 유료 요금제 조건(타래 기준). 회의 호스트 플랜과 최대 시간(90분) 확인. 정확한 번역을 위해 또박또박 말하기.","sess":[1,3],"link":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"},{"n":4,"title":"Google Sheets — 빈칸 최대 3,000칸 한 번에 채우기 + 출처 링크","tool":"Google Sheets (Fill with Gemini · =AI)","cat":"work","kr":"paid","basis":"thread","krNote":"타래 7번: '구글 AI 유료 구독이 필요합니다' (타래 기준). 타래가 '가장 저평가된 기능 1위'로 꼽은 항목","summary":"Fill with Gemini와 =AI 함수로 한 번 요청에 최대 3,000개 셀을 채우고, 웹에서 찾은 내용은 셀마다 출처 링크가 붙어 바로 확인할 수 있습니다.","extra":"타래 7번: 거래처 이름 200개를 붙여 넣고 업종·본사 위치·대표 제품 칸을 만든 뒤 채우기. 고객 후기를 칭찬·불만으로 나누는 일도 AI 함수 하나로.","prompt":"아래 거래처 이름 200개에 대해 업종, 본사 위치, 대표 제품 칸을 채워 줘. 웹에서 찾은 내용은 셀마다 출처 링크를 함께 넣어 줘.\n\n[거래처 목록 A2:A200 붙여넣기]","uses":[{"who":"소상공인","idea":"거래처·상품 목록 정리, 고객 후기 분류"},{"who":"일반·직장인","idea":"긴 리스트 채우기·분류 업무 자동화"},{"who":"강사반","idea":"수강생 데이터로 실습할 대표 사례"}],"caution":"유료 구독 필요(타래 기준). 채운 내용은 출처 링크를 눌러 검증하는 단계를 꼭 거치기 — AI가 틀릴 수 있습니다.","sess":[3],"link":"https://sheets.google.com/"},{"n":5,"title":"Google Docs·Drive — Markdown(.md) 파일 바로 열고 함께 편집","tool":"Google Docs · Google Drive","cat":"work","kr":"free","basis":"unstated","krNote":"공식 원문: Workspace·개인 계정에 순차 적용 · 한국 조건은 타래 미언급 (확인 권장)","summary":"Markdown(.md) 파일을 변환 없이 Docs·Drive에서 미리 보고 수정·댓글·버전 기록·렌더링 미리보기까지. AI가 만든 .md 문서를 사람이 검토하고 다시 AI에 넘기는 협업 흐름.","extra":"","prompt":"내 드라이브의 [파일명].md 파일을 열어 오타와 맞춤법을 고치고, 바뀐 부분을 목록으로 알려 줘.","uses":[{"who":"강사반","idea":"AI에게 받은 지침서·교안 초안 .md를 Docs에서 함께 검토"},{"who":"일반·직장인","idea":"AI 결과물을 팀원과 댓글로 협업"},{"who":"개발·바이브코딩","idea":"README·작업 계획 .md 문서 관리"}],"caution":"순차 적용 중인 기능 — 계정에 안 보이면 며칠 뒤 다시 확인. .md는 형식이 깨질 수 있으니 미리보기 확인.","sess":[3],"link":"https://workspace.google.com/blog/product-announcements/october-workspace-drops-edit-markdown-talk-to-gmail-and-docs-translate-meetings-and-more"},{"n":6,"title":"Chrome 스킬 — 자주 쓰는 프롬프트를 저장하고 / 로 실행","tool":"Gemini in Chrome (Skills)","cat":"gemini","kr":"paid","basis":"thread","krNote":"타래 9번: '스킬은 크롬 언어를 영어로 쓰는 컴퓨터부터 열렸습니다' → 조건부 (타래 기준)","summary":"Chrome 데스크톱의 Gemini 대화 기록에서 프롬프트를 저장하거나 기본 스킬을 골라, / 또는 + 로 언제든 현재 페이지에 실행합니다. 화장품 성분 풀이, 열린 쇼핑 탭 스펙 비교가 공식 예시.","extra":"타래 9번: 영상에서는 화장품 페이지에서 성분을 풀어 주는 스킬을 시연. 스킬은 크롬 언어가 영어인 컴퓨터부터 열림.","prompt":"이 페이지의 성분 표를 보고 초보자도 이해할 수 있게 성분별 역할과 주의 성분을 설명해 줘. / 열어 둔 노트북 세 대를 무게, 배터리, 가격으로 비교해 줘.","uses":[{"who":"강사반","idea":"반복 업무 프롬프트를 스킬로 저장해 배포"},{"who":"일반·직장인","idea":"약관 요약·상품 비교를 한 번 클릭으로"},{"who":"소상공인","idea":"상품 페이지 요약·성분 확인 루틴"}],"caution":"Chrome Gemini는 한국 4월 도입(타래). 스킬은 영어 UI 크롬에서 먼저 열림 → 수업 전 강의장 크롬 버전·언어 확인.","sess":[2],"link":"https://blog.google/products-and-platforms/products/chrome/skills-in-chrome/"},{"n":7,"title":"Gmail — 문장으로 검색하고 긴 스레드는 AI 요약으로","tool":"Gemini in Gmail","cat":"work","kr":"free","basis":"unstated","krNote":"공식 원문: 개인 Gmail 계정에 제공 · 타래에 무료·유료 구분은 없음 (확인 권장)","summary":"키워드 대신 자연어 질문을 Gmail 검색창에 넣어 AI 개요를 받고, 긴 메일 스레드는 AI 요약으로 한눈에 파악합니다.","extra":"","prompt":"6월 이후 학부모 관련 메일 중 답장이 필요한 것만 찾아 줘. 발신자, 제목, 요청 사항을 표로 정리해 줘.","uses":[{"who":"일반·직장인","idea":"키워드로 못 찾겠는 메일을 문장으로 검색"},{"who":"소상공인","idea":"거래처·영수증 메일 빠르게 찾기"},{"who":"시니어·중장년","idea":"긴 스레드는 요약으로 핵심만 읽기"}],"caution":"Gmail에서 Gemini 기능이 켜져 있는지 계정 설정 확인. 요약은 원문과 대조하세요.","sess":[1,3],"link":"https://workspaceupdates.googleblog.com/2026/09/gmail-searchs-ai-overviews-now-available-globally.html"},{"n":8,"title":"Google Meet — 한 장 회의록(Quick notes)·후속 메일·할 일 원클릭","tool":"Google Meet · Google Tasks","cat":"work","kr":"paid","basis":"thread","krNote":"타래 8번: 자동 회의록은 한국어 회의도 되고 유료 요금제 (타래 기준)","summary":"'Take notes for me'가 핵심 결정·다음 단계만 담은 한 장짜리 Quick notes를 기본으로 제공(전체 기록은 문서 탭에 보관). 회의 후 화면에서 후속 메일 초안 작성·할 일 등록을 한 번 클릭.","extra":"타래 8번: 회의록은 결정된 내용과 다음 할 일을 한 장으로 정리하고 전체 대화 기록은 따로 보관. 후속 메일 초안·할 일 등록까지 클릭 한 번.","prompt":"오늘 회의의 결정 사항과 담당자별 할 일을 표로 정리하고, 참석자에게 보낼 후속 메일 초안을 정중한 존댓말로 써 줘.","uses":[{"who":"일반·직장인","idea":"회의록·후속 메일 시간 절약"},{"who":"강사반","idea":"수업 후 수강생 안내 메일·숙제 정리"},{"who":"소상공인","idea":"거래처 미팅 후 요약·할 일"}],"caution":"유료 요금제 필요(타래 기준). 회의 녹음·기록 전 참석자 동의를 안내하세요.","sess":[3],"link":"https://workspaceupdates.googleblog.com/2026/10/find-your-routine-next-steps-on-post-meeting-screen-in-Google-Meet.html"},{"n":9,"title":"Google Vids — 1/31까지 누구나 무료 25개, 글로 만드는 AI 영상","tool":"Google Vids (Gemini Omni 1.2 Flash)","cat":"create","kr":"free","basis":"both","deadline":"2027-01-31","krNote":"공식 원문 확인: 2027-01-31까지 Google 계정만 있으면 월 4개 → 25개(6배), 1080p 업스케일. 타래 2번: vids.new에서 장면을 글로 설명해 생성","summary":"글로 장면을 설명하면 AI 클립을 만들고 이어 붙이기·음악·자막까지 붙입니다. Gemini Omni 1.2 Flash로 더 길고 선명한 클립·정밀 편집·1080p 업스케일을 지원합니다.","extra":"타래 2번: '눈 내리는 한옥 마당, 찻잔에서 김이 오르고 카메라가 천천히 다가간다'처럼 장소+움직임을 함께 쓰면 원하는 장면에 가까워집니다. 가게 새해 인사·상품 소개 영상에 활용.","prompt":"눈 내리는 한옥 마당, 찻잔에서 김이 오르고 카메라가 천천히 다가간다. 따뜻한 아침 햇살, 잔잔한 피아노. 6초 장면으로 만들어 줘.","uses":[{"who":"소상공인","idea":"가게 새해 인사·상품 소개 영상"},{"who":"강사반","idea":"수업 오프닝·홍보 클립 제작 실습"},{"who":"일반·직장인","idea":"행사·여행·기념일 짧은 영상"},{"who":"시니어·중장년","idea":"사진으로 짧은 회고 영상 만들기"}],"caution":"2027-01-31 마감(공식 원문 확인). 무료 한도는 계정·시점에 따라 달라질 수 있음. AI 생성물 표시(SynthID)를 함께 확인하세요.","sess":[4],"link":"https://blog.google/products-and-platforms/products/workspace/omni-1-2-flash-google-vids/"},{"n":10,"title":"Gemini 앱 노트북 — 수업·취업·여행을 주제별 공간으로","tool":"Gemini 앱 (Notebooks)","cat":"gemini","kr":"free","basis":"thread","krNote":"타래 5·10번에서 무료 흐름으로 소개 (타래 기준 · 공식 확인 권장)","summary":"Gemini 앱 사이드 패널의 '새 노트북'으로 수업·취업·여행 등 전용 공간을 만들고, 지난 대화·PDF·학습 노트를 옮겨 담고 맞춤 지침을 설정합니다. 웹 검색과 함께 프로젝트 맥락을 한곳에.","extra":"타래 5번: 이직 준비, 전세 계약, 아이 입시처럼 나눠 두면 매번 처음부터 설명하지 않아도 됩니다. 타래 10번: 조건이 맞는 국내 대학생은 AI 플러스를 1년 동안 무료로 쓸 수 있습니다(타래 기준).","prompt":"이 노트북의 맞춤 지침: '나는 부산에서 중장년 대상 AI 강의를 합니다. 답변은 존댓말로, 실습 순서는 1·2·3으로, 어려운 용어는 풀어서 설명해 줘.'","uses":[{"who":"강사반","idea":"회차별 수업 자료·질문을 노트북으로 분리 관리"},{"who":"일반·직장인","idea":"이직 준비·전세 계약·아이 입시 등 주제별 정리"},{"who":"시니어·중장년","idea":"병원·여행·가계부 주제를 노트별로 모아 두기"}],"caution":"노트북에 넣는 자료에 주민번호·계좌 등 민감정보는 넣지 않기.","sess":[1,2,3],"link":"https://blog.google/innovation-and-ai/products/gemini-app/notebooks-gemini-notebooklm/"},{"n":11,"title":"ChatGPT·Claude와 쌓은 대화·취향, Gemini로 가져오기","tool":"Gemini 앱 (Import settings)","cat":"gemini","kr":"free","basis":"thread","krNote":"타래 5번: '무료이고 파일은 5GB까지… 글만 옮겨지고 이미지와 첨부 파일은 빠집니다' (타래 기준)","summary":"Gemini 가져오기 설정의 기본 프롬프트를 쓰던 AI에 붙여 넣어 내 취향·일하는 방식 요약을 받아 Gemini에 다시 붙이고, 내보낸 대화 ZIP을 업로드해 이어서 사용합니다.","extra":"타래 5번: 쓰던 서비스에서 ZIP으로 내보낸 뒤 업로드. 무료, 5GB까지, 글만.","prompt":"다음은 내가 다른 AI와 대화한 기록이야. 내 관심사, 말투 취향, 일하는 방식, 반복되는 요청을 10줄 이내로 요약해 줘.","uses":[{"who":"강사반","idea":"ChatGPT에서 Gemini로 갈아탈 때 기존 노하우 승계"},{"who":"일반·직장인","idea":"쌓아 둔 프롬프트·맥락 이전"}],"caution":"대화 내역에 개인정보가 섞여 있을 수 있으니 내보내기 전 검토. 이미지·첨부파일은 빠집니다(타래 기준).","sess":[1],"link":"https://blog.google/innovation-and-ai/products/gemini-app/switch-ai-assistants-transfer-history"},{"n":12,"title":"Gemini Live — 카메라로 비추며 실시간 질문 (한국어 무료)","tool":"Gemini 앱 (Live)","cat":"gemini","kr":"free","basis":"thread","krNote":"타래 4번: '무료이고 한국어도 됩니다' (타래 기준)","summary":"Gemini 앱에서 Live 아이콘 → 카메라를 선택해 에러 코드·설명서·화면을 비추며 단계별 도움을 받습니다. 화면 공유도 되고, 보여 준 것을 바탕으로 작업(장바구니 담기, 비교 상품 → Docs/Sheets)을 이어서 하고 끝나면 알림.","extra":"타래 4번: 보일러 에러 코드 → '이거 무슨 문제야, 뭐부터 해야 해?'; 창고 선반을 비추며 '여기 있는 물건을 시트로 정리해 줘'; 대화를 끊어도 맡긴 일은 계속 진행.","prompt":"이 화면을 보고 뭐가 문제인지, 해결 순서를 1·2·3으로 알려 줘. 초보자도 따라 할 수 있게 쉽게 설명해 줘.","uses":[{"who":"시니어·중장년","idea":"기기 에러·설명서·약 봉투를 비추고 묻기"},{"who":"소상공인","idea":"창고 정리·상품 확인을 카메라로"},{"who":"일반·직장인","idea":"낯선 앱 화면 공유로 도움받기"}],"caution":"카메라·화면 공유 시 신분증·화면 속 개인정보가 찍히지 않게. 사진 촬영 권한을 안내하세요.","sess":[1],"link":"https://blog.google/products-and-platforms/products/gemini/gemini-live-camera-how-to/"},{"n":13,"title":"Gemini Live — 말로 듣는 오늘 요약, 음성으로 메일 정리","tool":"Gemini 앱 (Live) · Gmail · Calendar","cat":"gemini","kr":"free","basis":"unstated","krNote":"타래 3·4번의 에이전트·Live 무료 흐름에서 소개 · 세부 조건은 타래 미언급 (확인 권장)","summary":"'오늘 꼭 알아야 할 메일·일정 알려 줘'처럼 말하면 Gmail·Calendar 주요 소식을 음성 요약. '아이 학교에서 온 급한 메일 있어?'처럼 말로 검색·요약·별표·보관·삭제까지 합니다.","extra":"","prompt":"오늘 꼭 알아야 할 메일과 일정만 5줄로 알려 줘. 급한 것부터.","uses":[{"who":"시니어·중장년","idea":"글씨 대신 귀로 오늘 일정·메일 확인"},{"who":"일반·직장인","idea":"출근 준비하며 음성으로 받은편지함 정리"}],"caution":"Gmail·캘린더 연결(개인 인텔리전스) 설정 필요. 음성 명령의 '삭제'는 신중히.","sess":[1],"link":"https://blog.google/innovation-and-ai/products/gemini-app/productivity-features-gemini-live/"},{"n":14,"title":"Pixel 홈 화면 — 말로 나만의 위젯 만들기","tool":"Pixel 홈 화면 (Android)","cat":"gemini","kr":"paid","basis":"unstated","krNote":"타래 미언급 · 공식 원문: Pixel 기기 한정 (조건부)","summary":"Pixel 홈 화면을 길게 눌러 위젯 → 만들기 → 원하는 위젯을 설명하면 몇 번의 탭으로 생성. 2027 목표 트래커(마일스톤 알림·주간 기록), 월 지출 트래커, 여행 카운트다운.","extra":"","prompt":"2027년 목표 트래커 위젯을 만들어 줘. 매주 진행률을 기록하고 마일스톤 알림을 보내 줘.","uses":[{"who":"일반·직장인","idea":"여행 카운트다운·월 지출 위젯"},{"who":"시니어·중장년","idea":"약 복용·운동 체크 위젯"}],"caution":"Pixel 기기 한정 기능. 갤럭시 등 다른 기기에서는 시연 불가.","sess":[5],"link":"https://store.google.com/category/phones"},{"n":15,"title":"Chrome 자동 탐색 — 예약·재주문 같은 여러 단계 웹 작업 맡기기","tool":"Gemini in Chrome (auto browse)","cat":"gemini","kr":"na","basis":"thread","krNote":"타래 24번: '크롬이 예약과 재주문을 대신하는 자동 탐색은 미국과 인도의 유료 구독자만' (타래 기준)","summary":"이벤트 주차 예약, 정기 주문 갱신, 휴가 준비 같은 번거로운 브라우저 작업을 맡기면 여러 단계를 처리합니다. 민감한 단계 전에는 확인을 요청합니다.","extra":"타래 24번: 미국·인도 유료 구독자만 가능.","prompt":"다음 주 토요일 [행사명] 주차를 예약해 줘. 결제 전에 나에게 먼저 확인해 줘.","uses":[{"who":"일반·직장인","idea":"한국 미지원 → 개념만 소개, 실습은 Gemini 에이전트(#16)로"}],"caution":"한국 미지원(타래 기준). 결제·예약처럼 되돌리기 어려운 단계는 사람이 최종 승인하는 구조임을 설명하세요.","sess":[1],"link":"https://blog.google/products-and-platforms/products/chrome/gemini-in-chrome-android-auto-browse"},{"n":16,"title":"Gemini 에이전트 — 한국 먼저 무료 개방, 아침 브리핑·심부름 한 대화로","tool":"Gemini 앱 (Agent 탭)","cat":"gemini","kr":"free","basis":"thread","krNote":"타래 3번: '미국, 캐나다, 호주, 한국에서 먼저 무료로 열렸고, Gemini 앱 왼쪽 메뉴 에이전트 탭' (타래 기준). 전화 대행·Google Pay 결제는 한국 미지원","summary":"왼쪽 메뉴 'Agent' 탭에서 가벼운 질문·진행 중인 계획·뒤에서 처리하는 심부름을 한 대화에 모읍니다. 아침마다 우선순위·겹치는 일정·메일 요약 브리핑을 올리고, 낮에는 꼭 알려야 할 일만 알립니다. 이메일 발송 같은 중요한 일은 승인 후 진행.","extra":"타래 3번: '어린이집 메일에서 준비물이랑 날짜만 뽑아서 캘린더에 넣어 줘', '다음 주 부산 출장이랑 겹치는 약속 있으면 알려 줘'. 가게에 대신 전화·Google Pay 결제는 아직 한국에서 안 됩니다.","prompt":"어린이집 메일에서 준비물이랑 날짜만 뽑아서 캘린더에 넣어 줘. 다음 주 부산 출장이랑 겹치는 약속이 있으면 알려 줘. 발송 같은 중요한 일은 하기 전에 나한테 확인해 줘.","uses":[{"who":"일반·직장인","idea":"아침 브리핑·일정 겹침 확인·답장 초안"},{"who":"강사반","idea":"에이전트 탭 첫 시연 + 승인 원칙 설명"},{"who":"시니어·중장년","idea":"가족 일정·병원 예약 메일 정리 (전화 대행은 아직 안 됨)"},{"who":"소상공인","idea":"거래처 일정·미납 청구서 알림"}],"caution":"Gmail·캘린더 연결(개인 인텔리전스)을 켜야 합니다. 메일 발송·결제 전 승인 규칙을 확인. 한국은 전화 대행·Google Pay 결제 미지원.","sess":[1],"link":"https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"},{"n":17,"title":"Pixel Rambler — 음성 메시지에서 '음·어'를 지워 깔끔하게","tool":"Pixel 10·11 · motorola signature 27","cat":"gemini","kr":"paid","basis":"thread","krNote":"타래 24번: '램블러와 영상 속 위젯 만들기는 픽셀 같은 일부 기기용' (타래 기준)","summary":"Pixel 10·11과 motorola signature 27의 Gemini Intelligence 기능. 문자·메일을 말로 답장할 때 '음', '어' 같은 군말을 자동 제거하고 생각을 깔끔한 문장으로 정리합니다.","extra":"타래 24번: 일부 기기용 기능으로 안내.","prompt":"다음 말을 깔끔한 문자로 다듬어 줘: '음… 내일 회의 3시로 옮겨도 될까요? 어… 자료는 제가 준비할게요.'","uses":[{"who":"일반·직장인","idea":"이동 중 말로 답장 초안"},{"who":"시니어·중장년","idea":"타자 대신 말로 메시지"}],"caution":"일부 기기 한정 기능. 한국 출시·지원 기기 확인 필요.","sess":[1],"link":"https://blog.google/products-and-platforms/platforms/android/gemini-intelligence-november-features-devices"},{"n":18,"title":"Search Live — 카메라로 비추며 말로 검색 (한국어 가능)","tool":"Google 앱 (Search Live)","cat":"life","kr":"free","basis":"thread","krNote":"타래 12번: '구글 앱 검색창 아래 라이브 아이콘… 한국어로도 됩니다' (타래 기준)","summary":"Google 앱 검색창 아래 Live 아이콘을 눌러 실시간 음성 대화. 카메라를 켜서 보여 주면 단계별 안내·근처 매장 목록이 웹 링크와 함께 화면에 표시됩니다.","extra":"타래 12번: 선반과 나사를 비추며 '이걸로 벽에 달 수 있어?'처럼 묻습니다. 한국어로도 됩니다.","prompt":"이 나사랑 선반을 보고 있어. 이걸로 벽에 달 수 있을까? 필요한 것과 순서를 알려 줘.","uses":[{"who":"시니어·중장년","idea":"사진 속 물건·설명서를 보며 질문"},{"who":"일반·직장인","idea":"손이 바쁠 때 말로 검색"},{"who":"소상공인","idea":"부품·자재 확인"}],"caution":"카메라 권한 필요. 검색 결과 링크의 신뢰도는 직접 확인하세요.","sess":[1],"link":"https://blog.google/products-and-platforms/products/search/search-live-global-expansion/"},{"n":19,"title":"Search AI 모드 — '예매 열리면 알려 줘', 계속 확인해 알림","tool":"Google 검색 (AI Mode)","cat":"life","kr":"free","basis":"thread","krNote":"공식 원문: 전 세계 사용자로 확대 · 타래 12번에서 한국어 예시 소개 (타래 기준)","summary":"AI 모드에 원하는 것을 말해 두면 사이트·포럼·SNS·쇼핑몰을 계속 확인하다 새 정보가 생기면 Google 앱 알림과 링크를 보냅니다. 콘서트 예매, 새 주말 행사, 품절 재입고, 가격 인하.","extra":"타래 12번: '잠실 콘서트 예매가 열리면 알려 줘'라고 말해 두면 계속 확인하다가 알림을 보냅니다.","prompt":"잠실 콘서트 예매가 열리면 알려 줘. 공식 예매처 링크도 같이 보내 줘.","uses":[{"who":"일반·직장인","idea":"티켓 예매·품절 재입고·가격 인하 추적"},{"who":"소상공인","idea":"원자재 가격·입고 알림"},{"who":"시니어·중장년","idea":"관심 건강 강좌·행사 접수 알림"}],"caution":"알림은 Google 앱에서 확인. 중요한 예매는 공식 안내도 함께 보기.","sess":[1],"link":"https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"},{"n":20,"title":"Gemini Canvas — PDF는 문제집·암기카드로, 엑셀은 계산기로","tool":"Gemini 앱 (Canvas)","cat":"gemini","kr":"free","basis":"thread","krNote":"타래 11번에서 무료 흐름으로 소개 (타래 기준 · 공식 확인 권장)","summary":"대화 옆에 문서·작은 앱을 띄워 함께 고치는 작업대. 수업 PDF → 객관식·암기카드, 스프레드시트 → 견적 계산기·트래커, 문단을 골라 톤을 다듬기.","extra":"타래 11번: '이 PDF로 객관식 20문제를 만들고, 틀리면 해설을 보여 줘'. 강의 자료는 암기 카드로, 엑셀 파일은 견적 계산기로.","prompt":"이 PDF로 객관식 20문제를 만들고, 틀리면 해설을 보여 줘. 정답은 마지막에 따로 정리해 줘.","uses":[{"who":"강사반","idea":"수업 자료 → 퀴즈·암기카드 변환 실습"},{"who":"일반·직장인","idea":"견적 계산기·예산 트래커 만들기"},{"who":"시니어·중장년","idea":"강의 노트 → 쉬운 문제로 복습"}],"caution":"PDF 원문에 개인정보가 있으면 올리기 전 확인. 생성된 문제의 정답은 검토하세요.","sess":[2],"link":"https://gemini.google/overview/canvas/"},{"n":21,"title":"Gemini Notebook — 강의·회의를 녹음하면 그대로 자료가 됨","tool":"Gemini Notebook (모바일 앱)","cat":"gemini","kr":"free","basis":"thread","krNote":"타래 10번: '모바일 앱에 녹음기가 생겨서 강의를 녹음하면 그대로 자료가 됩니다' (타래 기준)","summary":"모바일 앱의 오디오 녹음기로 강의·생각을 녹음하면 출처 옆에 노트가 저장되어 언제든 대화·인용·편집할 수 있습니다. 사진으로 손글씨·학습 자료 업로드도 가능.","extra":"타래 10번: Gemini 노트북은 노트북LM의 새 이름. 내가 넣은 자료 안에서 답을 찾고 출처를 함께 보여 줍니다.","prompt":"이 녹음에서 핵심 개념 5개와 예시를 뽑아 표로 정리하고, 시험에 나올 만한 질문 3개를 만들어 줘.","uses":[{"who":"강사반","idea":"내 수업을 녹음 → 자료화 시연"},{"who":"일반·직장인","idea":"회의·세미나 녹음 → 요약"},{"who":"시니어·중장년","idea":"강의 녹음 후 요약 노트"}],"caution":"녹음 전 상대방 동의. 타인 음성·개인정보 포함 주의.","sess":[3],"link":"https://blog.google/innovation-and-ai/products/gemini-notebook/new-study-tools-september-2026/"},{"n":22,"title":"Gemini Notebook — 발표 슬라이드·나레이션 영상 개요 만들기","tool":"Gemini Notebook","cat":"gemini","kr":"free","basis":"thread","krNote":"타래 10번: '완성본을 바로 뽑지 않고 목차와 디자인을 먼저 보여 줍니다' (타래 기준 · 공식 확인 권장)","summary":"업로드한 자료를 슬라이드나 나레이션 영상 개요로 변환합니다. 렌더링 전에 목차와 시각 스타일을 검토·수정할 수 있습니다.","extra":"타래 10번: '결론을 맨 앞으로 옮기고, 시장 규모는 한 장으로 줄여 줘'처럼 구성을 고친 다음에 만들면 됩니다.","prompt":"이 자료를 10장 슬라이드로 만들어 줘. 먼저 목차와 디자인을 보여 줘. 결론을 맨 앞으로 옮기고 시장 규모는 한 장으로 줄여 줘.","uses":[{"who":"강사반","idea":"수업 자료 → 슬라이드·영상 개요 실습"},{"who":"일반·직장인","idea":"보고서 발표자료 초안"},{"who":"소상공인","idea":"사업계획·제안서 발표 요약"}],"caution":"먼저 개요를 확인한 뒤 렌더링. 자료 안의 수치·출처는 재확인.","sess":[3],"link":"https://blog.google/innovation-and-ai/products/gemini-notebook/co-create-slides-videos/"},{"n":23,"title":"Gemini — 말로 만드는 움직이는 3D 모형·시뮬레이션","tool":"Gemini 앱","cat":"gemini","kr":"free","basis":"thread","krNote":"타래 11번: '대화창 안에 3D가 나타납니다' (타래 기준)","summary":"달의 위상처럼 헷갈리는 개념을 회전·조작할 수 있는 인터랙티브 3D 모형이나 물리 시뮬레이션으로 대화 안에 시각화합니다.","extra":"타래 11번: '달 모양이 바뀌는 원리를 돌려 볼 수 있게 만들어 줘'라고 하면 대화창 안에 3D가 나타납니다.","prompt":"달 모양이 바뀌는 원리를 돌려 볼 수 있게 만들어 줘. 아이도 이해할 수 있게 설명을 붙여 줘.","uses":[{"who":"강사반","idea":"어려운 개념 설명 도구"},{"who":"시니어·중장년","idea":"생활 원리 시각화"},{"who":"일반·직장인","idea":"발표용 개념 모형"}],"caution":"수업 화면에 띄우기 전 로딩 시간 확인. 복잡한 요청은 나눠서.","sess":[2],"link":"https://blog.google/innovation-and-ai/products/gemini-app/3d-models-charts/"},{"n":24,"title":"Google 검색 — 어떤 주제든 인터랙티브 연습 퀴즈","tool":"Google 검색","cat":"life","kr":"na","basis":"thread","krNote":"타래 24번: '검색에서 바로 푸는 퀴즈는 영어로 먼저 나왔습니다' (타래 기준)","summary":"검색이 해설이 포함된 인터랙티브 연습 퀴즈를 생성합니다. SAT 같은 표준화 시험 어휘 연습 등이 공식 예시.","extra":"타래 24번: 영어로 먼저 출시.","prompt":"create a quiz with the most commonly tested vocab words to help me prep for the SAT","uses":[{"who":"강사반","idea":"영어 우선 → 한국어 수업에서는 Gemini Canvas 퀴즈(#20)로 대체"}],"caution":"한국어 지원은 타래 기준 아직 영어 우선. 대체: Gemini 대화에서 문제 만들기.","sess":[2],"link":"https://blog.google/products-and-platforms/products/search/back-to-school-study-tools/"},{"n":25,"title":"Circle to Search — 화면 속 여러 물건을 한꺼번에 동그라미 치고 묻기","tool":"Android (Circle to Search)","cat":"life","kr":"paid","basis":"thread","krNote":"타래 12번: '갤럭시 S26 같은 최신 안드로이드폰에서는…' (조건부) · 타래 24번: 영상 속 위젯 만들기는 일부 기기용","summary":"안드로이드 화면에서 여러 물건을 동그라미 치고 한 질문으로 물을 수 있습니다. '이 물고기들이 뭐고 어떻게 함께 사나요?' 같은 질문. (영상 속 위젯 만들기는 일부 기기)","extra":"타래 12번: 갤럭시 S26 같은 최신 안드로이드폰에서 화면 속 여러 물건을 동그라미 치고 한꺼번에 질문.","prompt":"화면에 있는 물건 3개를 동그라미 쳐서 이게 뭔지, 보통 얼마에 팔리는지 알려 줘.","uses":[{"who":"시니어·중장년","idea":"화면 속 물건·약·음식 확인"},{"who":"일반·직장인","idea":"중고 거래·쇼핑 전 확인"}],"caution":"최신 안드로이드 기기(갤럭시 S26 등)에서 시연 가능. 아이폰은 캡처 → Lens.","sess":[1],"link":"https://blog.google/products-and-platforms/products/search/circle-to-search-february-2026/"},{"n":26,"title":"Google 번역 — 내 수준·목표에 맞춘 듣기·말하기 연습","tool":"Google 번역 앱","cat":"life","kr":"free","basis":"thread","krNote":"타래 11번: '일부 언어부터 열렸으니 앱에 연습 버튼이 있는지 확인' (타래 기준). 공식: 발음 연습은 미국·인도에서 영어·스페인어·힌디어","summary":"번역 앱의 '연습'에서 수준·목표를 정하면 맞춤형 듣기·말하기 연습을 만들고, AI가 발음을 분석해 즉시 피드백합니다.","extra":"타래 11번: 구글 번역 앱의 연습 메뉴는 내 수준과 목표에 맞춰 듣기와 말하기 문제를 만들어 줍니다.","prompt":"일본어 중급이야. 여행에서 쓰는 식당 예약 표현으로 듣기·말하기 연습 5문제를 만들어 줘.","uses":[{"who":"시니어·중장년","idea":"해외 여행 전 기본 회화 연습"},{"who":"강사반","idea":"수강생 외국어 자기주도 연습 소개"},{"who":"일반·직장인","idea":"출장 전 비즈니스 표현 연습"}],"caution":"연습 메뉴가 앱에 있는지 확인(언어·지역별 순차). 발음 평가는 참고용.","sess":[1,2],"link":"https://blog.google/products-and-platforms/products/translate/fun-facts-google-translate-20-years"},{"n":27,"title":"Google Antigravity — 클라우드 원격 에이전트·/swarm 병렬 작업","tool":"Google Antigravity (데스크톱·CLI)","cat":"dev","kr":"paid","basis":"thread","krNote":"원격 에이전트는 AI Pro·Ultra 구독자부터 순차 제공(연결된 타래 기준) · 기본 앱은 무료","summary":"새 Gemini 모델로 데스크톱 앱·CLI에서 코딩. 적격 플랜에서는 Remote Agents가 클라우드 VM에서 독립 실행되어 휴대폰·브라우저로 진행을 확인하고, /swarm으로 병렬 에이전트를 격리 작업공간에서 조율합니다.","extra":"타래 20번: 컴퓨터를 꺼도 클라우드에서 작업을 이어 가고, /swarm으로 여러 에이전트에게 일을 나눠 줍니다.","prompt":"/swarm 이 기능 명세를 읽고 (1) 구현 (2) 테스트 작성 (3) 리뷰 세 에이전트에게 나눠 맡겨 줘. 결과는 PR로 정리해 줘.","uses":[{"who":"개발·바이브코딩","idea":"5회차 바이브코딩 심화 도구"},{"who":"강사반","idea":"AI 코딩 도구의 흐름 소개"}],"caution":"원격 에이전트는 유료 플랜 조건. 학생 실습은 브라우저 기반 AI Studio(#29)로 대체하세요.","sess":[5],"link":"https://antigravity.google/"},{"n":28,"title":"종이에 그린 그림을 사진 찍어 앱으로 (Gemini Canvas)","tool":"Gemini 앱 (Canvas)","cat":"dev","kr":"free","basis":"thread","krNote":"타래 19번: '손으로 그려 사진을 찍고, Gemini에서 캔버스를 골라…' (타래 기준)","summary":"종이에 스케치한 화면을 사진 찍어 Gemini 앱에 올리고 Canvas를 선택하면 인터랙티브 웹앱 미리보기를 생성합니다. 색·버튼을 말로 고칠 수 있습니다.","extra":"타래 19번: '이 그림대로 가계부 앱을 만들어 줘. 지출은 빨간색으로 보여 줘' → 바로 눌러 볼 수 있는 화면, 색·버튼은 말로 수정.","prompt":"이 그림대로 가계부 앱을 만들어 줘. 지출은 빨간색으로 보여 줘. 먼저 미리보기를 보여 주고, 고칠 부분은 내가 말할게.","uses":[{"who":"강사반","idea":"수업용 미니앱 시연의 첫걸음"},{"who":"일반·직장인","idea":"생활 도구(가계부·체크리스트) 만들기"},{"who":"시니어·중장년","idea":"큰 글씨 약 복용 체크 앱"},{"who":"소상공인","idea":"간단한 주문·재고 체크 화면"}],"caution":"만든 화면은 Gemini 캔버스 안에서 도는 프로토타입. 배포·저장은 AI Studio(#29)에서. 그림에 개인정보는 지우기.","sess":[2,5],"link":"https://blog.google/innovation-and-ai/products/gemini-app/turn-drawings-into-apps-gemini"},{"n":29,"title":"Google AI Studio — 프롬프트로 웹앱·안드로이드 앱까지","tool":"Google AI Studio","cat":"dev","kr":"free","basis":"thread","krNote":"타래 19번에서 무료 흐름으로 소개 (타래 기준 · 공식 확인 권장). 공식: 적격 신규 빌더는 웹앱을 Google Cloud에 무료 배포","summary":"최신 Gemini 모델로 프롬프트를 프로덕션급 앱으로. Firebase 통합으로 데이터베이스·인증을 추가하고, 웹앱은 멀티플레이·Workspace 연결, Kotlin·Jetpack Compose 안드로이드 앱은 브라우저 안 에뮬레이터로 미리보기.","extra":"타래 19번: 로그인과 데이터 저장이 되는 웹앱은 물론 안드로이드 앱까지 브라우저 안에서 만들고 실행. 인형뽑기 게임도 문장으로 설명해 만들었습니다.","prompt":"부산 연제구 맛집을 별점과 함께 보여 주는 웹앱을 만들어 줘. 검색창으로 필터링되고, 데이터는 로컬에 저장되게 해 줘.","uses":[{"who":"개발·바이브코딩","idea":"5회차 메인 실습 플랫폼"},{"who":"강사반","idea":"로그인·저장이 되는 앱 시연"},{"who":"소상공인","idea":"매장 안내·예약 폼 앱 프로토타입"}],"caution":"무료 배포·사용 한도 조건 확인. API 키·비밀번호를 코드에 넣지 않기.","sess":[5],"link":"https://aistudio.google.com/"},{"n":30,"title":"Project Genie — 글이나 사진으로 걸어 다니는 세계 만들기","tool":"Project Genie (Google DeepMind)","cat":"dev","kr":"paid","basis":"thread","krNote":"타래 19번: '프로젝트 지니는… AI 울트라 구독자용입니다' (타래 기준)","summary":"짧은 감각적 설명이나 자기 사진으로 세계를 만들고 Nano Banana 3로 다듬은 뒤 1인칭·3인칭으로 실시간 탐험합니다. '산호가 많은 수중 장면에 금붕어 캐릭터'가 공식 예시.","extra":"타래 19번: 사진 한 장을 직접 걸어 다니는 세계로 바꿔 줍니다. AI 울트라 구독자용.","prompt":"산호가 가득한 수중 장면을 만들어 줘. 캐릭터는 금붕어 한 마리, 1인칭으로 천천히 헤엄치게 해 줘.","uses":[{"who":"강사반","idea":"AI 창작·몰입형 교육 자료 소개"},{"who":"일반·직장인","idea":"아이와 상상력 놀이"}],"caution":"AI Ultra 구독자용(타래 기준). 수업 실습에는 부적합 → 시연만.","sess":[4,5],"link":"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/tips-prompt-writing-project-genie"},{"n":31,"title":"개발자 — Gemini Docs MCP와 Agent Skills로 코딩 에이전트 정확도 올리기","tool":"Gemini API Docs (MCP · Agent Skills)","cat":"dev","kr":"free","basis":"unstated","krNote":"공식 원문: 2026년 4월 평가 기준 통과율 96.3%, 정답당 토큰 63% 절감 · 한국 조건 타래 미언급","summary":"학습 시점 이후 문서를 모르는 코딩 에이전트에게 최신 Gemini API 문서(MCP)와 모범 사례(Agent Skills)를 연결합니다. 2026년 4월 평가에서 통과율 96.3%, 정답 하나당 토큰 63% 감소.","extra":"타래 20번: MCP와 스킬을 함께 쓰자 코드 통과율이 7.7%에서 96.3%로 오르고 정답 하나에 드는 토큰은 63% 줄었습니다.","prompt":"이 프로젝트에 Gemini Docs MCP 서버를 설정하고 Gemini Agent Skills 지침을 추가해 줘. 설정 순서와 확인 방법을 알려 줘.","uses":[{"who":"개발·바이브코딩","idea":"AI 코딩 도구 정확도·비용 개선"}],"caution":"개발자용 문서·설치가 필요한 항목. 수업에서는 수치만 소개해도 충분.","sess":[5],"link":"https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-docsmcp-agent-skills/"},{"n":32,"title":"Gemini API — 300쪽 중 필요한 10쪽만 읽고 그만큼만 비용","tool":"Google AI Studio · Gemini API","cat":"dev","kr":"paid","basis":"thread","krNote":"타래 20번: '300쪽 문서에서 10쪽만 고르면 그만큼만 비용을 냅니다' (API 사용료 발생 = 유료·조건부)","summary":"PDF·Office·OpenDocument·오디오·비디오를 API에 직접 넘기면서 필요한 페이지·시트 탭·셀·구간·레이어만 지정합니다. 맥락은 집중되고 토큰은 실제로 본 부분만 과금.","extra":"타래 20번: 파일에서 필요한 부분만 읽을 수 있게 됨.","prompt":"이 PDF에서 12~24페이지만 읽어서 요약해 줘. 다른 페이지는 보지 마.","uses":[{"who":"개발·바이브코딩","idea":"긴 문서 처리 비용 절감"}],"caution":"API 과금 항목. 실제 요금은 사용량에 따라 달라집니다.","sess":[5],"link":"https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/"},{"n":33,"title":"Gemma 4 — 16GB 노트북에서 인터넷 없이 돌리는 오픈 모델","tool":"Gemma 4 (Hugging Face·Kaggle·Ollama)","cat":"dev","kr":"free","basis":"thread","krNote":"공식 원문: Apache 2.0 · 12B는 VRAM/통합메모리 16GB 노트북 · 타래 20번에서 소개","summary":"Apache 2.0 라이선스 오픈 모델. E2B·E4B는 휴대폰·라즈베리파이 같은 엣지 기기에서 오프라인 실행, 12B는 16GB VRAM/통합 메모리 노트북, 26B MoE·31B는 소비자용 GPU에서 실행합니다.","extra":"타래 20번: 공개 모델 Gemma 4 12B는 그래픽 메모리나 통합 메모리가 16GB인 노트북에서 인터넷 없이 돌아갑니다.","prompt":"Ollama로 Gemma 4 12B 모델을 받아서 인터넷 없이 한국어 요약 테스트를 해볼 수 있는 명령을 알려 줘.","uses":[{"who":"개발·바이브코딩","idea":"오프라인·로컬 AI 실습"}],"caution":"노트북 사양(16GB) 확인. 한국어 성능·라이선스는 배포 페이지 확인.","sess":[5],"link":"https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/"},{"n":34,"title":"개인 인텔리전스 — Wallet·Drive·Photos를 연결해 나에게 맞는 답","tool":"Gemini 앱 · Search AI Mode","cat":"gemini","kr":"free","basis":"thread","krNote":"타래 6번: '처음에는 꺼져 있으니 설정에서 연결할 앱을 골라야 합니다' (타래 기준). 연결 앱을 직접 고르는 opt-in","summary":"Google Wallet·Drive·Photos를 Gemini 앱·AI Mode에 연결(opt-in)하면 재정 관리, 세금 준비용 흩어진 문서 모으기 등 나에게 맞는 답변을 받습니다.","extra":"타래 6번: 메일과 드라이브, 포토를 함께 볼 수 있어서 연말정산 서류처럼 흩어진 파일을 모을 때 좋습니다. 처음에는 꺼져 있으니 설정에서 연결할 앱을 골라야 합니다.","prompt":"내 드라이브에서 작년 연말정산 관련 서류를 찾아 목록으로 정리해 줘. 빠진 서류가 있으면 알려 줘.","uses":[{"who":"일반·직장인","idea":"연말정산 서류 모으기·가계 확인"},{"who":"강사반","idea":"개인 인텔리전스 켜는 법·연결 앱 고르는 법 시연"},{"who":"소상공인","idea":"경비 영수증·세금 서류 정리"}],"caution":"한 번에 다 연결하지 말고 필요한 앱만 켜기. 연결 전 어떤 정보를 볼 수 있는지 확인. 민감한 계정은 시연용 계정에서.","sess":[1],"link":"https://blog.google/products-and-platforms/products/search/personal-intelligence-expansion/"},{"n":35,"title":"Chrome Gemini — 페이지 요약·탭 여러 개 비교 (한국 4월 도입)","tool":"Chrome (Gemini 사이드 패널)","cat":"gemini","kr":"free","basis":"thread","krNote":"타래 9번: '크롬 위쪽의 Gemini 아이콘… 한국에는 4월에 들어왔는데요' (타래 기준). 같은 타래에 연결된 4월 게시물에는 '한국 미지원' 표기가 있어 서로 다름 — 수업 전 확인 권장","summary":"Chrome 툴바의 Gemini 아이콘으로 사이드 패널을 열어 긴 페이지 요약·용어 풀이·제품 비교·환불 정책의 수수료와 기한만 뽑기를 합니다. 여러 탭을 한 번에 읽습니다.","extra":"타래 9번: '이 약관에서 환불 수수료랑 기한만 뽑아 줘', '열어 둔 노트북 세 대를 무게, 배터리, 가격으로 비교해 줘'.","prompt":"이 약관에서 환불 수수료랑 기한만 뽑아 줘. 표로 정리하고 근거가 된 원문 문장도 같이 보여 줘.","uses":[{"who":"일반·직장인","idea":"약관·보고서·지침서 요약"},{"who":"시니어·중장년","idea":"어려운 혜택 조건·병원 안내문 풀이"},{"who":"소상공인","idea":"계약서·공고문 핵심 조건"}],"caution":"로그인·결제 페이지에서는 민감정보 입력 주의. 요약은 원문과 대조하세요.","sess":[1,3],"link":"https://blog.google/innovation-and-ai/products/gemini-app/research-with-gemini-in-chrome"},{"n":36,"title":"Gmail — 최근 6개월 결제 메일에서 숨은 구독 찾기","tool":"Gemini in Gmail (사이드 패널)","cat":"work","kr":"free","basis":"thread","krNote":"타래 6번에서 무료 흐름으로 소개 (타래 기준 · 공식 확인 권장)","summary":"Gmail 사이드 패널에 '최근 6개월 자동 결제 구독을 찾아 서비스·월 금액·다음 결제일로 정리해 줘'라고 물어 숨은 구독을 찾습니다. 공식 원문에도 같은 추천 프롬프트가 있습니다.","extra":"타래 6번: 매달 빠져나가는 구독료는 대부분 메일함에 적혀 있습니다.","prompt":"최근 6개월 결제 메일에서 매달 나가는 구독을 찾아 줘. 서비스 이름, 월 금액, 다음 결제일을 표로 정리해 줘.","uses":[{"who":"일반·직장인","idea":"구독료 점검"},{"who":"시니어·중장년","idea":"자동이체·구독 확인"},{"who":"소상공인","idea":"업무용 정기 결제 점검"}],"caution":"카드번호 등 결제 정보는 화면 공유 시 가리기.","sess":[1],"link":"https://blog.google/innovation-and-ai/products/gemini-app/gemini-budget-planning-tips/"},{"n":37,"title":"Google Lens — 중고 옷·빈티지, 사기 전에 물어보기","tool":"Google 앱 (Lens)","cat":"life","kr":"free","basis":"thread","krNote":"타래 12번에서 소개 (타래 기준)","summary":"Lens 아이콘으로 중고 옷·물건을 찍어 '몇 년대 옷이야? 보통 얼마에 팔려?' 같은 질문을 합니다. 아이템 정보·시세·스타일링 아이디어를 그 자리에서.","extra":"타래 12번: 구글 렌즈로 찍어 '몇 년대 옷이야? 보통 얼마에 팔려?'라고 물어보세요.","prompt":"이 옷은 몇 년대 거야? 보통 얼마에 팔려? 상태는 어때 보여?","uses":[{"who":"시니어·중장년","idea":"중고 거래·소장품 확인"},{"who":"일반·직장인","idea":"중고 쇼핑 전 시세 확인"},{"who":"소상공인","idea":"재고·상품 가격 조사"}],"caution":"가격 답변은 참고용. 실제 거래 전 여러 매물 비교.","sess":[1],"link":"https://blog.google/products-and-platforms/products/search/thrifting-tips/"},{"n":38,"title":"Gemini — 취미·예산·빼고 싶은 것까지 말하면 선물 5개","tool":"Gemini 앱","cat":"life","kr":"free","basis":"thread","krNote":"타래 13번에서 무료 흐름으로 소개 (타래 기준)","summary":"받는 사람 취미 2~3개, 예산 상한, 빼고 싶은 것까지 적으면 뻔한 목록 대신 구체적인 선물을 제안합니다.","extra":"타래 13번: '등산 좋아하고 웬만한 건 다 있는 60대 아버지 선물, 10만 원 아래로 5개. 건강식품은 빼 줘'.","prompt":"등산 좋아하고 웬만한 건 다 있는 60대 아버지 선물, 10만 원 아래로 5개. 건강식품은 빼 줘. 왜 좋은지도 한 줄씩.","uses":[{"who":"시니어·중장년","idea":"가족·지인 선물 고르기"},{"who":"일반·직장인","idea":"회사·모임 선물"},{"who":"소상공인","idea":"고객 감사 선물"}],"caution":"가격·재고는 쇼핑몰에서 직접 확인.","sess":[2],"link":"https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/"},{"n":39,"title":"Universal Cart — 여러 쇼핑몰을 한 장바구니로 (한국 미지원)","tool":"Google Search · Google Wallet · Google Pay","cat":"life","kr":"na","basis":"thread","krNote":"타래 13·24번: '미국에서 먼저 시작' (타래 기준)","summary":"여러 쇼핑몰에서 눈여겨본 상품을 Universal Cart에 모아 가격 인하·재입고 알림과 판매자 프로모션 코드를 받고, Google Wallet으로 혜택이 제일 좋은 카드를 골라 결제합니다.","extra":"타래 13번: 미국에서 먼저 시작.","prompt":"이 상품들을 한 장바구니에 모아 줘. 할인 코드와 가격 인하 알림도 챙겨 줘.","uses":[{"who":"소상공인","idea":"한국 미지원 → 국내 쇼핑몰 비교는 가격 정보(#40)로 대체"}],"caution":"미국 먼저 출시. 한국에서는 개념 소개만.","sess":[1],"link":"https://blog.google/products-and-platforms/products/shopping/universal-cart-launch/"},{"n":40,"title":"Google 가격 정보 — 지금이 싼지, 가격 추적 알림","tool":"Google 검색 (Price Insights)","cat":"life","kr":"free","basis":"thread","krNote":"타래 13번에서 소개 (타래 기준)","summary":"Google에서 상품을 누르면 여러 쇼핑몰 가격을 비교해 오늘 가격이 낮은지·보통인지·높은지 표시합니다. 'Track price'로 할인 때 알림.","extra":"타래 13번: 여러 쇼핑몰의 가격을 비교하고 평소보다 낮은지 높은지 보여 주며, 가격 추적을 켜 두면 할인할 때 알려 줍니다.","prompt":"이 상품 가격이 지금 싼 편이야? 최근 평균 가격과 비교해서 알려 줘. 할인하면 알림 받을 수 있게 추적해 줘.","uses":[{"who":"소상공인","idea":"구매 전 단가 비교·시세 확인"},{"who":"일반·직장인","idea":"큰 지출 전 가격 추적"},{"who":"시니어·중장년","idea":"온라인 쇼핑 가격 확인"}],"caution":"한국 표시 이름은 검색 결과에서 '가격 정보'로 확인.","sess":[1],"link":"https://blog.google/products-and-platforms/products/shopping/black-friday-cyber-monday-shopping-tips-2026"},{"n":41,"title":"Google Home — '헤이 구글' 없이 이어 말하기","tool":"Google Home 앱 · Google 스피커","cat":"life","kr":"paid","basis":"thread","krNote":"타래 21번: '집에 있는 구글 스피커는 구글 홈 앱에서 이어 말하기를 켜면…' (스피커 기기 조건부)","summary":"Google Home 앱에서 Continued Conversation을 켜면 '헤이 구글'을 매번 부르지 않아도 후속 질문을 이어서 인식합니다(배경 잡음 필터, 가족 모두 사용).","extra":"타래 21번: 집에 있는 구글 스피커는 구글 홈 앱에서 이어 말하기를 켜면 '헤이 구글'을 매번 부르지 않아도 됩니다.","prompt":"헤이 구글, 오늘 뉴스 알려 줘 → 두 번째 이야기 더 자세히 알려 줘","uses":[{"who":"시니어·중장년","idea":"집 안 거실 스피커로 날씨·뉴스·음악"},{"who":"일반·직장인","idea":"가족 공용 스피커 활용"}],"caution":"Google Nest 등 스피커 필요. 지원 언어 확인.","sess":[1],"link":"https://blog.google/products-and-platforms/products/devices/how-to-use-gemini-continued-conversation/"},{"n":42,"title":"AI 모드 — 거실 사진 한 장, 벽 길이만 말하면 소파 추천","tool":"Google 검색 (AI Mode)","cat":"life","kr":"free","basis":"thread","krNote":"타래 14번에서 소개 (타래 기준)","summary":"AI 모드에 거실 사진을 올리고 치수와 함께 소파·벽지 색·가구 배치를 물어보면 공간과 스타일에 맞는 제안을 합니다.","extra":"타래 14번: '벽 길이가 210cm야. 이 거실에 어울리는 소파를 추천해 줘'. 벽지 색이나 가구 배치도 같은 방법으로.","prompt":"벽 길이가 210cm야. 이 거실에 어울리는 소파를 추천해 줘. 배치안도 2개 제안해 줘.","uses":[{"who":"소상공인","idea":"매장·사무실 인테리어 아이디어"},{"who":"시니어·중장년","idea":"집 정리·가구 바꾸기 전 상담"},{"who":"일반·직장인","idea":"원룸·자취방 꾸미기"}],"caution":"사진 속 주소·가족사진 등 개인정보는 가리기. 실제 사이즈는 자로 잰 값 사용.","sess":[1],"link":"https://blog.google/products-and-platforms/products/search/home-decor-tips/"},{"n":43,"title":"Gemini 스타일리스트 — 내 사진과 옷 캡처로 미리 입어 보기","tool":"Gemini 앱","cat":"life","kr":"free","basis":"thread","krNote":"타래 14번: '내 사진과 사고 싶은 옷 캡처를 함께 올립니다' (타래 기준)","summary":"내 사진과 사고 싶은 옷 스크린샷을 함께 올리면 한 벌을 다 입혀 미리 봅니다. '모자는 빼고 이 재킷으로 바꿔 줘'처럼 이어서 수정합니다.","extra":"타래 14번: 한 벌을 다 입혀 본 다음 '모자는 빼고 이 재킷으로 바꿔 줘'라고 이어서 고치면 됩니다.","prompt":"내 사진에 이 재킷을 입혀서 보여 줘. 모자는 빼고, 신발도 어울리는 걸로 제안해 줘.","uses":[{"who":"일반·직장인","idea":"온라인 쇼핑 전 미리 입어 보기"},{"who":"소상공인","idea":"의류·소품 매장 스타일 제안 샘플"},{"who":"시니어·중장년","idea":"결혼식·모임 옷 고르기"}],"caution":"얼굴 사진은 개인정보 — 실습은 공개 모델 사진이나 얼굴을 가린 사진으로. 생성 이미지는 실제와 다를 수 있습니다.","sess":[4],"link":"https://blog.google/products-and-platforms/products/gemini/stylist-outfit-tips-gemini/"},{"n":44,"title":"Google Photos — 옛 사진에서 옷을 찾아 만드는 디지털 옷장","tool":"Google Photos","cat":"create","kr":"na","basis":"thread","krNote":"타래 14번: '미국, 브라질, 인도에서 먼저 열렸습니다' (타래 기준). 다만 구글 검색 가상 착용은 6월부터 한국에서 가능","summary":"Google Photos가 지난 사진 속 옷을 자동으로 모아 옷장 컬렉션을 만들고, 카테고리 필터·무드보드·'Try it on' 가상 착용 미리보기를 제공합니다.","extra":"타래 14번: 구글 포토가 옛날 사진에서 내 옷을 찾아 옷장을 만들어 주는 기능은 미국, 브라질, 인도에서 먼저 열렸습니다. 구글 검색 가상 착용은 6월부터 한국에서 됩니다.","prompt":"내 사진의 옷을 상의·하의로 정리해 줘. 결혼식에 입을 만한 조합 3개를 묶어 줘.","uses":[{"who":"일반·직장인","idea":"한국 미지원 → 검색 가상 착용·Gemini 스타일리스트(#43)로 대체"}],"caution":"한국 미지원(타래 기준). 대체 실습은 구글 검색 가상 착용(한국 6월)과 Gemini 스타일리스트.","sess":[4],"link":"https://blog.google/products-and-platforms/products/photos/google-photos-wardrobe-feature"},{"n":45,"title":"Gemini — '두부·애호박·삼겹살 조금 남았어' 30분 저녁 메뉴","tool":"Gemini 앱","cat":"life","kr":"free","basis":"thread","krNote":"타래 21번에서 소개 (타래 기준)","summary":"요리 중 대체 재료(육수·버터밀크 등)를 묻거나, 냉장고에 남은 재료로 30분 안에 되는 요리 3개를 제안받습니다.","extra":"타래 21번: '두부, 애호박, 삼겹살 조금 남았어. 30분 안에 되는 메뉴 3개'.","prompt":"두부, 애호박, 삼겹살 조금 남았어. 30분 안에 되는 메뉴 3개를 재료 양과 순서까지 알려 줘.","uses":[{"who":"시니어·중장년","idea":"냉장고 정리·장 보기 전 메뉴"},{"who":"소상공인","idea":"식당·반찬가게 메뉴 아이디어"},{"who":"일반·직장인","idea":"퇴근 후 간단 저녁"}],"caution":"알레르기·식품 안전은 직접 확인. 건강 정보는 의사와 상담.","sess":[2],"link":"https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"},{"n":46,"title":"Google Health Coach — 일정·부상 고려한 운동·수면 코칭","tool":"Google Health 앱","cat":"life","kr":"paid","basis":"thread","krNote":"타래 21번: '한국도 지원하고, 핏빗이나 픽셀 워치와 유료 구독이 필요합니다' (타래 기준)","summary":"Google Health 앱에서 목표·일상·장비·부상까지 고려해 운동·수면·영양·생리주기 인사이트를 주고, 유연한 주간 운동 계획과 'Ask Coach'를 제공합니다. Pixel Watch·Fitbit 기기와 Google Health Premium 구독.","extra":"타래 21번: 운동과 수면은 구글 헬스 코치가 내 일정과 부상까지 고려해 계획을 짜 줍니다. 한국도 지원하고, 핏빗이나 픽셀 워치와 유료 구독이 필요합니다.","prompt":"무릎이 안 좋고 매주 화·목 저녁에 시간이 있어. 4주 동안의 집에서 하는 운동 계획을 만들어 줘.","uses":[{"who":"시니어·중장년","idea":"관절 배려 운동 계획"},{"who":"일반·직장인","idea":"직장 일정 맞춘 운동·수면 루틴"}],"caution":"유료 구독+웨어러블 기기 필요. 건강 조언은 참고용, 통증·질환은 전문의 상담.","sess":[1],"link":"https://blog.google/products-and-platforms/products/google-health/google-health-coach/"},{"n":47,"title":"Ask YouTube·Ask Music — 문장으로 찾는 영상·기분별 피드","tool":"YouTube","cat":"create","kr":"na","basis":"thread","krNote":"타래 24번: '유튜브에 문장으로 영상을 찾아 달라고 하는 Ask YouTube도 미국부터입니다' (타래 기준)","summary":"기분·상황 중심 맞춤 피드, Ask YouTube의 즉시 추천과 Podcast Lineup 주간 팟캐스트 요약, Ask Music 새 트랙을 제공합니다.","extra":"타래 24번: Ask YouTube는 미국부터.","prompt":"이번 주 주말에 가족과 볼 만한 조용한 다큐멘터리 영상을 찾아 줘.","uses":[{"who":"강사반","idea":"한국 미지원 → 일반 유튜브 검색·재생목록으로 대체"}],"caution":"미국 먼저 출시(타래 기준). Ask Music 한국 조건 확인 필요.","sess":[4],"link":"https://blog.google/products-and-platforms/products/youtube/made-on-youtube-updates-2026/"},{"n":48,"title":"AI 모드 Canvas — 항공·호텔·일정을 한 화면에 놓고 여행 계획","tool":"Google 검색 (AI Mode · Canvas)","cat":"life","kr":"na","basis":"thread","krNote":"타래 15번: 'AI 모드의 캔버스는 미국에서 먼저 열렸습니다' (타래 기준)","summary":"AI 모드에서 + → Canvas를 골라 여행자·예산·속도·반려동물 동반을 말하면 항공·호텔·일별 동선 초안이 캔버스 패널에 나오고 후속 요청으로 다듬습니다.","extra":"타래 15번: 항공과 숙소, 일정을 한 화면에 놓고 고치는 AI 모드의 캔버스는 미국에서 먼저 열렸습니다.","prompt":"오사카 3박 4일, 하루 15만 원. 아이와 가는 코스와 혼자 가는 코스를 나란히 비교해 줘.","uses":[{"who":"일반·직장인","idea":"한국 미지원 → Gemini 앱(#54)으로 예산별 일정 비교"}],"caution":"미국 먼저 출시(타래 기준). 예약은 공식 사이트에서.","sess":[1,3],"link":"https://blog.google/products-and-platforms/products/search/tips-prompts-ai-mode-canvas-travel-planning"},{"n":49,"title":"Google 스마트 안경 — 70개 언어 귀 통역·귀에 길 안내","tool":"Google·삼성 AI 스마트 안경","cat":"life","kr":"paid","basis":"thread","krNote":"타래 16번: '스마트 안경은 한국이 미국과 함께 첫 판매국… 한국에서는 네이버 지도와 티맵으로 길 안내' (구매 필요 = 조건부)","summary":"안경테를 길게 눌러 '실시간 번역 시작'이라고 말하면 70개 넘는 언어를 귀로 통역합니다. 목적지를 말로 정하면 Google Maps 보행·자전거·운전 길 안내를 귀에 들려줍니다.","extra":"타래 16번: 한국이 미국과 함께 첫 판매국. 한국에서는 네이버 지도와 티맵으로 길을 안내합니다.","prompt":"실시간 번역 시작해 줘. 한국어→영어로.","uses":[{"who":"일반·직장인","idea":"해외 출장·여행 통역"},{"who":"시니어·중장년","idea":"여행·박물관 도슨트"},{"who":"소상공인","idea":"외국인 고객 응대"}],"caution":"하드웨어 구매 필요. 공개 시연은 영상으로 대체. 사진·영상 촬영에 초상권 주의.","sess":[1,4],"link":"https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/"},{"n":50,"title":"Google Flights Flight Deals — 문장으로 항공권 특가 찾기","tool":"Google Flights","cat":"life","kr":"free","basis":"thread","krNote":"타래 15번: '한국어로 되고, 생각하지 못한 도시도 함께 보여 주는데요' (타래 기준)","summary":"날짜·목적지가 유연하면 Flight Deals에서 원하는 여행을 문장으로 설명하면 실시간 데이터로 맞는 특가 항공권과 뜻밖의 도시까지 제안합니다.","extra":"타래 15번: '2월에 3박 4일, 인천에서 직항, 따뜻하고 맛집 많은 도시'. 한국어로 되고, 생각하지 못한 도시도 함께 보여 줍니다.","prompt":"2월에 3박 4일, 인천에서 직항, 따뜻하고 맛집 많은 도시. 1인 예산 60만 원 이하로 찾아 줘.","uses":[{"who":"시니어·중장년","idea":"원하는 조건 말로 항공권 검색"},{"who":"일반·직장인","idea":"연휴·출장 항공권 탐색"}],"caution":"표시 가격·좌석은 실제 예약 사이트에서 확인.","sess":[1],"link":"https://www.google.com/travel/flights/deals"},{"n":51,"title":"Ask Maps — '오늘 밤 조명 켜진 테니스장 있어?' 지도에 묻기","tool":"Google 지도 (Ask Maps)","cat":"life","kr":"na","basis":"thread","krNote":"타래 16번: '한국 출시는 아직 공지되지 않았습니다' (타래 기준)","summary":"3억 곳 장소 정보로 조건이 섞인 질문에 답하고 'Know Before You Go' 팁·날씨·주차 정보를 제공합니다.","extra":"타래 16번: 일본을 포함해 200개가 넘는 나라와 지역에 열렸는데, 한국 출시는 아직 공지되지 않았습니다.","prompt":"오늘 밤에 조명 켜진 테니스장 있어? 주차 가능한 곳으로 알려 줘.","uses":[{"who":"시니어·중장년","idea":"한국 미지원 → 일반 지도 검색으로 대체"}],"caution":"한국 출시 미공지(타래 기준).","sess":[1],"link":"https://blog.google/products-and-platforms/products/maps/ask-maps-immersive-navigation/"},{"n":52,"title":"Ask Maps — 저장해 둔 맛집 중 '지금 5명 앉을 곳' 찾기","tool":"Google 지도 Lists","cat":"life","kr":"na","basis":"thread","krNote":"타래 16번: Ask Maps 한국 출시 미공지 (타래 기준)","summary":"수백 개 저장 핀을 스크롤하지 않고 Ask Maps로 '내 목록 중 다음 30분 안에 5명 들어갈 곳'을 실시간 가용성과 함께 찾습니다.","extra":"타래 16번: 저장해 둔 맛집 중에 지금 5명이 앉을 수 있는 곳도 찾아 줍니다.","prompt":"내 저장 목록 중 지금 5명 앉을 수 있는 곳을 찾아 줘.","uses":[{"who":"일반·직장인","idea":"한국 미지원 → 지도 저장 목록 직접 검색"}],"caution":"한국 미지원(타래 기준).","sess":[1],"link":"https://blog.google/products-and-platforms/products/maps/ask-maps-holiday-travel-features-2026/"},{"n":53,"title":"Google Maps 내비게이션 — 운전·도보 중 말로 근처 물어보기","tool":"Google 지도 (Gemini)","cat":"life","kr":"na","basis":"unstated","krNote":"타래 16번 Ask Maps 한국 미공지 맥락 · 길 안내 중 말로 묻기는 한국 조건 타래 미명시 (확인 권장)","summary":"차·도보·자전거 내비게이션 중 Gemini에게 길 주변 정차할 곳, 근처 가게, 도착 예정 시간을 말로 묻습니다.","extra":"","prompt":"앞으로 20분 안에 들를 수 있는 주유소와 커피 맛집 알려 줘.","uses":[{"who":"일반·직장인","idea":"한국 조건 확인 필요 → 시연 전 테스트"}],"caution":"한국 지원 조건 미명시. 운전 중엔 음성 명령만.","sess":[1],"link":"https://blog.google/products-and-platforms/products/maps/gemini-navigation-features-landmark-lens/"},{"n":54,"title":"Gemini — 하루 예산을 정하면 쓸 만해지는 여행 비교","tool":"Gemini 앱","cat":"life","kr":"free","basis":"thread","krNote":"타래 15번에서 소개 (타래 기준)","summary":"여행의 하루·총 예산 상한을 먼저 주고 두 코스를 나란히 비교하게 하면 선택지와 장단점을 빠르게 비교합니다.","extra":"타래 15번: '오사카 3박 4일, 하루 15만 원. 아이와 가는 코스와 혼자 가는 코스를 나란히 비교해 줘'. 일정은 예산을 먼저 정해 주면 훨씬 쓸 만해집니다.","prompt":"오사카 3박 4일, 하루 15만 원. 아이와 가는 코스와 혼자 가는 코스를 나란히 비교해 줘. 교통비·입장료 포함.","uses":[{"who":"시니어·중장년","idea":"느긋한 코스·예산별 비교"},{"who":"일반·직장인","idea":"가족·혼자 여행 비교"}],"caution":"가격·운영시간은 변동 — 예약 전 공식 정보 확인.","sess":[1,2],"link":"https://blog.google/innovation-and-ai/products/gemini-app/gemini-budget-planning-tips/"},{"n":55,"title":"AI 모드 — '이 항공권 가격 계속 확인해 줘' 가격 변동 메일","tool":"Google 검색 (AI Mode)","cat":"life","kr":"free","basis":"thread","krNote":"타래 15번: '가격이 바뀌면 메일이 옵니다' (타래 기준)","summary":"어디서 언제 날고 싶은지 말하고 AI 모드에 가격 추적을 요청하면 변동 시 메일로 알려 줍니다.","extra":"타래 15번: 갈 곳을 정했다면 AI 모드에 '이 항공권 가격을 계속 확인해 줘'라고 말해 두세요.","prompt":"오사카 2월 10일 출발, 2월 13일 귀국 왕복 항공권 가격을 계속 확인해 줘. 15만 원 아래로 내려가면 메일 보내 줘.","uses":[{"who":"일반·직장인","idea":"출장·여행 항공권 가격 모니터링"},{"who":"소상공인","idea":"해외 출장·구매 항공권"}],"caution":"추적 조건(노선·기간)을 구체적으로. 결제는 공식 항공사·예약처에서.","sess":[1],"link":"https://blog.google/products-and-platforms/products/search/book-travel-ai-mode/"},{"n":56,"title":"Google Photos Video Remix — 배경·조명 바꾸고 수채화로","tool":"Google Photos (Create 탭)","cat":"create","kr":"paid","basis":"thread","krNote":"타래 18번: '유료 구독자용이고, 한국도 먼저 열린 14개국에 들어 있습니다' (타래 기준)","summary":"Gemini Omni 기반으로 일상 클립을 영화 같은 재조명, 배경 교체, 수채화·스케치북·유화 효과로 몇 번의 탭에 변환합니다.","extra":"타래 18번: 찍어 둔 영상의 배경과 조명을 바꾸거나 수채화처럼 만들어 줍니다. 유료 구독자용, 한국 포함 14개국.","prompt":"이 영상을 수채화 그림 느낌으로 바꿔 줘. 원래 움직임은 그대로 유지해 줘.","uses":[{"who":"강사반","idea":"수업용 클립 변형 시연"},{"who":"일반·직장인","idea":"여행·가족 영상 색다르게"},{"who":"소상공인","idea":"제품 클립 배경 교체"}],"caution":"유료 구독자용(타래 기준, 한국 포함 14개국). 타인 영상·초상권 확인.","sess":[4],"link":"https://blog.google/products-and-platforms/products/photos/video-remix"},{"n":57,"title":"Google Photos 동영상 메이커 — '제주도 여행을 신나는 분위기로'","tool":"Google Photos (Create 탭)","cat":"create","kr":"free","basis":"thread","krNote":"타래 18번에서 소개 (타래 기준 · 공식 확인 권장)","summary":"Create 탭의 'video maker'에서 원하는 하이라이트 영상을 말로 설명하고 사진·클립을 고르면 큐레이션 템플릿과 스마트 비트 매칭으로 음악 박자에 맞춰 컷합니다.","extra":"타래 18번: '제주도 여행을 신나는 분위기로'라고 적어 보세요. 사진과 영상을 고르면 음악 박자에 맞춰 이어 줍니다.","prompt":"제주도 여행을 신나는 분위기로 30초 영상으로 만들어 줘. 음악은 밝은 여행 분위기로.","uses":[{"who":"시니어·중장년","idea":"여행·가족사진 영상"},{"who":"일반·직장인","idea":"행사·모임 하이라이트"},{"who":"소상공인","idea":"매장·상품 사진 홍보 영상"}],"caution":"음악 저작권은 Photos가 제공하는 트랙 사용.","sess":[4],"link":"https://blog.google/products-and-platforms/products/photos/google-photos-video-maker/"},{"n":58,"title":"Ask Photos — '반사 지워 줘, 감은 눈 떠지게' 말로 편집","tool":"Google Photos (Ask Photos)","cat":"create","kr":"na","basis":"thread","krNote":"타래 18번: '유리창 반사를 지우거나 감은 눈을 뜨게 하는 보정을 말로 시키는 버튼은 미국에서 먼저 나왔습니다' (타래 기준)","summary":"Ask Photos에 원하는 편집을 말로 요청 — '더 좋게 만들어 줘', '유리창 반사 지우고 감은 눈 뜨게 해 줘' 같은 간단·다단계 편집.","extra":"타래 18번: 감은 눈을 뜨게 하는 보정을 말로 시키는 버튼은 미국에서 먼저 나왔습니다.","prompt":"이 사진에서 유리창 반사를 지우고, 감은 눈을 뜨게 해 줘.","uses":[{"who":"시니어·중장년","idea":"한국 미지원 → 다른 편집 도구로 대체"}],"caution":"미국 먼저 출시(타래 기준). 한국 조건 수업 전 확인.","sess":[4],"link":"https://blog.google/products-and-platforms/products/photos/ask-button-ask-photos-tips/"},{"n":59,"title":"Google Photos 2026 리캡 — 한 해를 이야기로","tool":"Google Photos","cat":"create","kr":"free","basis":"thread","krNote":"타래 18번에서 소개 (타래 기준)","summary":"Photos 앱 맨 위의 2026 리캡 — 한 해 사진을 큐레이션 스토리·놀랄 만한 테마·맞춤 캡션으로 묶습니다. 사진 바꾸기·숨기기, 사운드트랙 선택 후 가족과 공유.","extra":"타래 18번: 빼고 싶은 사진은 숨기고 음악을 바꿔서 가족에게 보내면 됩니다.","prompt":"2026 리캡에서 졸업식 사진은 빼고, 음악은 잔잔한 피아노로 바꿔 줘.","uses":[{"who":"시니어·중장년","idea":"한 해 회고 영상 가족과 공유"},{"who":"일반·직장인","idea":"연말 회고"},{"who":"소상공인","idea":"한 해 매장 기록"}],"caution":"공개 범위 확인 후 공유. 얼굴 자동 인식 결과 검토.","sess":[4],"link":"https://blog.google/products-and-platforms/products/photos/google-photos-recap-2026/"},{"n":60,"title":"Nano Banana — 내 사진첩·취향을 반영한 나만의 이미지","tool":"Gemini 앱 (Nano Banana · Personal Intelligence)","cat":"create","kr":"na","basis":"thread","krNote":"타래 17번: '내 사진첩을 참고해 그려 주는 기능은 미국 유료 구독자에게 먼저 열렸습니다' (타래 기준)","summary":"Personal Intelligence와 Google 앱을 연결하면 짧은 프롬프트만으로 내 선호·Google Photos 보관함을 참고해 이미지를 생성합니다(수동 업로드 불필요). '내 무인도 필수품'이 공식 예시.","extra":"타래 17번: 내 사진첩을 참고해 그려 주는 기능은 미국 유료 구독자에게 먼저 열렸습니다.","prompt":"내 사진첩을 참고해서 내가 무인도에 가져갈 필수품을 그림으로 그려 줘.","uses":[{"who":"일반·직장인","idea":"미국 유료 구독자 먼저 → 한국은 Nano Banana 3(#61)로 대체"}],"caution":"미국 유료 구독자 먼저(타래 기준). 사진첩 연결 시 개인정보 범위 확인.","sess":[4],"link":"https://blog.google/innovation-and-ai/products/gemini-app/personal-intelligence-nano-banana/"},{"n":61,"title":"Nano Banana 3 — 재킷만 바꾸고 나머지는 그대로 (무료)","tool":"Gemini 앱","cat":"create","kr":"free","basis":"thread","krNote":"타래 17번: '만 18세 이상이면 Gemini 앱에서 무료로 쓸 수 있습니다' (타래 기준)","summary":"재킷·간판·상품 등 한 부분만 골라 바꾸고 나머지는 유지합니다. 브랜드 색상 코드(HEX)로 색을 바꾸고, 배경이 투명한 스티커도 만듭니다.","extra":"타래 17번: '재킷만 남색으로 바꾸고 나머지는 그대로 둬', '간판 글자를 새해 할인으로 바꿔 줘'. 쇼핑몰이라면 색상별 상품 사진·투명 스티커.","prompt":"재킷만 남색(#1E3A8A)으로 바꾸고 나머지는 그대로 둬. 간판 글자는 '새해 할인'으로 바꿔 줘.","uses":[{"who":"소상공인","idea":"상품 사진 색상별 변형·간판 문구 수정·투명 스티커"},{"who":"강사반","idea":"부분 수정 프롬프트 실습"},{"who":"일반·직장인","idea":"프로필·모임 이미지"},{"who":"시니어·중장년","idea":"가족사진 배경·옷 색만 바꾸기"}],"caution":"만 18세 이상(타래 기준). 사람 얼굴로 만든 이미지·딥페이크 사용 주의, 타인 초상권.","sess":[4],"link":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"},{"n":62,"title":"Ask Family Link — 말로 자녀 휴대폰 사용 시간 조정","tool":"Google Family Link 앱","cat":"safe","kr":"na","basis":"thread","krNote":"타래 24번: '말로 자녀 휴대폰을 관리하는 Ask Family Link'는 미국에서 먼저 (타래 기준)","summary":"Family Link 앱에서 자녀의 디지털 습관을 확인하고 맞춤 안내·기기 설정 변경을 채팅으로 합니다. '저녁 식사 때 폰 잠가', '다운타임 오후 8시로', '보너스 30분'.","extra":"타래 24번: 미국에서 먼저 시작.","prompt":"저녁 식사 시간에 아이 폰을 잠그고, 주말 다운타임은 오후 9시로 바꿔 줘.","uses":[{"who":"시니어·중장년","idea":"손주 돌봄 시 유용 — 한국 미지원으로 안내"}],"caution":"미국 먼저 출시(타래 기준). 대체: Family Link 앱에서 직접 설정.","sess":[1],"link":"https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"},{"n":63,"title":"SynthID Detector — AI로 만든 사진·영상·소리에 보이지 않는 표시 찾기","tool":"synthid.com","cat":"safe","kr":"free","basis":"thread","krNote":"타래 22번에서 소개 (타래 기준)","summary":"이미지·영상·오디오를 SynthID Detector에 올리면 Google·파트너 AI 도구가 넣은 SynthID 워터마크가 있는지 확인합니다.","extra":"타래 22번: 사진과 영상이 의심스러우면 synthid.com에 올립니다. 구글과 파트너사의 AI로 만든 콘텐츠에는 눈에 안 보이는 표시가 들어 있습니다.","prompt":"이 사진이 AI로 만든 건지 확인하려고 해. synthid.com에 올려서 결과를 보는 방법을 순서대로 알려 줘.","uses":[{"who":"시니어·중장년","idea":"유명인 사칭·가짜 사진 확인"},{"who":"강사반","idea":"AI 리터러시 수업 필수 시연"},{"who":"일반·직장인","idea":"출처 확인 습관"}],"caution":"표시가 없다고 100% 사람이 만든 건 아닙니다 — 모든 AI 도구가 SynthID를 넣는 것은 아닙니다.","sess":[1],"link":"https://synthid.com/"},{"n":64,"title":"광고 점 세 개 — 광고주가 누구고 AI로 만들었는지 확인","tool":"Google 검색·YouTube·Discover","cat":"safe","kr":"free","basis":"thread","krNote":"타래 22번에서 소개 (타래 기준)","summary":"광고의 점 세 개 메뉴에서 광고주 인증 정보와 '이 광고는 어떻게 만들어졌나'를 확인합니다(생성형 AI 사용 고지 포함). My Ad Center에서 광고 설정·민감 주제를 제한합니다.","extra":"타래 22번: 광고는 점 세 개 메뉴를 누르면 광고주가 누구인지, AI로 만든 광고인지 볼 수 있습니다.","prompt":"이 광고가 AI로 만든 광고인지, 광고주가 누구인지 점 세 개 메뉴에서 확인하는 방법을 알려 줘.","uses":[{"who":"시니어·중장년","idea":"AI 가짜 광고·투자 권유 광고 구별"},{"who":"일반·직장인","idea":"광고 신뢰도 확인"}],"caution":"유명인 투자 권유 광고는 같은 메뉴에서 신고. 의심되면 클릭·송금 금지.","sess":[1],"link":"https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"},{"n":65,"title":"보안 진단 2분 — 연결된 기기·앱 정리, 패스키로 로그인","tool":"Google 계정 보안","cat":"safe","kr":"free","basis":"thread","krNote":"타래 23번에서 소개 (타래 기준)","summary":"2분 보안 진단(Security Checkup)으로 로그인된 기기를 확인하고 안 쓰는 서드파티 앱 연결을 해제합니다. 패스키를 설정하면 가짜 로그인 페이지에 비밀번호를 넘길 일이 없습니다.","extra":"타래 23번: 보안 진단은 2분이면 끝납니다. 패스키는 비밀번호 대신 지문이나 얼굴로 로그인합니다.","prompt":"내 구글 계정에 연결된 서드파티 앱을 확인하고, 안 쓰는 것 정리하는 순서를 알려 줘.","uses":[{"who":"시니어·중장년","idea":"가족·부모님 계정 점검"},{"who":"강사반","idea":"수업 첫날 보안 점검 2분 시연"},{"who":"소상공인","idea":"업무 계정 권한 정리"}],"caution":"실제 해제는 안 쓰는 것만 신중히. 패스키는 본인 기기에 등록.","sess":[1],"link":"https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"},{"n":66,"title":"광고 사기 — '너무 좋으면 가짜', 출처 확인·점 세 개로 신고","tool":"Google 검색·YouTube","cat":"safe","kr":"free","basis":"thread","krNote":"타래 22번에서 소개 (타래 기준)","summary":"Google이 정책 위반 광고의 99% 이상을 미리 차단합니다. 사기 광고 구별법: 너무 좋은 제안, 주소 두 번 확인, 점 세 개 메뉴로 의심 광고 신고.","extra":"타래 22번: 유명인이 투자를 권하는 광고라면 같은 메뉴에서 신고하면 됩니다.","prompt":"이 광고가 사기인지 확인하려고 해. 확인해야 할 점을 체크리스트로 만들어 줘.","uses":[{"who":"시니어·중장년","idea":"보이스피싱·투자 사기 예방"},{"who":"일반·직장인","idea":"의심 광고 신고"}],"caution":"링크 클릭·앱 설치·송금 전에 꼭 의심. 사기가 의심되면 112 또는 금융감독원 1332에 상담하세요.","sess":[1],"link":"https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"},{"n":67,"title":"Pixel 11 — 모르는 번호를 Gemini가 대신 받아 대화","tool":"Pixel 11","cat":"safe","kr":"na","basis":"thread","krNote":"타래 24번: '픽셀 11이 모르는 전화를 대신 받는 기능'은 미국에서 먼저 (타래 기준)","summary":"Pixel 11에 모르는 번호가 오면 탭해서 Gemini가 자연스럽게 용건을 묻고 화면에 실시간 기록을 보여 줍니다. 중간에 끼어들거나 끊을 수 있습니다.","extra":"타래 24번: 미국에서 먼저 시작.","prompt":"모르는 번호가 걸려 오면 대신 받아서 용건을 물어보고, 내용을 요약해 줘.","uses":[{"who":"시니어·중장년","idea":"미국 먼저 출시 → 한국 미지원으로 안내"}],"caution":"미국에서 먼저 시작한 기능(타래 기준) · Pixel 11 기기 한정.","sess":[1],"link":"https://blog.google/products-and-platforms/platforms/android/gemini-intelligence-november-features-devices"},{"n":68,"title":"택배·문자 사기 — 링크 누르기 전에 동그라미 치고 확인","tool":"Android Circle to Search · Google 앱 Lens","cat":"safe","kr":"free","basis":"thread","krNote":"타래 22번에서 소개 (타래 기준)","summary":"안드로이드 홈 버튼/내비게이션 바를 길게 눌러 Circle to Search → 의심 문자에 동그라미. 아이폰은 문자 캡처 → Google 앱 Lens. 링크를 누르기 전에 AI 개요와 다음 행동을 안내합니다.","extra":"타래 22번: 안드로이드폰은 홈 버튼이나 화면 아래 막대를 길게 누른 다음 문자에 동그라미를 칩니다. 아이폰은 문자를 캡처해서 구글 앱의 렌즈로 엽니다.","prompt":"이 배송 문자가 사기인지 확인해 줘. 이상한 점과 해야 할 일을 알려 줘.","uses":[{"who":"시니어·중장년","idea":"택배·금융 문자 사기 예방"},{"who":"일반·직장인","idea":"의심 문자 빠른 확인"},{"who":"소상공인","idea":"사칭 결제·세금 문자 대응"}],"caution":"문자 속 링크·전화번호는 절대 먼저 누르지 않기. 공식 앱·대표번호로 확인.","sess":[1],"link":"https://search.google/ways-to-search/lens/"},{"n":69,"title":"Android 17 자녀 보호 — 사용 시간·밤 잠금·앱 차단을 설정에서","tool":"Android 설정 (Parental Controls)","cat":"safe","kr":"paid","basis":"thread","krNote":"타래 23번: '안드로이드 17의 자녀 보호 기능은…' (조건부: Android 17 업데이트 기기)","summary":"Android 17 설정에 내장된 자녀 보호(PIN 보호): 하루 사용 시간, 밤 잠금 다운타임, Google Play 콘텐츠 등급 필터, 특정 앱 제한·차단.","extra":"타래 23번: 하루 사용 시간과 밤 잠금, 앱 차단을 설정에서 바로 정합니다.","prompt":"우리 아이 폰에 하루 2시간, 밤 10시 잠금으로 설정하고 싶어. 설정 경로를 순서대로 알려 줘.","uses":[{"who":"시니어·중장년","idea":"손주용 기기 설정 상담"},{"who":"일반·직장인","idea":"자녀 스마트폰 관리"}],"caution":"Android 17 업데이트 기기 필요. PIN을 잊으면 복구가 어려울 수 있음.","sess":[1],"link":"https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"},{"n":70,"title":"복구 연락처 — 휴대폰을 잃어도 가족이 본인 확인 도와주기","tool":"Google 계정","cat":"safe","kr":"free","basis":"thread","krNote":"타래 23번에서 소개 (타래 기준)","summary":"휴대폰 분실·계정 잠김 시 믿을 만한 가족·친구 최대 10명을 복구 연락처로 등록해 본인 확인을 도와줍니다. 등록돼도 내 계정 내용을 볼 수는 없습니다.","extra":"타래 23번: 복구 연락처에는 가족을 등록합니다. 10명까지 되고, 등록된 사람이 내 계정을 볼 수는 없습니다.","prompt":"구글 계정 복구 연락처를 추가하는 방법과, 가족에게 무엇을 요청하면 되는지 알려 줘.","uses":[{"who":"시니어·중장년","idea":"자녀를 복구 연락처로 등록"},{"who":"일반·직장인","idea":"계정 잠김 대비"}],"caution":"등록한 사람은 내 계정을 볼 수 없음. 본인·가족 동의 확인.","sess":[1],"link":"https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"}],"cats":{"gemini":"Gemini·에이전트","work":"업무·문서·시트","life":"검색·일상·여행","create":"영상·이미지·창작","safe":"보안·사기예방","dev":"개발·스튜디오"},"krLabel":{"free":"✅ 한국 무료","paid":"💳 유료·조건부","na":"⏳ 한국 미지원"},"audiences":["강사반","일반·직장인","시니어·중장년","소상공인","개발·바이브코딩"],"sessions":[{"n":1,"date":"2027-01-04 (월)","title":"Gemini 완전탐색 & ChatGPT 비교","goal":"Gemini 앱·검색·Live·에이전트를 한 바퀴 돌며 ChatGPT와 무엇이 다른지 몸으로 비교합니다.","show":[16,11,12,9],"note":"오프닝 시연 → 대화 가져오기 → 에이전트·Live 체험 → Vids 1/31 마감 안내"},{"n":2,"date":"2027-01-11 (월)","title":"Gemini Skills & Canvas","goal":"반복 프롬프트를 스킬로 저장하고, Canvas로 문제집·계산기·앱 프로토타입을 만듭니다.","show":[20,6,28,23],"note":"Canvas 작업대 → Chrome 스킬 저장 → 손그림에서 앱까지"},{"n":3,"date":"2027-01-18 (월)","title":"Gemini Notebook, 리서치~데이터 시각화","goal":"Notebook에 자료를 모아 조사하고, 슬라이드·표·시트 데이터로 정리합니다.","show":[21,22,4,5],"note":"녹음기 → 슬라이드 개요 → 시트 3,000칸·문서 협업"},{"n":4,"date":"2027-01-25 (월)","title":"Google Flow & Vids, AI 영상과 음악","goal":"글로 장면을 쓰고, 영상·이미지·음악을 내 자료로 다듬습니다.","show":[9,56,57,61],"note":"Vids 장면 생성 → 사진 영상·리믹스 → Nano Banana 3 부분 수정"},{"n":5,"date":"2027-02-01 (월)","title":"구글 AI 바이브코딩","goal":"손그림·문장으로 앱을 만들고 AI Studio·Antigravity로 완성합니다.","show":[28,29,27,33],"note":"손그림→앱 → AI Studio 배포 → Antigravity·Gemma 4 소개"}],"audRecs":{"강사반":[[16,"에이전트 탭 첫 시연 — 수업의 후킹 포인트"],[11,"ChatGPT에서 쌓은 대화·취향을 Gemini로 옮기는 법"],[12,"카메라로 비추며 묻는 Gemini Live — 강의 중 실시간 시연"],[20,"Canvas로 수업 PDF → 문제집·암기카드 변환"],[6,"Chrome 스킬로 반복 프롬프트 원클릭 실행"],[21,"수업 녹음 → 자료화 (Gemini Notebook)"],[22,"자료 → 슬라이드·영상 개요 공동 제작"],[61,"Nano Banana 3 부분 수정·투명 스티커"],[9,"Vids — 1/31까지 무료 25개 (마감 임박)"],[63,"SynthID Detector — AI 리터러시 필수 시연"],[4,"시트 3,000칸 채우기 — 가장 저평가된 기능"],[29,"AI Studio로 웹앱 배포까지 보여 주기"]],"일반·직장인":[[1,"경력 메모 → 채용 공고에 맞는 이력서 불릿"],[4,"Sheets 3,000칸 채우기 + 출처 링크"],[7,"Gmail 문장 검색·긴 스레드 요약"],[35,"Chrome Gemini로 약관·보고서 요약"],[36,"Gmail에서 숨은 구독 찾기"],[16,"에이전트 아침 브리핑·일정 겹침 확인"],[13,"Gemini Live로 오늘 요약 듣기"],[11,"다른 AI 대화·취향 가져오기"],[54,"예산으로 여행 코스 비교"],[45,"남은 재료로 30분 저녁 메뉴"],[42,"거실 사진으로 소파·배치 추천"],[65,"보안 진단 2분·패스키"]],"시니어·중장년":[[12,"에러 코드·설명서·약 봉투를 카메라로 비추고 묻기"],[18,"Search Live — 한국어로 말로 검색"],[68,"택배·금융 문자 사기, 링크 누르기 전에 확인"],[63,"synthid.com으로 AI 가짜 사진 확인"],[65,"보안 진단·패스키 — 가족 계정 점검"],[70,"복구 연락처 — 자녀를 최대 10명 등록"],[45,"냉장고 남은 재료로 저녁 메뉴"],[38,"까다로운 선물 조건 말하면 후보 5개"],[57,"Google Photos 사진으로 여행·가족 영상"],[54,"예산 정한 여행 코스 비교"],[50,"Flight Deals — 말로 항공권 특가 찾기"],[26,"Google 번역 연습으로 여행 회화"]],"소상공인":[[9,"Vids — 1/31까지 무료 25개로 새해 인사·상품 영상"],[61,"Nano Banana 3 — 상품 색상 변형·간판 문구·투명 스티커"],[4,"시트 3,000칸 — 거래처·상품 목록·후기 분류"],[38,"고객 감사 선물 후보 추리기"],[35,"Chrome Gemini — 계약서·공고문 핵심 조건"],[36,"Gmail — 업무용 정기 결제 점검"],[56,"Photos Video Remix — 제품 클립 배경 교체"],[57,"Photos 동영상 메이커 — 매장·상품 홍보 영상"],[42,"매장·사무실 인테리어 아이디어"],[16,"에이전트 — 거래처 일정·미납 청구서 알림"],[29,"AI Studio — 매장 안내·예약 폼 프로토타입"],[50,"Flight Deals — 해외 출장·구매 항공권"]],"개발·바이브코딩":[[29,"AI Studio — 프롬프트로 웹앱·안드로이드 앱 제작"],[28,"손그림 → Gemini Canvas 앱 프로토타입"],[27,"Antigravity — 클라우드 원격 에이전트·/swarm"],[33,"Gemma 4 12B — 16GB 노트북에서 인터넷 없이"],[31,"Gemini Docs MCP + Agent Skills — 통과율 96.3%"],[32,"Gemini API 파일 슬라이싱 — 필요한 부분만 과금"],[30,"Project Genie — 글·사진으로 인터랙티브 세계 (AI Ultra)"],[20,"Canvas — 계산기·트래커 같은 작은 앱 만들기"],[6,"Chrome 스킬 — 반복 프롬프트 원클릭 실행"],[14,"Pixel 홈 화면 — 말로 위젯 만들기"]]},"pdrawer":{"opening_title":"구독료보다 '아는 것'에서 격차가 벌어집니다","opening_body":["같은 무료 구글 계정으로 누구는 검색만 하고, 누구는 비서를 두고 일합니다.","70개를 다 외울 필요 없습니다. 오늘은 내 일에 붙는 3개만 가져가면 충분합니다.","기능은 계정 안에 있고, 차이는 써 본 사람에게 먼저 생깁니다."],"checklist":["강의장 PC 크롬·인터넷 확인 — 이 자료는 인터넷 없이 열리고, 시연 기능만 온라인","시연 계정과 개인 계정 분리 — 메일·일정 시연은 예시 계정으로","Google Vids 1/31 마감 — 수업 첫머리에 안내 (2027-01-31까지 월 4개 → 25개)","한국 미지원 항목은 개념만 소개, 시연은 되는 것부터","개인정보(주민번호·계좌·비밀번호)는 어떤 프롬프트에도 넣지 않기 안내","AI 답변은 원문·출처 대조, 최종 판단은 사람 — 검증 멘트를 매번 붙이기"],"prompts":[{"t":"70선 → 내 업무 3개 고르기","p":"아래는 구글 2026 AI 70선 목록이야. 내 직업은 [중장년 대상 AI 강사]야. 이 중 내 업무에 바로 쓸 수 있는 기능 3개를 골라서, 각각 왜 좋은지와 5분 실습 순서를 알려 줘.\n\n[70선 목록 붙여넣기]"},{"t":"프롬프트 3요소 템플릿","p":"너는 [역할]이야. [대상]에게 [형식]으로 답해 줘. 조건: 1) [조건1] 2) [조건2] 3) [조건3]. 모르는 내용은 추측하지 말고 '확인 필요'라고 표시해 줘."},{"t":"출처·검증 질문","p":"이 답의 근거가 된 출처를 함께 보여 줘. 확실하지 않은 부분은 '확인 필요'라고 표시하고, 내가 직접 확인해야 할 항목을 체크리스트로 정리해 줘."},{"t":"수업 자료 → 퀴즈","p":"이 PDF로 객관식 20문제를 만들고, 틀리면 해설을 보여 줘. 정답은 마지막에 따로 정리해 줘."},{"t":"손그림 → 앱","p":"이 그림대로 가계부 앱을 만들어 줘. 지출은 빨간색으로 보여 줘. 먼저 미리보기를 보여 주고, 고칠 부분은 내가 말할게."},{"t":"이미지 부분 수정","p":"재킷만 남색으로 바꾸고 나머지는 그대로 둬. 간판 글자는 '새해 할인'으로 바꿔 줘."},{"t":"이력서 불릿","p":"생각나는 대로 적은 경력 메모야. 마케팅 팀장 지원용으로 성과 숫자가 먼저 나오게 네 줄로 고쳐 줘."},{"t":"숨은 구독 찾기","p":"최근 6개월 결제 메일에서 매달 나가는 구독을 찾아 줘. 서비스 이름, 월 금액, 다음 결제일을 표로 정리해 줘."},{"t":"사기 문자 확인","p":"이 배송 문자가 사기인지 확인해 줘. 이상한 점과 해야 할 일을 알려 줘. 링크는 누르지 않았어."},{"t":"수업 마무리 한 줄","p":"오늘 배운 것 중 내일 당장 쓸 기능 1개와, 그 기능에 쓸 첫 프롬프트 1문장을 써 줘."}],"shortcuts":[["P","강사 진행 팁 & 프롬프트 모음 열기/닫기"],["F","전체화면 켜기/끄기"],["Esc","열린 서랍·상세 닫기"],["인쇄","상단 '인쇄/PDF 저장' 버튼 (카드 전체 출력)"]]},"sources":[{"label":"Google 공식 원문 — 70 of our most helpful tips and prompts of 2026 (2026-12-21)","url":"https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/"},{"label":"Threads @choi.openai — 구글 2026 AI 70선 한국어 정리 타래 (1~25번, 2026-12-26)","url":"https://www.threads.com/@choi.openai/post/DhaOQAjDydc"}],"meta":{"total":70,"counts":{"free":41,"paid":16,"na":13},"deadlineItems":[9],"date":"2026-12-26","officialUrl":"https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/","printNote":"공식 원문: blog.google 「70 of our most helpful tips and prompts of 2026」(2026-12-21) · 한국 이용 조건: Threads @choi.openai 타래(2026-12-26) 기준 · 2026-12-26 대조"}}</script>
+<script>(function () {
+  'use strict';
+
+  var DATA = JSON.parse(document.getElementById('app-data').textContent);
+  var ITEMS = DATA.items;
+  var CATS = DATA.cats;
+  var KR_SHORT = { free: '✅ 한국 무료', paid: '💳 유료·조건부', na: '⏳ 한국 미지원' };
+  var KR_CLASS = { free: 'badge-free', paid: 'badge-paid', na: 'badge-na' };
+  var AUD_LABEL = { '소상공인': '소상공인·1인사업자' };
+  var AUD_SUB = {
+    '강사반': '수업 시연·교안에 바로 꽂을 수 있는 순서입니다.',
+    '일반·직장인': '문서·검색·일정·여행 등 매일 쓰는 순서입니다.',
+    '시니어·중장년': '말로 하기·큰 글씨·사기 예방 중심으로 골랐습니다.',
+    '소상공인': '홍보 영상·상품 사진·목록 정리·계정 점검 순서입니다.',
+    '개발·바이브코딩': '5회차 실습과 개발 도구 심화 순서입니다.'
+  };
+  var SESSIONS = DATA.sessions;
+  var SESSION_TITLE = {};
+  var SESSION_BY_N = {};
+  SESSIONS.forEach(function (s) { SESSION_TITLE[s.n] = s.title; SESSION_BY_N[s.n] = s; });
+
+  var byN = {};
+  ITEMS.forEach(function (it) {
+    byN[it.n] = it;
+    var aud = [];
+    it.uses.forEach(function (u) { if (aud.indexOf(u.who) < 0) aud.push(u.who); });
+    it.aud = aud;
+    it.hay = [
+      it.title, it.tool, it.summary, it.extra || '', it.prompt, it.caution, it.krNote,
+      CATS[it.cat], KR_SHORT[it.kr], it.deadline || '',
+      it.uses.map(function (u) { return u.who + ' ' + u.idea; }).join(' '),
+      it.sess.map(function (s) { return SESSION_TITLE[s]; }).join(' ')
+    ].join(' ').toLowerCase();
+  });
+
+  var counts = { free: 0, paid: 0, na: 0 };
+  ITEMS.forEach(function (it) { counts[it.kr] += 1; });
+
+  var state = { tab: 'cards', q: '', kr: 'all', aud: 'all', cat: 'all' };
+  var COPY = new Map();
+  var modalOpen = false;
+  var pOpen = false;
+  var lastFocus = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function $(id) { return document.getElementById(id); }
+
+  var overlay = $('overlay');
+  var panel = $('panel');
+  var pWrap = $('pWrap');
+  var pPanel = $('pPanel');
+  var toast = $('toast');
+  var toastTimer = null;
+
+  /* ---------------- dashboard ---------------- */
+  function deadlineDays() {
+    var dl = ITEMS.filter(function (it) { return it.deadline; })[0];
+    if (!dl) return null;
+    var p = dl.deadline.split('-').map(Number);
+    var endUTC = Date.UTC(p[0], p[1] - 1, p[2]);
+    var kst = new Date(Date.now() + 9 * 3600 * 1000);
+    var todayUTC = Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate());
+    var diff = Math.round((endUTC - todayUTC) / 86400000);
+    return { item: dl, days: diff };
+  }
+
+  function renderDash() {
+    var total = ITEMS.length;
+    var d = deadlineDays();
+    var dlText = d ? (d.days >= 0 ? ('D-' + d.days) : '마감') : '';
+    var html = '';
+    html += '<button class="stat" type="button" data-dash="all"><span class="k">총 수록 팁</span><span class="v" id="statTotal">' + total + '<em>개</em></span><span class="s">공식 70선 70개 전량 · 2026-12-21 원문 대조</span></button>';
+    html += '<button class="stat" type="button" data-dash="free"><span class="k">✅ 한국 무료</span><span class="v" id="statFree">' + counts.free + '<em>개</em></span><span class="s">구글 계정만으로 바로 시도</span></button>';
+    html += '<button class="stat" type="button" data-dash="paid"><span class="k">💳 유료·조건부</span><span class="v" id="statPaid">' + counts.paid + '<em>개</em></span><span class="s">구독·기기·언어 조건이 붙음</span></button>';
+    html += '<button class="stat" type="button" data-dash="na"><span class="k">⏳ 한국 미지원</span><span class="v" id="statNa">' + counts.na + '<em>개</em></span><span class="s">미국·영어·일부 기기 선출시</span></button>';
+    if (d) {
+      html += '<button class="stat deadline" type="button" data-dash="deadline"><span class="k">⏰ 마감·시한 주목</span><span class="v" id="statDeadline">' + dlText + ' <small>1/31 Google Vids 무료 25개</small></span><span class="s">공식 원문 확인 · 2027-01-31까지 월 4개→25개</span></button>';
+    }
+    $('dash').innerHTML = html;
+  }
+
+  /* ---------------- filters ---------------- */
+  function chipBtn(group, value, label, active) {
+    return '<button type="button" class="chip' + (active ? ' on' : '') + '" data-' + group + '="' + esc(value) + '">' + esc(label) + '</button>';
+  }
+
+  function syncChips() {
+    $('krChips').querySelectorAll('.chip').forEach(function (b) { b.classList.toggle('on', b.dataset.kr === state.kr); });
+    $('audChips').querySelectorAll('.chip').forEach(function (b) { b.classList.toggle('on', b.dataset.aud === state.aud); });
+    $('catChips').querySelectorAll('.chip').forEach(function (b) { b.classList.toggle('on', b.dataset.cat === state.cat); });
+  }
+
+  function buildChips() {
+    var krDefs = [['all', '전체'], ['free', '✅ 한국 무료'], ['paid', '💳 유료·조건부'], ['na', '⏳ 한국 미지원']];
+    $('krChips').insertAdjacentHTML('beforeend', krDefs.map(function (d) {
+      return chipBtn('kr', d[0], d[1], state.kr === d[0]);
+    }).join(''));
+
+    var audDefs = [['all', '전체']].concat(DATA.audiences.map(function (a) { return [a, AUD_LABEL[a] || a]; }));
+    $('audChips').insertAdjacentHTML('beforeend', audDefs.map(function (d) {
+      return chipBtn('aud', d[0], d[1], state.aud === d[0]);
+    }).join(''));
+
+    var catDefs = [['all', '전체']].concat(Object.keys(CATS).map(function (k) { return [k, CATS[k]]; }));
+    $('catChips').insertAdjacentHTML('beforeend', catDefs.map(function (d) {
+      return chipBtn('cat', d[0], d[1], state.cat === d[0]);
+    }).join(''));
+  }
+
+  function matches(it) {
+    if (state.kr !== 'all' && it.kr !== state.kr) return false;
+    if (state.aud !== 'all' && it.aud.indexOf(state.aud) < 0) return false;
+    if (state.cat !== 'all' && it.cat !== state.cat) return false;
+    if (state.q) {
+      var tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      for (var i = 0; i < tokens.length; i++) {
+        if (it.hay.indexOf(tokens[i]) < 0) return false;
+      }
+    }
+    return true;
+  }
+
+  function activeFilterText() {
+    var parts = [];
+    if (state.kr !== 'all') parts.push('이용 조건: ' + KR_SHORT[state.kr]);
+    if (state.aud !== 'all') parts.push('대상: ' + (AUD_LABEL[state.aud] || state.aud));
+    if (state.cat !== 'all') parts.push('카테고리: ' + CATS[state.cat]);
+    if (state.q) parts.push('검색어: "' + state.q + '"');
+    return parts;
+  }
+
+  function applyFilters() {
+    var shown = 0;
+    var cards = $('cardGrid').querySelectorAll('.card');
+    cards.forEach(function (c) {
+      var it = byN[Number(c.dataset.id)];
+      var ok = matches(it);
+      c.classList.toggle('is-hidden', !ok);
+      if (ok) shown += 1;
+    });
+    var active = activeFilterText();
+    var meta = '조건에 맞는 팁 <b id="resultCount">' + shown + '</b> / ' + ITEMS.length + '개';
+    if (active.length) meta += ' · ' + active.map(esc).join(' · ');
+    $('resultMeta').innerHTML = meta;
+    $('emptyState').hidden = shown !== 0;
+  }
+
+  function resetFilters() {
+    state.q = '';
+    state.kr = 'all';
+    state.aud = 'all';
+    state.cat = 'all';
+    $('searchInput').value = '';
+    syncChips();
+    applyFilters();
+  }
+
+  /* ---------------- cards ---------------- */
+  function cardHTML(it) {
+    var sess = it.sess.map(function (s) { return '<span class="tag sess-pill">' + s + '회차</span>'; }).join('');
+    var ev = '<span class="tag ev-pill">✓ 공식 70선</span>';
+    if (it.basis === 'thread' || it.basis === 'both') ev += '<span class="tag ev-pill ev-th">타래 기준</span>';
+    var dl = it.deadline ? '<span class="tag ev-pill ev-ok">⏰ 1/31 마감</span>' : '';
+    return '<article class="card" tabindex="0" role="button" data-id="' + it.n + '" aria-label="' + esc(it.title) + ' 상세 보기">' +
+      '<div class="card-top"><span class="num">#' + pad(it.n) + '</span><span class="tag">' + esc(CATS[it.cat]) + '</span><span class="tag ' + KR_CLASS[it.kr] + '">' + KR_SHORT[it.kr] + '</span></div>' +
+      '<h3>' + esc(it.title) + '</h3>' +
+      '<div class="tool">🛠 ' + esc(it.tool) + '</div>' +
+      '<p class="sum">' + esc(it.summary) + '</p>' +
+      '<div class="card-foot">' + sess + dl + ev + '</div>' +
+      '</article>';
+  }
+
+  function buildCards() {
+    $('cardGrid').innerHTML = ITEMS.map(cardHTML).join('');
+    var dl = document.querySelector('.print-only');
+    if (!dl) {
+      var p = document.createElement('p');
+      p.className = 'print-only';
+      p.textContent = DATA.meta.printNote + ' · 총 ' + ITEMS.length + '개 (무료 ' + counts.free + ' / 유료·조건부 ' + counts.paid + ' / 미지원 ' + counts.na + ')';
+      var main = document.querySelector('main');
+      main.parentNode.insertBefore(p, main);
+    }
+  }
+
+  /* ---------------- sessions view ---------------- */
+  function miniHTML(it) {
+    return '<button type="button" class="mini" data-id="' + it.n + '">' +
+      '<span class="mnum">#' + pad(it.n) + '</span>' +
+      '<span><span class="mt">' + esc(it.title) + '</span><span class="mmeta">' + KR_SHORT[it.kr] + ' · ' + esc(it.tool) + '</span></span>' +
+      '</button>';
+  }
+
+  function renderSessions() {
+    var html = '<p class="section-lead">2027-01-04 ~ 02-01 매주 월요일, 구글 AI 5회차 수업 기준 매핑입니다. 한 팁이 여러 회차에 걸칠 수 있고, 카드를 누르면 프롬프트·수업 활용 아이디어가 열립니다.</p>';
+    SESSIONS.forEach(function (s) {
+      var list = ITEMS.filter(function (it) { return it.sess.indexOf(s.n) >= 0; });
+      html += '<section class="sess-block" data-sess="' + s.n + '">' +
+        '<div class="sess-head"><span class="sess-no">' + s.n + '회차</span><span class="sess-date">' + esc(s.date) + '</span><span class="tag ev-pill">' + list.length + '개 팁</span></div>' +
+        '<h3 class="sess-title">' + esc(s.title) + '</h3>' +
+        '<p class="sess-goal">' + esc(s.goal) + '</p>' +
+        '<p class="sess-note">수업 흐름 힌트: ' + esc(s.note) + '</p>' +
+        '<div class="sess-show"><span class="lbl">추천 시연</span>' + s.show.map(function (n) {
+          var it = byN[n];
+          return '<button type="button" class="chip" data-open="' + n + '">#' + pad(n) + ' ' + esc(it.title) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="mini-grid">' + list.map(miniHTML).join('') + '</div>' +
+        '</section>';
+    });
+    $('view-sessions').innerHTML = html;
+  }
+
+  /* ---------------- audience view ---------------- */
+  function renderAudience() {
+    var html = '<p class="section-lead">수업 대상별로 먼저 보여 줄 만한 순서입니다. 항목을 누르면 상세가 열리고, 아래 버튼으로 해당 대상 카드만 모아 볼 수 있습니다.</p>';
+    DATA.audiences.forEach(function (a) {
+      var recs = DATA.audRecs[a] || [];
+      var label = AUD_LABEL[a] || a;
+      html += '<section class="aud-block" data-aud="' + esc(a) + '">' +
+        '<div class="aud-head"><h3 class="aud-title">' + esc(label) + '</h3><span class="tag ev-pill">추천 ' + recs.length + '개</span></div>' +
+        '<div class="aud-sub">' + esc(AUD_SUB[a] || '') + '</div>' +
+        '<div class="aud-list">' + recs.map(function (r) {
+          var it = byN[r[0]];
+          if (!it) return '';
+          return '<button type="button" class="aud-item" data-id="' + it.n + '"><span class="mnum">#' + pad(it.n) + '</span><span><span class="at">' + esc(it.title) + '</span><span class="aud-why">' + esc(r[1]) + '</span></span></button>';
+        }).join('') + '</div>' +
+        '<div class="aud-cta"><button type="button" data-show-aud="' + esc(a) + '">전체 카드에서 「' + esc(label) + '」만 보기 →</button></div>' +
+        '</section>';
+    });
+    $('view-audience').innerHTML = html;
+  }
+
+  /* ---------------- table view ---------------- */
+  function renderTable() {
+    var groups = [
+      ['free', '✅ 한국 무료', '구글 계정만 있으면 바로 시도할 수 있는 기능 (타래 기준)'],
+      ['paid', '💳 유료·조건부', '구독(Google AI Pro 등)·기기·언어 설정 등 조건이 붙는 기능'],
+      ['na', '⏳ 한국 미지원', '미국·영어·일부 기기 선출시로 아직 한국에서 쓸 수 없는 기능']
+    ];
+    var html = '<p class="section-lead">한국 이용 조건은 Threads @choi.openai 타래(2026-12-26) 기준입니다. 공식 원문 70선에는 국가별 출시 정보가 없으므로 수업 전 공식 안내로 한 번 더 확인하세요. — 총 70개: 무료 ' + counts.free + ' · 유료·조건부 ' + counts.paid + ' · 미지원 ' + counts.na + '</p>';
+    groups.forEach(function (g) {
+      var list = ITEMS.filter(function (it) { return it.kr === g[0]; });
+      html += '<section class="table-block" data-table="' + g[0] + '">' +
+        '<h3>' + g[1] + ' <span class="tag ev-pill">' + list.length + '개</span></h3>' +
+        '<div class="tnote">' + g[2] + '</div>' +
+        '<div class="table-wrap"><table><thead><tr><th>#</th><th>팁 (누르면 상세)</th><th>도구</th><th>한국 조건 메모</th></tr></thead><tbody>' +
+        list.map(function (it) {
+          return '<tr><td class="tnum">#' + pad(it.n) + '</td><td><button type="button" class="linkish" data-id="' + it.n + '">' + esc(it.title) + '</button></td><td class="tool-cell">' + esc(it.tool) + '</td><td>' + esc(it.krNote) + '</td></tr>';
+        }).join('') +
+        '</tbody></table></div></section>';
+    });
+    $('view-table').innerHTML = html;
+  }
+
+  /* ---------------- footer sources ---------------- */
+  function renderFooter() {
+    $('footSources').innerHTML = DATA.sources.map(function (s) {
+      return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + ' ↗</a>';
+    }).join('');
+  }
+
+  /* ---------------- modal ---------------- */
+  function basisHTML(it) {
+    var out = '<span class="tag ev-pill">✓ 공식 70선 #' + it.n + '</span>';
+    if (it.basis === 'both') out += '<span class="tag ev-pill ev-ok">공식 원문 확인</span><span class="tag ev-pill ev-th">타래 기준</span>';
+    else if (it.basis === 'thread') out += '<span class="tag ev-pill ev-th">타래 기준 · 공식 확인 권장</span>';
+    else if (it.basis === 'unstated') out += '<span class="tag ev-pill ev-unk">타래 미언급 · 확인 권장</span>';
+    else out += '<span class="tag ev-pill ev-ok">공식 원문 확인</span>';
+    return out;
+  }
+
+  function openItem(n) {
+    var it = byN[Number(n)];
+    if (!it) return;
+    lastFocus = document.activeElement;
+    COPY.set('m-prompt', it.prompt);
+
+    var sessLinks = it.sess.map(function (s) {
+      var S = SESSION_BY_N[s];
+      return '<div class="sess-link"><span class="sn">' + s + '회차</span><span>' + esc(S.date) + ' · ' + esc(S.title) + '</span></div>';
+    }).join('');
+
+    var ideas = it.uses.map(function (u) {
+      return '<div class="idea"><span class="who">' + esc(AUD_LABEL[u.who] || u.who) + '</span><span>' + esc(u.idea) + '</span></div>';
+    }).join('');
+
+    var noteClass = (it.basis === 'thread' || it.basis === 'unstated') ? 'note-box warn' : 'note-box ok';
+    var noteTail = '';
+    if (it.basis === 'thread') noteTail = ' ※ 이 한국 조건은 공식 원문에 없어 Threads @choi.openai 타래(2026-12-26) 기준입니다. 수업 전 공식 안내로 한 번 더 확인하세요.';
+    else if (it.basis === 'unstated') noteTail = ' ※ 타래에도 이 항목의 한국 조건이 적혀 있지 않습니다. 수업 전 직접 확인하세요.';
+    else if (it.basis === 'both') noteTail = ' ※ 마감일·개수는 공식 원문에서 확인했고, 나머지 한국 조건은 타래 기준입니다.';
+
+    var extraSec = it.extra ? '<section><h3 class="m-sec-title">타래가 덧붙인 활용 포인트</h3><div class="note-box">' + esc(it.extra) + '</div></section>' : '';
+    var dlSec = it.deadline ? '<section><h3 class="m-sec-title">마감·시한</h3><div class="caution-box">⏰ <b>2027-01-31 마감</b> — 공식 원문 확인: 이 날짜까지 Google 계정만 있으면 AI 영상 월 4개 → 25개(6배)로 늘어납니다.</div></section>' : '';
+
+    panel.innerHTML =
+      '<header class="panel-head">' +
+        '<button type="button" class="panel-close" id="mClose" aria-label="닫기">✕</button>' +
+        '<div class="panel-badges">' + basisHTML(it) + '<span class="tag ' + KR_CLASS[it.kr] + '">' + KR_SHORT[it.kr] + '</span><span class="tag">' + esc(CATS[it.cat]) + '</span>' + (it.deadline ? '<span class="tag ev-pill ev-ok">⏰ 1/31 마감</span>' : '') + '</div>' +
+        '<h2 id="mTitle">' + esc(it.title) + '</h2>' +
+        '<div class="m-tool">도구: ' + esc(it.tool) + '</div>' +
+      '</header>' +
+      '<div class="panel-body">' +
+        '<section><h3 class="m-sec-title">핵심 요약 · 공식 70선 #' + it.n + '</h3><p class="m-text">' + esc(it.summary) + '</p></section>' +
+        extraSec + dlSec +
+        '<section><h3 class="m-sec-title">한국 이용 조건 · 근거</h3><div class="' + noteClass + '">' + esc(it.krNote) + noteTail + '</div></section>' +
+        '<section><h3 class="m-sec-title">바로 복사할 실전 프롬프트</h3><div class="prompt-box" id="mPrompt">' + esc(it.prompt) + '</div>' +
+          '<div class="prompt-actions"><button type="button" class="copy-btn" data-copy="m-prompt">📋 복사</button><span class="copy-hint">복사 후 Gemini·검색 등에 그대로 붙여넣으세요.</span></div></section>' +
+        '<section><h3 class="m-sec-title">대상별 수업 활용 아이디어</h3><div class="idea-list">' + ideas + '</div></section>' +
+        '<section><h3 class="m-sec-title">강사 주의사항</h3><div class="caution-box">' + esc(it.caution) + '</div></section>' +
+        '<section><h3 class="m-sec-title">5회차 교안 연결</h3><div class="sess-links">' + sessLinks + '</div></section>' +
+        '<section><h3 class="m-sec-title">출처</h3><a class="ext-link" href="' + esc(it.link) + '" target="_blank" rel="noopener noreferrer">공식 원문 링크 열기 ↗</a>' +
+          '<div class="m-foot" style="margin-top:8px">이 페이지는 오프라인에서 열리며, 링크는 클릭할 때만 새 창에서 열립니다. · 원문 대조 2026-12-26</div></section>' +
+      '</div>';
+
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    overlay.inert = false;
+    modalOpen = true;
+    document.body.style.overflow = 'hidden';
+    var closeBtn = $('mClose');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    if (!modalOpen) return;
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.inert = true;
+    modalOpen = false;
+    if (!pOpen) document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+
+  /* ---------------- P drawer ---------------- */
+  function buildP() {
+    var d = DATA.pdrawer;
+    var promptsHtml = d.prompts.map(function (p, i) {
+      COPY.set('p-prompt-' + i, p.p);
+      return '<div class="p-prompt"><div class="pt">' + esc(p.t) + '</div><div class="pp">' + esc(p.p) + '</div>' +
+        '<div class="pa"><button type="button" class="copy-btn" data-copy="p-prompt-' + i + '">📋 복사</button></div></div>';
+    }).join('');
+    pPanel.innerHTML =
+      '<div class="side-head"><h2 id="pTitle">🧑‍🏫 강사 진행 팁 &amp; 프롬프트 모음</h2><button type="button" class="x" id="pClose" aria-label="닫기">✕</button></div>' +
+      '<div class="side-body">' +
+        '<div class="p-open"><div class="t">' + esc(d.opening_title) + '</div>' + d.opening_body.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join('') + '</div>' +
+        '<section><h3 class="m-sec-title">수업 전 체크리스트</h3><ul class="chk">' + d.checklist.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></section>' +
+        '<section><h3 class="m-sec-title">복붙 프롬프트 모음</h3><div style="display:flex;flex-direction:column;gap:8px">' + promptsHtml + '</div></section>' +
+        '<section><h3 class="m-sec-title">단축키</h3><div class="sc-grid">' + d.shortcuts.map(function (s) { return '<span class="key">' + esc(s[0]) + '</span><span>' + esc(s[1]) + '</span>'; }).join('') + '</div></section>' +
+      '</div>';
+  }
+
+  function toggleP(force) {
+    var next = (typeof force === 'boolean') ? force : !pOpen;
+    if (next === pOpen) return;
+    pOpen = next;
+    pWrap.hidden = !pOpen;
+    document.body.style.overflow = (pOpen || modalOpen) ? 'hidden' : '';
+    if (pOpen) {
+      var c = $('pClose');
+      if (c) c.focus();
+    }
+  }
+
+  /* ---------------- clipboard & toast ---------------- */
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1700);
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copyText(text, btn) {
+    if (!text) return;
+    function done(ok) {
+      if (ok) {
+        showToast('복사됨!');
+        if (btn) {
+          if (!btn.dataset.orig) btn.dataset.orig = btn.innerHTML;
+          btn.innerHTML = '✓ 복사됨!';
+          btn.classList.add('copied');
+          clearTimeout(btn._t);
+          btn._t = setTimeout(function () {
+            btn.innerHTML = btn.dataset.orig;
+            btn.classList.remove('copied');
+          }, 1800);
+        }
+      } else {
+        showToast('복사가 막혔어요 — 프롬프트를 길게 눌러 직접 복사해 주세요');
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  /* ---------------- tabs & fullscreen ---------------- */
+  function setTab(t) {
+    state.tab = t;
+    document.querySelectorAll('.tab').forEach(function (b) {
+      b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false');
+    });
+    document.querySelectorAll('.view').forEach(function (v) {
+      v.classList.toggle('active', v.id === 'view-' + t);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function toggleFull() {
+    try {
+      if (!document.fullscreenElement) {
+        var el = document.documentElement;
+        var req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (req) {
+          var r = req.call(el);
+          if (r && r.catch) r.catch(function () {});
+        }
+      } else {
+        var exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) exit.call(document);
+      }
+    } catch (e) {}
+  }
+
+  /* ---------------- events ---------------- */
+  function wire() {
+    $('btnPrint').addEventListener('click', function () { window.print(); });
+    $('btnFull').addEventListener('click', toggleFull);
+    $('fab').addEventListener('click', function () { toggleP(); });
+    $('pScrim').addEventListener('click', function () { toggleP(false); });
+
+    document.querySelectorAll('.tab').forEach(function (b) {
+      b.addEventListener('click', function () { setTab(b.dataset.tab); });
+    });
+
+    $('dash').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-dash]') : null;
+      if (!b) return;
+      var k = b.dataset.dash;
+      if (k === 'deadline') {
+        var dl = ITEMS.filter(function (it) { return it.deadline; })[0];
+        if (dl) openItem(dl.n);
+        return;
+      }
+      state.kr = (k === 'all') ? 'all' : k;
+      syncChips();
+      applyFilters();
+      setTab('cards');
+    });
+
+    $('filters').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      if (b.id === 'btnReset') { resetFilters(); return; }
+      if (b.dataset.kr !== undefined) state.kr = b.dataset.kr;
+      if (b.dataset.aud !== undefined) state.aud = b.dataset.aud;
+      if (b.dataset.cat !== undefined) state.cat = b.dataset.cat;
+      syncChips();
+      applyFilters();
+    });
+
+    $('searchInput').addEventListener('input', function (e) {
+      state.q = e.target.value.trim();
+      applyFilters();
+    });
+
+    $('cardGrid').addEventListener('click', function (e) {
+      var c = e.target.closest ? e.target.closest('.card') : null;
+      if (c) openItem(Number(c.dataset.id));
+    });
+    $('cardGrid').addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('card')) {
+        e.preventDefault();
+        openItem(Number(e.target.dataset.id));
+      }
+    });
+
+    function viewOpener(host) {
+      host.addEventListener('click', function (e) {
+        var t = e.target;
+        var open = t.closest ? t.closest('[data-open]') : null;
+        if (open) { openItem(Number(open.dataset.open)); return; }
+        var showAud = t.closest ? t.closest('[data-show-aud]') : null;
+        if (showAud) {
+          state.aud = showAud.dataset.showAud;
+          state.kr = 'all'; state.cat = 'all'; state.q = '';
+          $('searchInput').value = '';
+          syncChips(); applyFilters(); setTab('cards');
+          return;
+        }
+        var item = t.closest ? t.closest('[data-id]') : null;
+        if (item) { openItem(Number(item.dataset.id)); }
+      });
+    }
+    viewOpener($('view-sessions'));
+    viewOpener($('view-audience'));
+    viewOpener($('view-table'));
+
+    panel.addEventListener('click', function (e) {
+      if (e.target && e.target.id === 'mClose') closeModal();
+    });
+    overlay.addEventListener('click', function (e) {
+      if (e.target === overlay) closeModal();
+    });
+    pPanel.addEventListener('click', function (e) {
+      if (e.target && e.target.id === 'pClose') toggleP(false);
+    });
+
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-copy]') : null;
+      if (!b) return;
+      copyText(COPY.get(b.dataset.copy) || '', b);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (modalOpen) { closeModal(); return; }
+        if (pOpen) { toggleP(false); return; }
+        return;
+      }
+      var t = e.target;
+      var tag = t && t.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'p' || e.key === 'P') {
+        if (modalOpen) return;
+        e.preventDefault();
+        toggleP();
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleFull();
+      }
+    });
+  }
+
+  /* ---------------- init ---------------- */
+  var ca = $('cntAud'); if (ca) ca.textContent = DATA.audiences.length;
+  renderDash();
+  buildChips();
+  buildCards();
+  renderSessions();
+  renderAudience();
+  renderTable();
+  renderFooter();
+  buildP();
+  syncChips();
+  applyFilters();
+  wire();
+})();
+</script>
+</body>
+</html>
